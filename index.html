@@ -790,7 +790,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate:</span> <span class="splitstream-title">Splitstream</span></h1>
-                    <p>Arrastra para orbitar · 17 naves · 13 circuitos · 1P y 2P local</p>
+                    <p>Arrastra para orbitar · 20 naves · 21 circuitos · 1P y 2P local</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -849,7 +849,7 @@
                     <p class="ship-role" id="dossierRole">Cuchillas gemelas en flecha invertida, turbina nuclear expuesta, morro partido y doble aleta vertical.</p>
 
                     <div class="circuit-row">
-                        <label class="hud-label" for="circuitSelect">Circuito (12 Pistas)</label>
+                        <label class="hud-label" for="circuitSelect">Circuito (21 Pistas)</label>
                         <select class="circuit-select" id="circuitSelect" aria-label="Seleccionar circuito 3D"></select>
                     </div>
 
@@ -895,7 +895,7 @@
                 </aside>
             </div>
 
-            <div class="ship-dock" id="shipDock" role="tablist" aria-label="17 naves disponibles"></div>
+            <div class="ship-dock" id="shipDock" role="tablist" aria-label="20 naves disponibles"></div>
         </section>
 
         <!-- =========================================
@@ -1056,6 +1056,7 @@
                                 <th>Nave</th>
                                 <th>Escudería</th>
                                 <th style="text-align:right;">Tiempo</th>
+                                <th style="text-align:right;" id="standingsPtsHead" class="hidden">Puntos</th>
                             </tr>
                         </thead>
                         <tbody id="standingsBody"></tbody>
@@ -1113,7 +1114,7 @@
             },
             {
                 id: 'valkyr', code: '05', name: 'Prism Valkyr', team: 'Valkyr Syndicate', logo: 'valkyr',
-                role: 'Hiper-interceptor asimétrico con espina de plasma, estabilizador tri-aleta y anillo orbital flotante.',
+                role: 'Interceptor de cristal facetado con alas en delta, plumas prismáticas y doble anillo hexagonal.',
                 accent: '#c77dff', hullColor: 0x201530, trimColor: 0xc77dff, cockpitColor: 0xff6ec7,
                 stats: { speed: 96, handling: 88, boost: 92 },
                 thrusterOffsets: [[0, 0.05, -2.75]]
@@ -1201,6 +1202,27 @@
                 accent: '#f43f5e', hullColor: 0x334155, trimColor: 0xf43f5e, cockpitColor: 0xf8fafc,
                 stats: { speed: 99, handling: 94, boost: 93 },
                 thrusterOffsets: [[-0.7, 0.06, -2.7], [0.7, 0.06, -2.7]]
+            },
+            {
+                id: 'ghostvoice', code: '18', name: 'Ghost Voice', team: 'Utopian Gate', logo: 'ghostvoice',
+                role: 'Deportivo negro de líneas elegantes, con filos celestes, cabina en burbuja y alerón trasero en X.',
+                accent: '#7fd8ff', hullColor: 0x07090d, trimColor: 0x7fd8ff, cockpitColor: 0x1b4a63,
+                stats: { speed: 95, handling: 95, boost: 92 },
+                thrusterOffsets: [[-0.6, 0.06, -2.6], [0.6, 0.06, -2.6]]
+            },
+            {
+                id: 'ala-alba', code: '19', name: 'Ala del Alba', team: 'Nimbus Atelier', logo: 'alba',
+                role: 'Deportivo blanco perla con alas de cisne en capas, canards delanteros y halo trasero.',
+                accent: '#f1f5f9', hullColor: 0xf8fafc, trimColor: 0xbae6fd, cockpitColor: 0x1e3a5f,
+                stats: { speed: 94, handling: 97, boost: 90 },
+                thrusterOffsets: [[-0.7, 0.06, -2.55], [0.7, 0.06, -2.55]]
+            },
+            {
+                id: 'grimorio', code: '20', name: 'Grimorio Errante', team: 'Círculo Alquimista', logo: 'grimorio',
+                role: 'Nave-libro de cubiertas burdeos, alas de páginas doradas, cristal arcano y astrolabio trasero.',
+                accent: '#ffd166', hullColor: 0x5a1630, trimColor: 0xffd166, cockpitColor: 0x2dd4bf,
+                stats: { speed: 93, handling: 95, boost: 96 },
+                thrusterOffsets: [[-0.6, 0.06, -2.6], [0.6, 0.06, -2.6]]
             }
         ];
 
@@ -1302,6 +1324,54 @@
                 fogColor: 0x05030f, roadColor: 0x0d0b1a, railColor: 0x22d3ee, archColor: 0xff2bd6,
                 fogDensity: 0.0017, speedMult: 1.04, halfWidth: 11,
                 points: [[0,0,0],[106,6,139],[281,18,136],[239,30,305],[351,18,440],[192,4,513],[156,-12,684],[0,0,605],[-156,6,684],[-192,18,513],[-351,30,440],[-239,18,305],[-281,4,136],[-106,-12,139]]
+            },
+            {
+                id: 'ghost-voices', name: '14 · Ghost Voices (XL)',
+                fogColor: 0x04060b, roadColor: 0x0b0f18, railColor: 0xdff6ff, archColor: 0xe8c36a,
+                fogDensity: 0.00085, speedMult: 1.34,
+                points: [[0,0,0],[7,30,417],[-378,85,622],[-571,120,1035],[-1000,60,940],[-1440,-10,1062],[-1636,-60,636],[-1961,-30,398],[-2120,45,0],[-1795,130,-329],[-1778,150,-778],[-1352,90,-850],[-1000,20,-1140],[-659,-55,-822],[-250,-70,-750],[-113,-30,-367]]
+            },
+            {
+                id: 'nurture', name: '15 · Nurture (XL)',
+                fogColor: 0xdcebf2, skyColor: 0xdcebf2, roadColor: 0xd9d4c3, railColor: 0xffffff, archColor: 0xffffff,
+                fogDensity: 0.00075, speedMult: 1.22,
+                points: [[0,0,0],[-32,15,490],[-339,45,891],[-823,70,994],[-1255,55,897],[-1649,20,751],[-2023,-5,469],[-2200,10,0],[-2041,50,-477],[-1649,85,-751],[-1250,70,-877],[-832,35,-955],[-364,5,-860],[-32,-10,-490]]
+            },
+            {
+                id: 'leviathan-sea', name: '16 · Leviathan (XL)',
+                fogColor: 0x7fb4d6, skyColor: 0x7fb4d6, roadColor: 0x102a44, railColor: 0x7fe3ff, archColor: 0x38bdf8,
+                fogDensity: 0.0006, speedMult: 1.3, waterLevel: -10,
+                points: [[0,0,0],[-21,6,406],[-187,32,813],[-583,45,1007],[-1000,22,960],[-1344,-18,831],[-1665,-68,665],[-1924,-82,383],[-2050,-80,0],[-1942,-64,-390],[-1658,-20,-658],[-1337,12,-813],[-1000,40,-960],[-571,30,-1035],[-194,12,-806],[-39,2,-398]]
+            },
+            {
+                id: 'primal-fire', name: '17 · Fuego Primordial (XL)',
+                fogColor: 0x2a0904, skyColor: 0x2a0904, roadColor: 0x140c0a, railColor: 0xff8a1f, archColor: 0xff4d00,
+                fogDensity: 0.0008, speedMult: 1.36,
+                points: [[0,0,0],[-187,25,337],[-265,70,735],[-560,95,1062],[-1000,50,1020],[-1344,5,831],[-1693,-30,693],[-2044,-10,432],[-2100,40,0],[-1868,110,-360],[-1615,125,-615],[-1387,70,-933],[-1000,20,-1160],[-587,-35,-998],[-349,-40,-651],[-122,-15,-364]]
+            },
+            {
+                id: 'kitsune-path', name: '18 · Sendero Kitsune (XL)',
+                fogColor: 0x2a1b45, skyColor: 0x2a1b45, roadColor: 0x241a24, railColor: 0xff5a36, archColor: 0xff8a65,
+                fogDensity: 0.00072, speedMult: 1.3,
+                points: [[0,0,0],[-11,10,409],[-208,35,792],[-613,60,933],[-1000,75,910],[-1367,55,887],[-1778,20,778],[-2072,0,444],[-2050,5,0],[-1859,30,-356],[-1629,65,-629],[-1375,90,-905],[-1000,70,-1090],[-568,40,-1044],[-265,15,-735],[-122,-5,-364]]
+            },
+            {
+                id: 'boreal-dragon', name: '19 · Dragón Boreal (XL)',
+                fogColor: 0x02081a, roadColor: 0x081228, railColor: 0x7fe3ff, archColor: 0x8b5cf6,
+                fogDensity: 0.0007, speedMult: 1.34,
+                points: [[0,0,0],[-132,30,360],[-236,65,764],[-556,40,1072],[-1000,5,1070],[-1352,-25,850],[-1629,10,629],[-1952,55,394],[-2120,100,0],[-2062,120,-440],[-1707,80,-707],[-1344,35,-831],[-1000,-10,-960],[-579,-35,-1016],[-258,-5,-742],[-141,10,-356]]
+            },
+            {
+                id: 'astral-castle', name: '20 · Castillo Astral (XL)',
+                fogColor: 0x0b0620, roadColor: 0x120d2a, railColor: 0xb794ff, archColor: 0x7c5cff,
+                fogDensity: 0.0006, speedMult: 1.33,
+                points: [[0,0,0],[-67,4,387],[-222,30,778],[-560,65,1062],[-1000,90,1030],[-1356,60,859],[-1679,25,679],[-1979,-15,406],[-2140,-30,0],[-1989,0,-409],[-1651,45,-651],[-1337,80,-813],[-1000,105,-990],[-571,70,-1035],[-229,30,-771],[-113,8,-367]]
+            },
+            {
+                id: 'alchemy-vale', name: '21 · Valle Alquimista (XL)',
+                fogColor: 0x0d2a2c, skyColor: 0x0d2a2c, roadColor: 0x1a1520, railColor: 0xffd166, archColor: 0x2dd4bf,
+                fogDensity: 0.0007, speedMult: 1.31,
+                points: [[0,0,0],[-141,12,356],[-279,40,721],[-568,55,1044],[-1000,30,1160],[-1402,0,970],[-1665,-18,665],[-1831,5,344],[-2000,50,0],[-2035,85,-429],[-1778,95,-778],[-1375,60,-905],[-1000,25,-890],[-636,-10,-878],[-229,-25,-771],[16,-8,-421]]
             }
         ];
 
@@ -1323,6 +1393,9 @@
                 phoenix: `<path d="M12 3L15 9L22 8L16 14L19 21L12 17L5 21L8 14L2 8L9 9L12 3Z" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/>`,
                 wasp: `<polygon points="12,2 16,12 12,22 8,12" fill="${c}"/><path d="M3 9L9 11M21 9L15 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
                 nautilus: `<circle cx="12" cy="12" r="8" fill="none" stroke="${c}" stroke-width="1.9"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#c084fc" stroke-width="1.7"/><circle cx="12" cy="12" r="1.8" fill="#fff"/>`,
+                grimorio: `<path d="M12 7C9 4 5 4 2 5V18C5 17 9 17 12 20C15 17 19 17 22 18V5C19 4 15 4 12 7Z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8L14 12L12 16L10 12Z" fill="#2dd4bf"/>`,
+                alba: `<path d="M12 6C9 10 5 10 2 8C4 14 8 16 12 16C16 16 20 14 22 8C19 10 15 10 12 6Z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12V20" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round"/>`,
+                ghostvoice: `<polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="none" stroke="${c}" stroke-width="1.7"/><path d="M6 9H18L12 19Z" fill="${c}"/><path d="M8 11H11M13 11H16" stroke="#fff" stroke-width="1.6"/>`,
                 ronin: `<path d="M4 18L19 4L20 7L7 20L4 18Z" fill="${c}"/><path d="M7 7L17 17" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round"/>`
             };
             return `<svg viewBox="0 0 24 24" aria-hidden="true">${glyphs[ship.logo] || glyphs.scythe}</svg>`;
@@ -1520,6 +1593,15 @@
             };
 
             const animParts = { flames: [], spinners: [] };
+
+            // Ala plana a partir de puntos [x, z]; side = -1 la refleja
+            const blade = (points, side, y, thick, mat) => {
+                const shape = new THREE.Shape();
+                points.forEach(([x, z], i) => i ? shape.lineTo(x * side, z) : shape.moveTo(x * side, z));
+                const geo = new THREE.ExtrudeGeometry(shape, { depth: thick, bevelEnabled: false });
+                geo.rotateX(Math.PI / 2);
+                return add(geo, mat, [0, y + thick / 2, 0]);
+            };
 
             switch (ship.id) {
                 case 'scythe': {
@@ -1895,26 +1977,105 @@
                     animParts.spinners.push(roninRing, roninCore);
                     break;
                 }
+                case 'ghostvoice': {
+                    const paint = new THREE.MeshStandardMaterial({ color: ship.hullColor, metalness: 0.6, roughness: 0.16 });
+                    // Carrocería baja y alargada, con morro afilado y cola estrecha
+                    add(new THREE.ConeGeometry(0.78, 3.9, 16), paint, [0, 0.06, 1.55], [Math.PI / 2, 0, 0], [1.3, 1, 0.45]);
+                    add(new THREE.CylinderGeometry(0.78, 0.55, 3.2, 16), paint, [0, 0.06, -2.0 + 0.0], [Math.PI / 2, 0, 0], [1.3, 1, 0.45]);
+                    // Cabina en burbuja tipo superdeportivo
+                    add(new THREE.SphereGeometry(0.5, 20, 14), canopyMat, [0, 0.36, 0.25], [0.06, 0, 0], [0.9, 0.62, 2.3]);
+                    // Línea central celeste sobre el morro
+                    add(new THREE.BoxGeometry(0.07, 0.04, 2.0), trimMat, [0, 0.36, 2.0], [0.15, 0, 0]);
+                    [-1, 1].forEach(side => {
+                        // Pontones laterales, filos celestes y splitter delantero
+                        add(new THREE.BoxGeometry(0.62, 0.34, 2.7), paint, [side * 1.18, 0.02, -0.9], [0, side * -0.08, 0]);
+                        add(new THREE.BoxGeometry(0.06, 0.08, 2.9), trimMat, [side * 1.52, 0.08, -0.9], [0, side * -0.08, 0]);
+                        add(new THREE.BoxGeometry(1.7, 0.07, 0.55), paint, [side * 1.05, -0.08, 1.0], [0, side * 0.5, 0]);
+                        add(new THREE.BoxGeometry(1.7, 0.04, 0.08), trimMat, [side * 1.18, -0.03, 1.22], [0, side * 0.5, 0]);
+                    });
+                    // Alerón trasero en X: dos planos cruzados con filo y puntas celestes
+                    [-1, 1].forEach(dir => {
+                        const angle = dir * 0.42;
+                        add(new THREE.BoxGeometry(3.5, 0.1, 0.62), paint, [0, 0.06, -2.45], [0, 0, angle]);
+                        add(new THREE.BoxGeometry(3.5, 0.05, 0.08), trimMat, [0, 0.06, -2.78], [0, 0, angle]);
+                        add(new THREE.BoxGeometry(3.5, 0.05, 0.06), trimMat, [0, 0.06, -2.13], [0, 0, angle]);
+                        [-1, 1].forEach(end => {
+                            add(new THREE.BoxGeometry(0.1, 0.42, 0.8), trimMat,
+                                [end * 1.75 * Math.cos(angle), 0.06 + end * 1.75 * Math.sin(angle), -2.5], [0, 0, angle]);
+                        });
+                    });
+                    break;
+                }
+                case 'ala-alba': {
+                    // Deportivo blanco inspirado en un cisne: cuello afilado y alas curvas en capas
+                    const pearl = new THREE.MeshStandardMaterial({ color: ship.hullColor, emissive: 0x6b7280, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.18 });
+                    add(new THREE.ConeGeometry(0.46, 4.2, 16), pearl, [0, 0.08, 1.7], [Math.PI / 2, 0, 0], [1, 1, 0.65]);
+                    add(new THREE.SphereGeometry(0.8, 20, 14), pearl, [0, 0.06, -0.9], [0, 0, 0], [1, 0.55, 2.4]);
+                    add(new THREE.SphereGeometry(0.42, 20, 14), canopyMat, [0, 0.42, -0.15], [0.05, 0, 0], [0.9, 0.65, 2.2]);
+                    [-1, 1].forEach(side => {
+                        // Tres plumas por lado, cada una más alta y más atrás
+                        blade([[0.45, 0.9], [2.2, 0.1], [4.2, -2.1], [2.4, -1.25], [0.5, -0.9]], side, 0.02, 0.12, pearl);
+                        blade([[0.5, -0.4], [2.0, -1.0], [3.4, -2.8], [1.8, -2.0], [0.5, -1.5]], side, 0.24, 0.07, pearl);
+                        blade([[0.45, -1.2], [1.5, -1.8], [2.4, -3.2], [1.1, -2.5], [0.4, -2.0]], side, 0.46, 0.05, pearl);
+                        add(new THREE.BoxGeometry(0.06, 0.06, 3.0), trimMat, [side * 3.15, 0.04, -0.95], [0, side * -0.73, 0]);
+                        // Canard delantero y motor carenado
+                        blade([[0.25, 2.2], [1.45, 1.45], [1.35, 1.2], [0.3, 1.5]], side, 0.06, 0.06, pearl);
+                        add(new THREE.CylinderGeometry(0.34, 0.26, 1.7, 16), pearl, [side * 0.7, 0.06, -1.85], [Math.PI / 2, 0, 0]);
+                        add(new THREE.TorusGeometry(0.34, 0.05, 8, 24), trimMat, [side * 0.7, 0.06, -2.65]);
+                    });
+                    add(new THREE.BoxGeometry(0.08, 0.95, 1.3), pearl, [0, 0.7, -2.05], [-0.55, 0, 0]);
+                    add(new THREE.BoxGeometry(0.1, 0.08, 1.2), trimMat, [0, 1.12, -2.35], [-0.55, 0, 0]);
+                    const halo = add(new THREE.TorusGeometry(0.9, 0.035, 8, 48), trimMat, [0, 0.1, -2.35]);
+                    animParts.spinners.push(halo);
+                    break;
+                }
+                case 'grimorio': {
+                    const pages = new THREE.MeshStandardMaterial({ color: 0xfdf3d0, emissive: 0xfdf3d0, emissiveIntensity: 0.3, roughness: 0.6 });
+                    // Lomo central con morro en punta de pluma
+                    add(new THREE.CylinderGeometry(0.48, 0.48, 4.0, 12), hullMat, [0, 0.06, -0.55], [Math.PI / 2, 0, 0], [1.15, 1, 0.8]);
+                    add(new THREE.ConeGeometry(0.5, 2.6, 12), trimMat, [0, 0.06, 2.75], [Math.PI / 2, 0, 0], [1.1, 1, 0.55]);
+                    [-1.9, -0.6, 0.7].forEach(z => add(new THREE.TorusGeometry(0.52, 0.07, 8, 24), trimMat, [0, 0.06, z], [0, 0, 0], [1.12, 0.82, 1]));
+                    [-1, 1].forEach(side => {
+                        // Cubierta abierta como ala, con tres páginas en abanico y cantoneras
+                        blade([[0.45, 1.3], [3.1, 0.6], [3.3, -1.9], [0.45, -2.1]], side, 0.0, 0.12, hullMat);
+                        [0.16, 0.34, 0.52].forEach((y, i) => {
+                            const w = 2.7 - i * 0.45;
+                            add(new THREE.BoxGeometry(w, 0.04, 2.3 - i * 0.25), pages, [side * (0.35 + w / 2), y + i * 0.04, -0.5 - i * 0.15], [0, 0, side * (0.08 + i * 0.09)]);
+                        });
+                        [[3.0, 0.55], [3.15, -1.8]].forEach(([x, z]) => add(new THREE.OctahedronGeometry(0.2, 0), trimMat, [side * x, 0.08, z]));
+                        add(new THREE.CylinderGeometry(0.3, 0.22, 1.3, 12), hullMat, [side * 0.6, 0.06, -2.0], [Math.PI / 2, 0, 0]);
+                    });
+                    // Cristal arcano flotante y astrolabio trasero
+                    add(new THREE.OctahedronGeometry(0.45, 0), canopyMat, [0, 0.85, 0.3], [0, 0, 0], [0.8, 1.2, 1.5]);
+                    const ringA = add(new THREE.TorusGeometry(1.25, 0.05, 8, 40), trimMat, [0, 0.12, -2.1]);
+                    const ringB = add(new THREE.TorusGeometry(0.95, 0.035, 8, 6), canopyMat, [0, 0.12, -2.1]);
+                    animParts.spinners.push(ringA, ringB);
+                    break;
+                }
                 case 'valkyr':
                 default: {
-                    // Fuselaje central prismático y cabina de cristal
-                    add(new THREE.CylinderGeometry(0.45, 0.95, 5.2, 6), hullMat, [0, 0.08, -0.15], [Math.PI / 2, 0, 0], [1.1, 1.0, 0.65]);
-                    add(new THREE.SphereGeometry(0.54, 14, 10), canopyMat, [0, 0.42, 0.7], [0.08, 0, 0], [0.85, 0.52, 2.35]);
-                    // Doble quilla prismática en el morro (twin nose prongs)
-                    add(new THREE.ConeGeometry(0.32, 3.8, 4), trimMat, [-0.46, 0.02, 2.35], [Math.PI / 2, 0, Math.PI / 4]);
-                    add(new THREE.ConeGeometry(0.32, 3.8, 4), trimMat, [0.46, 0.02, 2.35], [Math.PI / 2, 0, Math.PI / 4]);
-                    // Alas delta escalonadas de prisma
-                    add(new THREE.BoxGeometry(3.8, 0.12, 1.3), hullMat, [-1.95, 0.06, -0.35], [0, 0.42, 0.1]);
-                    add(new THREE.BoxGeometry(3.8, 0.12, 1.3), hullMat, [1.95, 0.06, -0.35], [0, -0.42, -0.1]);
-                    // Cuchillas exteriores de energía violeta/magenta
-                    add(new THREE.ConeGeometry(0.24, 3.4, 4), trimMat, [-3.45, 0.22, -0.15], [Math.PI / 2, -0.22, 0]);
-                    add(new THREE.ConeGeometry(0.24, 3.4, 4), trimMat, [3.45, 0.22, -0.15], [Math.PI / 2, 0.22, 0]);
-                    // Estabilizadores traseros inclinados en V
-                    add(new THREE.BoxGeometry(0.14, 1.65, 1.35), trimMat, [-0.92, 0.78, -2.05], [-0.18, 0, 0.42]);
-                    add(new THREE.BoxGeometry(0.14, 1.65, 1.35), trimMat, [0.92, 0.78, -2.05], [-0.18, 0, -0.42]);
-                    // Anillo hexagonal orbital trasero
-                    const orbHex = add(new THREE.TorusGeometry(1.95, 0.09, 8, 6), trimMat, [0, 0.18, -1.25]);
-                    const innerHex = add(new THREE.TorusGeometry(1.35, 0.06, 8, 6), canopyMat, [0, 0.18, -1.25], [0, 0, Math.PI / 6]);
+                    // Fuselaje de cristal facetado con núcleo de energía y cabina alargada
+                    add(new THREE.OctahedronGeometry(1, 0), hullMat, [0, 0.06, 0.55], [0, 0, 0], [0.82, 0.48, 3.5]);
+                    add(new THREE.OctahedronGeometry(1, 0), hullMat, [0, 0.06, -1.55], [0, 0, 0], [1.05, 0.55, 1.5]);
+                    add(new THREE.SphereGeometry(0.46, 16, 12), canopyMat, [0, 0.42, 0.45], [0.06, 0, 0], [0.8, 0.6, 2.3]);
+                    add(new THREE.BoxGeometry(0.07, 0.05, 2.1), trimMat, [0, 0.32, 2.5], [0.14, 0, 0]);
+                    const prism = color => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.7, metalness: 0.5, roughness: 0.15, transparent: true, opacity: 0.85 });
+                    const spectrum = [prism(0x67e8f9), prism(0x818cf8), prism(0xf0abfc)];
+                    [-1, 1].forEach(side => {
+                        // Alas de valquiria en delta, con filo de luz y plumas de cristal
+                        blade([[0.45, 1.3], [3.7, -1.25], [3.5, -1.8], [1.6, -1.15], [0.55, -1.7]], side, 0.04, 0.13, hullMat);
+                        add(new THREE.BoxGeometry(0.09, 0.09, 4.05), trimMat, [side * 2.06, 0.1, 0.02], [0, side * -0.91, 0]);
+                        spectrum.forEach((m, i) => {
+                            add(new THREE.ConeGeometry(0.17, 2.3 - i * 0.35, 4), m, [side * (3.55 - i * 0.75), 0.3 + i * 0.2, -1.45 - i * 0.45], [-Math.PI / 2, 0, side * -0.18]);
+                        });
+                        // Lanzas gemelas del morro y aletas en V
+                        add(new THREE.ConeGeometry(0.17, 3.0, 4), trimMat, [side * 0.62, -0.02, 2.0], [Math.PI / 2, 0, 0]);
+                        add(new THREE.BoxGeometry(0.1, 1.45, 1.0), hullMat, [side * 0.9, 0.7, -2.0], [-0.35, 0, side * -0.45]);
+                        add(new THREE.BoxGeometry(0.12, 0.09, 1.0), trimMat, [side * 1.21, 1.33, -2.25], [-0.35, 0, side * -0.45]);
+                    });
+                    // Anillo hexagonal doble en contrarrotación
+                    const orbHex = add(new THREE.TorusGeometry(1.5, 0.07, 8, 6), trimMat, [0, 0.14, -2.0]);
+                    const innerHex = add(new THREE.TorusGeometry(1.05, 0.045, 8, 6), canopyMat, [0, 0.14, -2.0], [0, 0, Math.PI / 6]);
                     animParts.spinners.push(orbHex, innerHex);
                     break;
                 }
@@ -1937,7 +2098,7 @@
         // =========================================================================
         const canvas = document.getElementById('sceneCanvas');
         let renderer, scene, camHangar, camP1, camP2;
-        let trackCurve, trackGroup, entitiesGroup, racersGroup, hangarGroup, hangarShipMesh;
+        let starField, trackCurve, trackGroup, entitiesGroup, racersGroup, hangarGroup, hangarShipMesh;
 
         const state = {
             mode: 'hangar', // 'hangar' | 'race' | 'paused' | 'finished' | 'wrecked'
@@ -2019,7 +2180,8 @@
             for (let i = 0; i < 1100; i++) verts.push((Math.random() - 0.5) * 3200, (Math.random() - 0.3) * 1100, (Math.random() - 0.5) * 3200);
             const sg = new THREE.BufferGeometry();
             sg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-            scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.9, transparent: true, opacity: 0.65 })));
+            starField = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.9, transparent: true, opacity: 0.65 }));
+            scene.add(starField);
 
             trackGroup = new THREE.Group();
             entitiesGroup = new THREE.Group();
@@ -2061,6 +2223,1564 @@
         }
         const softParticleTex = createSoftParticleTexture();
 
+        // Posición lateral respecto a la pista (t en [0,1))
+        function trackSide(t, lateral, height) {
+            const pt = trackCurve.getPointAt(t);
+            const tan = trackCurve.getTangentAt(t).normalize();
+            const right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
+            const pos = pt.clone().addScaledVector(right, lateral);
+            pos.y += height;
+            return { pt, tan, pos };
+        }
+
+        // 14 · GHOST VOICES: puertas infinitas, sellos arcanos, ecos de voz y glitches
+        function buildGhostVoices() {
+            const glow = (color, opacity) => new THREE.MeshBasicMaterial({
+                color, transparent: true, opacity, side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending, depthWrite: false
+            });
+            const gold = glow(0xe8c36a, 0.85), ice = glow(0xbfefff, 0.6), white = glow(0xffffff, 0.8);
+            const fx = { gates: [], sigils: [], echoes: [], glitches: [] };
+
+            // Puertas: cuatro secuencias de marcos octogonales
+            const gateGeo = new THREE.TorusGeometry(TRACK_HALF_WIDTH * 1.55, 0.32, 4, 8);
+            [0.05, 0.3, 0.55, 0.8].forEach((start, g) => {
+                for (let i = 0; i < 9; i++) {
+                    const { pos, tan } = trackSide(start + i * 0.006, 0, 6);
+                    const gate = new THREE.Mesh(gateGeo, (i % 3 === 0 ? gold : ice).clone());
+                    gate.position.copy(pos);
+                    gate.lookAt(pos.clone().add(tan));
+                    gate.rotateZ(Math.PI / 8);
+                    trackGroup.add(gate);
+                    fx.gates.push({ mesh: gate, phase: g * 2 + i * 0.55 });
+                }
+            });
+
+            // Sello arcano: anillos, polígonos cruzados y marcas radiales
+            const makeSigil = (radius) => {
+                const g = new THREE.Group();
+                [1, 0.92, 0.55].forEach(k => g.add(new THREE.Mesh(new THREE.TorusGeometry(radius * k, radius * 0.006, 4, 96), gold)));
+                const line = new THREE.LineBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.75 });
+                [[4, 0], [4, Math.PI / 4], [3, Math.PI / 2]].forEach(([n, rot], k) => {
+                    const r = radius * (k === 2 ? 0.55 : 0.92);
+                    const pts = [];
+                    for (let i = 0; i <= n; i++) {
+                        const a = rot + i / n * Math.PI * 2;
+                        pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0));
+                    }
+                    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), line));
+                });
+                const tick = new THREE.BoxGeometry(radius * 0.09, radius * 0.008, 0.4);
+                for (let i = 0; i < 36; i++) {
+                    const a = i / 36 * Math.PI * 2;
+                    const m = new THREE.Mesh(tick, ice);
+                    m.position.set(Math.cos(a) * radius * 1.08, Math.sin(a) * radius * 1.08, 0);
+                    m.rotation.z = a;
+                    g.add(m);
+                }
+                return g;
+            };
+
+            // Monumento central: tres sellos en capas y un cristal dorado
+            const center = new THREE.Vector3(-1000, 260, 0);
+            [230, 170, 110].forEach((radius, i) => {
+                const s = makeSigil(radius);
+                s.position.copy(center);
+                s.position.y += i * 55;
+                s.rotation.x = Math.PI / 2;
+                trackGroup.add(s);
+                fx.sigils.push({ mesh: s, speed: (i % 2 ? -1 : 1) * (0.05 + i * 0.03) });
+            });
+            const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(46, 0), gold);
+            crystal.position.copy(center);
+            crystal.position.y += 55;
+            crystal.scale.set(0.7, 1.8, 0.7);
+            trackGroup.add(crystal);
+            fx.crystal = crystal;
+
+            // Sellos menores a los lados de la pista
+            for (let i = 0; i < 10; i++) {
+                const { pos, tan } = trackSide((i + 0.5) / 10, (i % 2 ? 1 : -1) * 75, 22);
+                const s = makeSigil(26);
+                s.position.copy(pos);
+                s.lookAt(pos.clone().add(tan));
+                trackGroup.add(s);
+                fx.sigils.push({ mesh: s, speed: (i % 2 ? -1 : 1) * 0.3 });
+            }
+
+            // Ecos de voz: ondas sonoras de barras junto a los muros
+            const barGeo = new THREE.BoxGeometry(0.7, 1, 0.7);
+            for (let k = 0; k < 14; k++) {
+                for (let i = 0; i < 24; i++) {
+                    const { pos } = trackSide((k / 14 + 0.025 + i * 0.0009) % 1, (k % 2 ? 1 : -1) * (TRACK_HALF_WIDTH + 7), 2);
+                    const bar = new THREE.Mesh(barGeo, i % 6 === 0 ? gold : white);
+                    bar.position.copy(pos);
+                    trackGroup.add(bar);
+                    fx.echoes.push({ mesh: bar, phase: i * 0.5 + k, env: Math.sin((i + 0.5) / 24 * Math.PI) });
+                }
+            }
+
+            // Fragmentos de glitch digital
+            const glitchGeo = new THREE.PlaneGeometry(1, 1);
+            for (let i = 0; i < 260; i++) {
+                const { pos, tan } = trackSide(Math.random(), (Math.random() < 0.5 ? -1 : 1) * (30 + Math.random() * 90), Math.random() * 70 - 12);
+                const m = new THREE.Mesh(glitchGeo, glow(i % 7 === 0 ? 0xe8c36a : (i % 2 ? 0x9fdcff : 0xffffff), 0.2 + Math.random() * 0.3));
+                m.position.copy(pos);
+                m.lookAt(pos.clone().add(tan));
+                m.scale.set(2 + Math.random() * 12, 0.3 + Math.random() * 2, 1);
+                trackGroup.add(m);
+                fx.glitches.push({ mesh: m, base: pos.clone(), phase: Math.random() * 100 });
+            }
+            trackGroup.userData.ghostVoices = fx;
+        }
+
+        // 15 · NURTURE: cielo claro, pradera con flores, colinas, arcos de enredadera y pétalos
+        function buildNurture() {
+            const fx = { petals: [] };
+            const basic = (color) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+
+            // Pradera a ambos lados de la pista
+            [-1, 1].forEach(side => {
+                const pos = [], idx = [], N = 420;
+                for (let i = 0; i <= N; i++) {
+                    const t = (i % N) / N;
+                    const a = trackSide(t, side * (TRACK_HALF_WIDTH + 0.5), -1.2).pos;
+                    const b = trackSide(t, side * 130, -9).pos;
+                    pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+                    if (i < N) { const v = i * 2; idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2); }
+                }
+                const geo = new THREE.BufferGeometry();
+                geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+                geo.setIndex(idx);
+                trackGroup.add(new THREE.Mesh(geo, basic(0x6fa84f)));
+            });
+
+            // Flores: corola de cinco pétalos + centro amarillo (instanciadas)
+            const shape = new THREE.Shape();
+            for (let i = 0; i <= 60; i++) {
+                const a = i / 60 * Math.PI * 2;
+                const r = 0.55 + 0.45 * Math.abs(Math.cos(a * 2.5));
+                i ? shape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : shape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            }
+            const COUNT = 5200;
+            const heads = new THREE.InstancedMesh(new THREE.ShapeGeometry(shape), basic(0xffffff), COUNT);
+            const hearts = new THREE.InstancedMesh(new THREE.CircleGeometry(0.3, 8), basic(0xf5c518), COUNT);
+            const colors = [0xffffff, 0xffffff, 0xfff27a, 0xffb7d0, 0xb9a7ff, 0xff8f6b].map(h => new THREE.Color(h));
+            const dummy = new THREE.Object3D();
+            for (let i = 0; i < COUNT; i++) {
+                const side = i % 2 ? 1 : -1;
+                const d = TRACK_HALF_WIDTH + 2.5 + Math.pow(Math.random(), 1.6) * 80;
+                const k = (d - TRACK_HALF_WIDTH - 0.5) / (130 - TRACK_HALF_WIDTH - 0.5);
+                const { pos } = trackSide(Math.random(), side * d, -1.2 - 7.8 * k + 0.6 + Math.random() * 1.8);
+                dummy.position.copy(pos);
+                dummy.rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.7, Math.random() * 6.28);
+                dummy.scale.setScalar(0.8 + Math.random() * 1.4);
+                dummy.updateMatrix();
+                heads.setMatrixAt(i, dummy.matrix);
+                heads.setColorAt(i, colors[Math.floor(Math.random() * colors.length)]);
+                dummy.position.y += 0.08;
+                dummy.updateMatrix();
+                hearts.setMatrixAt(i, dummy.matrix);
+            }
+            heads.frustumCulled = hearts.frustumCulled = false;
+            trackGroup.add(heads, hearts);
+
+            // Colinas suaves a lo lejos
+            const hillGeo = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+            const hillMats = [0x8fbf6a, 0x78ad5c, 0xa6cc80].map(basic);
+            for (let i = 0; i < 28; i++) {
+                const { pos } = trackSide(i / 28, (i % 2 ? 1 : -1) * (260 + Math.random() * 90), -60);
+                const hill = new THREE.Mesh(hillGeo, hillMats[i % 3]);
+                hill.position.copy(pos);
+                hill.scale.set(110 + Math.random() * 60, 55 + Math.random() * 45, 110 + Math.random() * 60);
+                trackGroup.add(hill);
+            }
+
+            // Arcos de enredadera con brotes
+            const vineGeo = new THREE.TorusGeometry(TRACK_HALF_WIDTH * 1.3, 0.55, 6, 32, Math.PI);
+            const budGeo = new THREE.IcosahedronGeometry(1.1, 0);
+            const vine = basic(0x3f7d3a);
+            const buds = [0xffffff, 0xffb7d0, 0xfff27a].map(basic);
+            for (let i = 0; i < 22; i++) {
+                const { pt, tan } = trackSide(i / 22, 0, 0);
+                const arch = new THREE.Mesh(vineGeo, vine);
+                arch.position.copy(pt);
+                arch.lookAt(pt.clone().add(tan));
+                for (let j = 1; j < 12; j++) {
+                    const a = j / 12 * Math.PI;
+                    const bud = new THREE.Mesh(budGeo, buds[(i + j) % 3]);
+                    bud.position.set(Math.cos(a) * TRACK_HALF_WIDTH * 1.3, Math.sin(a) * TRACK_HALF_WIDTH * 1.3, 0);
+                    arch.add(bud);
+                }
+                trackGroup.add(arch);
+            }
+
+            // Pétalos flotando
+            const petalGeo = new THREE.CircleGeometry(0.6, 6);
+            const petalMats = [0xffffff, 0xffc2d9, 0xfff6a8].map(basic);
+            for (let i = 0; i < 360; i++) {
+                const { pos } = trackSide(Math.random(), (Math.random() - 0.5) * 80, 2 + Math.random() * 28);
+                const m = new THREE.Mesh(petalGeo, petalMats[i % 3]);
+                m.position.copy(pos);
+                m.scale.set(1, 0.55, 1);
+                trackGroup.add(m);
+                fx.petals.push({ mesh: m, baseY: pos.y, phase: Math.random() * 6.28, spin: 0.5 + Math.random() * 1.5 });
+            }
+            trackGroup.userData.nurture = fx;
+        }
+
+        // 16 · LEVIATHAN: mar abierto, túnel submarino de cristal y serpiente marina
+        function makeLeviathan(size, count) {
+            const std = (color, glow) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: glow, metalness: 0.45, roughness: 0.35 });
+            const navy = std(0x0b1f66, 0.45), blue = std(0x143a8c, 0.45), celeste = std(0x7fdcff, 0.8);
+            const eye = new THREE.MeshBasicMaterial({ color: 0xd8fbff });
+            const ball = new THREE.SphereGeometry(1, 14, 10);
+            const fin = new THREE.ConeGeometry(0.45, 1.6, 4);
+            const part = (parent, geo, mat, pos, scale, rot = [0, 0, 0]) => {
+                const m = new THREE.Mesh(geo, mat);
+                m.position.set(pos[0], pos[1], pos[2]);
+                m.scale.set(scale[0], scale[1], scale[2]);
+                m.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(m);
+            };
+            const segments = [];
+
+            // Cabeza: hocico, mandíbula, ojos, cuernos y aletas laterales
+            const head = new THREE.Group();
+            part(head, ball, navy, [0, 0, 0], [1.25, 1.05, 1.6]);
+            part(head, ball, blue, [0, 0.15, 1.6], [0.8, 0.55, 1.4]);
+            part(head, ball, celeste, [0, -0.6, 1.3], [0.62, 0.22, 1.35], [0.22, 0, 0]);
+            [-1, 1].forEach(side => {
+                part(head, ball, eye, [side * 0.85, 0.5, 0.95], [0.22, 0.22, 0.3]);
+                part(head, fin, celeste, [side * 0.7, 1.2, -0.7], [0.7, 1.7, 0.7], [-0.9, 0, side * -0.4]);
+                part(head, fin, celeste, [side * 1.6, 0, -0.4], [0.5, 1.5, 1.6], [-0.5, 0, side * -1.4]);
+                part(head, fin, eye, [side * 0.35, -0.3, 2.6], [0.2, 0.45, 0.2], [Math.PI, 0, 0]);
+            });
+            head.scale.setScalar(size);
+            trackGroup.add(head);
+            segments.push(head);
+
+            // Cuerpo serpentino que se afina hacia la cola
+            for (let i = 1; i < count; i++) {
+                const k = 1 - 0.8 * i / count;
+                const seg = new THREE.Group();
+                part(seg, ball, i % 2 ? navy : blue, [0, 0, 0], [k, k, 1.25 * k]);
+                part(seg, ball, celeste, [0, -0.6 * k, 0], [0.6 * k, 0.45 * k, 0.9 * k]);
+                if (i % 2) part(seg, fin, celeste, [0, 1.25 * k, 0], [0.3 * k, k, 1.3 * k], [-0.6, 0, 0]);
+                if (i === count - 1) [-1, 1].forEach(side => part(seg, fin, celeste, [side * 0.5, 0, -1], [0.4, 1.4, 0.15], [-Math.PI / 2, 0, side * 0.6]));
+                seg.scale.setScalar(size);
+                trackGroup.add(seg);
+                segments.push(seg);
+            }
+            return segments;
+        }
+
+        function buildLeviathanSea(water) {
+            const fx = { fish: [], bubbles: [] };
+
+            // Océano con oleaje
+            const seaGeo = new THREE.PlaneGeometry(9000, 9000, 80, 80);
+            seaGeo.rotateX(-Math.PI / 2);
+            const sea = new THREE.Mesh(seaGeo, new THREE.MeshBasicMaterial({ color: 0x0d5f8f, transparent: true, opacity: 0.82, side: THREE.DoubleSide, depthWrite: false }));
+            sea.position.set(-1000, water, 0);
+            const foam = new THREE.Mesh(seaGeo, new THREE.MeshBasicMaterial({ color: 0x9fdcf2, wireframe: true, transparent: true, opacity: 0.16, depthWrite: false }));
+            foam.position.set(-1000, water + 0.4, 0);
+            trackGroup.add(sea, foam);
+            fx.sea = seaGeo;
+
+            // Tramo sumergido de la pista
+            const under = [];
+            for (let i = 0; i < 600; i++) {
+                if (trackCurve.getPointAt(i / 600).y < water + 5) under.push(i / 600);
+            }
+            const from = under.length ? under[0] : 0.3;
+            const to = under.length ? under[under.length - 1] : 0.6;
+            fx.from = from;
+            fx.to = to;
+
+            // Túnel de cristal con anillos de luz
+            const radius = TRACK_HALF_WIDTH * 1.6;
+            const path = [];
+            for (let i = 0; i <= 60; i++) {
+                const p = trackCurve.getPointAt(from + (to - from) * i / 60).clone();
+                p.y += 4;
+                path.push(p);
+            }
+            const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 240, radius, 24, false);
+            trackGroup.add(new THREE.Mesh(tube, new THREE.MeshBasicMaterial({ color: 0x1b6f9e, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false })));
+            const ringGeo = new THREE.TorusGeometry(radius, 0.45, 6, 40);
+            const portalGeo = new THREE.TorusGeometry(radius + 1.5, 2.4, 8, 40);
+            const light = new THREE.MeshBasicMaterial({ color: 0x7fe3ff });
+            for (let i = 0; i <= 40; i++) {
+                const { pos, tan } = trackSide(from + (to - from) * i / 40, 0, 4);
+                const ring = new THREE.Mesh(i === 0 || i === 40 ? portalGeo : ringGeo, light);
+                ring.position.copy(pos);
+                ring.lookAt(pos.clone().add(tan));
+                trackGroup.add(ring);
+            }
+
+            // Peces y burbujas alrededor del túnel
+            const fishGeo = new THREE.ConeGeometry(0.8, 3.2, 5);
+            fishGeo.rotateX(Math.PI / 2);
+            const fishMats = [0x7fe3ff, 0xffb45e, 0xe8f7ff].map(color => new THREE.MeshBasicMaterial({ color }));
+            const bubbleGeo = new THREE.SphereGeometry(0.45, 8, 6);
+            const bubbleMat = new THREE.MeshBasicMaterial({ color: 0xcdf3ff, transparent: true, opacity: 0.5 });
+            const around = (min, max) => {
+                const side = Math.random() < 0.5 ? -1 : 1;
+                return trackSide(from + Math.random() * (to - from), side * (radius + min + Math.random() * max), Math.random() * 30 - 15);
+            };
+            for (let i = 0; i < 180; i++) {
+                const { pos, tan } = around(5, 70);
+                if (pos.y > water - 3) pos.y = water - 3 - Math.random() * 20;
+                const fish = new THREE.Mesh(fishGeo, fishMats[i % 3]);
+                fish.position.copy(pos);
+                fish.lookAt(pos.clone().add(tan));
+                trackGroup.add(fish);
+                fx.fish.push({ mesh: fish, base: pos.clone(), dir: tan.clone(), phase: Math.random() * 6.28 });
+            }
+            for (let i = 0; i < 160; i++) {
+                const { pos } = around(2, 40);
+                const bubble = new THREE.Mesh(bubbleGeo, bubbleMat);
+                bubble.position.copy(pos);
+                bubble.scale.setScalar(0.5 + Math.random() * 1.6);
+                trackGroup.add(bubble);
+                fx.bubbles.push({ mesh: bubble, y: pos.y, phase: Math.random() * 40 });
+            }
+
+            // Leviatán que se enrosca alrededor del túnel, y coloso que emerge al centro del mar
+            fx.coil = makeLeviathan(6.5, 70);
+            fx.colossus = makeLeviathan(20, 60);
+            trackGroup.userData.leviathan = fx;
+            buildSeaDetails(water, from, to);
+        }
+
+        function animateLeviathan(dt) {
+            const lv = trackGroup.userData.leviathan;
+            if (!lv) return;
+            const t = state.totalTime;
+
+            const v = lv.sea.attributes.position;
+            for (let i = 0; i < v.count; i++) {
+                v.setY(i, Math.sin(v.getX(i) * 0.021 + t * 1.3) * 1.6 + Math.cos(v.getZ(i) * 0.017 + t) * 1.6);
+            }
+            v.needsUpdate = true;
+
+            // Posición en la espiral que rodea el túnel (d = distancia recorrida en t)
+            const span = lv.to - lv.from;
+            const head = t * 0.018;
+            const coilAt = (d) => {
+                const u = ((d % span) + span) % span;
+                const angle = d / span * Math.PI * 8 + t * 0.4;
+                const r = TRACK_HALF_WIDTH * 1.6 + 16;
+                return trackSide(lv.from + u, Math.cos(angle) * r, 4 + Math.sin(angle) * r).pos;
+            };
+            lv.coil.forEach((seg, i) => {
+                const d = head - i * 0.0011;
+                const p = coilAt(d);
+                const next = coilAt(d + 0.0008);
+                seg.position.copy(p);
+                if (p.distanceTo(next) < 80) seg.lookAt(next);
+                seg.visible = p.distanceTo(next) < 80;
+            });
+
+            // Coloso: nada en círculo, saliendo y hundiéndose como una serpiente de mar
+            const giantAt = (a) => new THREE.Vector3(-1000 + Math.cos(a) * 330, 35 + Math.sin(a * 6 - t * 0.9) * 100, Math.sin(a) * 330);
+            lv.colossus.forEach((seg, i) => {
+                const a = t * 0.11 - i * 0.033;
+                seg.position.copy(giantAt(a));
+                seg.lookAt(giantAt(a + 0.02));
+            });
+
+            lv.fish.forEach(f => {
+                f.mesh.position.copy(f.base).addScaledVector(f.dir, Math.sin(t * 0.8 + f.phase) * 14);
+            });
+            lv.bubbles.forEach(b => {
+                b.mesh.position.y = b.y + ((t * 6 + b.phase) % 25);
+            });
+        }
+
+        // Cielo o fondo marino según si la cámara está sobre o bajo el agua
+        function applyAtmosphere(cam) {
+            const c = CIRCUITS[state.circuitIdx];
+            if (c.waterLevel === undefined) return;
+            const deep = cam.position.y < c.waterLevel;
+            scene.fog.color.setHex(deep ? 0x04243d : c.fogColor);
+            scene.fog.density = deep ? 0.0028 : c.fogDensity;
+            scene.background.setHex(deep ? 0x04243d : c.skyColor);
+        }
+
+        // Detalles extra del circuito 16: costa, fauna y fondo marino
+        function buildSeaDetails(water, from, to) {
+            const fx = { birds: [], dolphins: [], boats: [], kelp: [], jellies: [], beams: null, whale: null };
+            const mats = {};
+            const mat = (color) => mats[color] || (mats[color] = new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.4, side: THREE.DoubleSide }));
+            const geo = {
+                ball: new THREE.SphereGeometry(1, 14, 10),
+                rock: new THREE.DodecahedronGeometry(1, 0),
+                cone: new THREE.ConeGeometry(1, 1, 8),
+                cyl: new THREE.CylinderGeometry(1, 1, 1, 10),
+                box: new THREE.BoxGeometry(1, 1, 1)
+            };
+            const add = (parent, g, color, pos, scale, rot = [0, 0, 0]) => {
+                const m = new THREE.Mesh(g, mat(color));
+                m.position.set(pos[0], pos[1], pos[2]);
+                m.scale.set(scale[0], scale[1], scale[2]);
+                m.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(m);
+                return m;
+            };
+            // Grupo colocado junto a la pista, a una altura absoluta
+            const spot = (t, lateral, y) => {
+                const { pos, tan } = trackSide(((t % 1) + 1) % 1, lateral, 0);
+                const g = new THREE.Group();
+                g.position.set(pos.x, y, pos.z);
+                trackGroup.add(g);
+                return { g, tan, pos };
+            };
+            const span = to - from;
+            const openSea = () => (to + 0.03 + Math.random() * (1 - span - 0.06)) % 1;
+
+            // ---------- Superficie ----------
+            // Islas con playa, selva y palmeras
+            for (let i = 0; i < 9; i++) {
+                const { g } = spot(to + 0.04 + i * (1 - span - 0.08) / 8, (i % 2 ? 1 : -1) * (170 + Math.random() * 90), water);
+                const r = 38 + Math.random() * 28;
+                add(g, geo.ball, 0xe8d29a, [0, 0, 0], [r, 7, r]);
+                add(g, geo.ball, 0x2f8a4e, [0, 4, 0], [r * 0.65, 14, r * 0.65]);
+                add(g, geo.rock, 0x6b7280, [r * 0.55, 6, r * 0.2], [9, 14, 9]);
+                for (let p = 0; p < 5; p++) {
+                    const a = p * 1.3 + i, x = Math.cos(a) * r * 0.6, z = Math.sin(a) * r * 0.6, h = 20 + Math.random() * 12;
+                    add(g, geo.cyl, 0x8b5e34, [x, h / 2 + 4, z], [1.1, h, 1.1], [0.08, 0, 0.1]);
+                    for (let l = 0; l < 6; l++) {
+                        const b = l * Math.PI / 3;
+                        add(g, geo.cone, 0x3fae5a, [x + Math.cos(b) * 5, h + 4, z + Math.sin(b) * 5], [1.8, 12, 0.5], [Math.sin(b) * 1.75, 0, -Math.cos(b) * 1.75]);
+                    }
+                }
+            }
+
+            // Faro sobre un peñasco, con haz giratorio
+            const tower = spot(to + 0.12, 115, water).g;
+            add(tower, geo.rock, 0x55606e, [0, 4, 0], [30, 18, 30]);
+            for (let k = 0; k < 6; k++) add(tower, geo.cyl, k % 2 ? 0xd9364a : 0xf4f6f8, [0, 24 + k * 11, 0], [9 - k * 0.7, 11, 9 - k * 0.7]);
+            add(tower, geo.cyl, 0xfff2a8, [0, 89, 0], [5, 8, 5]);
+            add(tower, geo.cone, 0xd9364a, [0, 98, 0], [7, 10, 7]);
+            fx.beams = new THREE.Group();
+            fx.beams.position.y = 89;
+            const beamGeo = new THREE.ConeGeometry(12, 130, 16, 1, true);
+            const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff6c0, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false });
+            [-1, 1].forEach(side => {
+                const beam = new THREE.Mesh(beamGeo, beamMat);
+                beam.position.x = side * 65;
+                beam.rotation.z = side * Math.PI / 2;
+                fx.beams.add(beam);
+            });
+            tower.add(fx.beams);
+
+            // Veleros meciéndose
+            const sail = new THREE.Shape();
+            sail.moveTo(0, 0); sail.lineTo(12, 0); sail.lineTo(0, 24);
+            const sailGeo = new THREE.ShapeGeometry(sail);
+            for (let i = 0; i < 12; i++) {
+                const { g } = spot(openSea(), (i % 2 ? 1 : -1) * (55 + Math.random() * 70), water + 1);
+                add(g, geo.ball, 0x7a3e22, [0, 0, 0], [4, 3, 13]);
+                add(g, geo.box, 0xd8b98a, [0, 2.5, 0], [6, 0.8, 18]);
+                add(g, geo.cyl, 0x5b3a1e, [0, 17, 0], [0.45, 30, 0.45]);
+                add(g, sailGeo, i % 3 ? 0xf8fafc : 0x7fdcff, [0, 6, 0.6], [1, 1, 1], [0, -Math.PI / 2, 0]);
+                g.rotation.y = Math.random() * 6.28;
+                fx.boats.push({ g, phase: Math.random() * 6.28 });
+            }
+
+            // Boyas luminosas que marcan el canal
+            for (let i = 0; i < 46; i++) {
+                const t = openSea(), side = i % 2 ? 1 : -1;
+                const { g } = spot(t, side * (TRACK_HALF_WIDTH + 9), water + 1);
+                add(g, geo.cyl, 0xf97316, [0, 1, 0], [1.8, 3, 1.8]);
+                add(g, geo.ball, 0xfff27a, [0, 4, 0], [1.1, 1.1, 1.1]);
+                fx.boats.push({ g, phase: i });
+            }
+
+            // Delfines saltando junto a la pista
+            for (let i = 0; i < 18; i++) {
+                const { g, tan, pos } = spot(openSea(), (i % 2 ? 1 : -1) * (32 + Math.random() * 25), water - 8);
+                add(g, geo.ball, 0x4f86b5, [0, 0, 0], [1.7, 1.9, 6]);
+                add(g, geo.ball, 0xdbeefa, [0, -0.7, 0.4], [1.3, 1.3, 4.6]);
+                add(g, geo.cone, 0x4f86b5, [0, 2.4, -0.4], [0.5, 2.8, 1.4], [-0.6, 0, 0]);
+                add(g, geo.cone, 0x4f86b5, [0, 0, 6.6], [0.7, 2.4, 0.7], [Math.PI / 2, 0, 0]);
+                add(g, geo.box, 0x4f86b5, [0, 0, -6.2], [5, 0.3, 1.6]);
+                fx.dolphins.push({ g, base: g.position.clone(), dir: tan.clone(), phase: Math.random() * 6.28 });
+            }
+
+            // Bandadas de gaviotas
+            for (let i = 0; i < 40; i++) {
+                const { g } = spot(openSea(), (Math.random() - 0.5) * 120, 55 + Math.random() * 45);
+                const wings = [-1, 1].map(side => {
+                    const pivot = new THREE.Group();
+                    add(pivot, geo.box, 0xffffff, [side * 2.2, 0, 0], [4.4, 0.18, 1.1]);
+                    g.add(pivot);
+                    return pivot;
+                });
+                add(g, geo.ball, 0xffffff, [0, 0, 0], [0.6, 0.6, 1.8]);
+                fx.birds.push({ g, wings, base: g.position.clone(), phase: Math.random() * 6.28 });
+            }
+
+            // Nubes y sol
+            for (let i = 0; i < 26; i++) {
+                const a = i / 26 * Math.PI * 2, d = 500 + (i % 3) * 420;
+                for (let p = 0; p < 4; p++) {
+                    const puff = add(trackGroup, geo.ball, 0xf4fbff, [-1000 + Math.cos(a) * d + p * 38, 330 + (i % 5) * 28, Math.sin(a) * d], [48 - p * 6, 17, 30]);
+                    puff.castShadow = false;
+                }
+            }
+            const sun = new THREE.Mesh(geo.ball, new THREE.MeshBasicMaterial({ color: 0xfff4c2, fog: false }));
+            sun.position.set(-2100, 620, -1200);
+            sun.scale.setScalar(110);
+            trackGroup.add(sun);
+
+            // ---------- Fondo marino ----------
+            const floorY = -128;
+            const floor = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), mat(0x2b5f6b));
+            floor.rotation.x = -Math.PI / 2;
+            floor.position.set(-1000, floorY, 0);
+            trackGroup.add(floor);
+            const reefT = () => from + Math.random() * span;
+            const flank = (min, extra) => (Math.random() < 0.5 ? -1 : 1) * (min + Math.random() * extra);
+
+            // Arrecife: corales ramificados, corales cerebro y rocas
+            const coral = [0xff6b8b, 0xffa24c, 0xc77dff, 0x4fe0c0, 0xffe066];
+            for (let i = 0; i < 90; i++) {
+                const { g } = spot(reefT(), flank(52, 90), floorY);
+                const color = coral[i % coral.length];
+                add(g, geo.rock, 0x33505c, [0, 2, 0], [8, 5, 8]);
+                if (i % 3 === 0) add(g, geo.ball, color, [0, 8, 0], [7, 6, 7]);
+                else for (let b = 0; b < 5; b++) {
+                    const lean = (b - 2) * 0.35, h = 10 + Math.random() * 14;
+                    add(g, geo.cone, color, [-Math.sin(lean) * h / 2, 4 + Math.cos(lean) * h / 2, (b % 2) * 3], [1.6, h, 1.6], [0, 0, lean]);
+                }
+            }
+
+            // Algas que se mecen
+            const leaf = new THREE.ConeGeometry(1.3, 1, 5);
+            leaf.translate(0, 0.5, 0);
+            for (let i = 0; i < 220; i++) {
+                const { g } = spot(reefT(), flank(46, 100), floorY);
+                add(g, leaf, i % 2 ? 0x1f9d6b : 0x57b85a, [0, 0, 0], [1, 24 + Math.random() * 46, 0.5]);
+                fx.kelp.push({ g, phase: Math.random() * 6.28 });
+            }
+
+            // Ruinas de una ciudad hundida: columnas y arcos
+            for (let i = 0; i < 9; i++) {
+                const { g, tan, pos } = spot(from + span * (i + 0.5) / 9, (i % 2 ? 1 : -1) * 85, floorY);
+                const h = 55 + (i % 3) * 14;
+                [-18, 18].forEach(x => {
+                    add(g, geo.cyl, 0x9db8ad, [x, h / 2, 0], [4, h, 4]);
+                    add(g, geo.box, 0xb8d0c4, [x, h + 2, 0], [11, 4, 11]);
+                });
+                if (i % 3 !== 1) add(g, geo.box, 0x9db8ad, [0, h + 7, 0], [50, 6, 9]);
+                g.lookAt(pos.x + tan.x, floorY, pos.z + tan.z);
+            }
+
+            // Barco hundido con cofre de oro
+            const wreck = spot(from + span * 0.62, -105, floorY + 8).g;
+            add(wreck, geo.ball, 0x4a3426, [0, 6, 0], [14, 12, 46]);
+            add(wreck, geo.box, 0x6b4a33, [0, 15, -6], [20, 2, 60]);
+            add(wreck, geo.cyl, 0x3a281c, [0, 36, 8], [1.6, 46, 1.6], [0.25, 0, 0.15]);
+            add(wreck, geo.cyl, 0x3a281c, [0, 28, -20], [1.4, 30, 1.4], [-0.45, 0, -0.2]);
+            add(wreck, geo.box, 0x8a5a2b, [24, 0, 20], [9, 6, 6]);
+            add(wreck, geo.ball, 0xffd34d, [24, 4, 20], [4, 2, 2.6]);
+            wreck.rotation.set(0.1, 0.6, 0.22);
+
+            // Medusas que laten
+            const bell = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+            const jellyMats = [0xff9be0, 0x9be8ff, 0xc9a7ff].map(color => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
+            for (let i = 0; i < 45; i++) {
+                const { g } = spot(reefT(), flank(48, 55), -35 - Math.random() * 55);
+                const dome = new THREE.Mesh(bell, jellyMats[i % 3]);
+                dome.scale.set(4, 3.2, 4);
+                g.add(dome);
+                for (let k = 0; k < 6; k++) {
+                    const a = k * Math.PI / 3;
+                    const arm = new THREE.Mesh(geo.cyl, jellyMats[i % 3]);
+                    arm.position.set(Math.cos(a) * 2.2, -4, Math.sin(a) * 2.2);
+                    arm.scale.set(0.18, 8, 0.18);
+                    g.add(arm);
+                }
+                fx.jellies.push({ g, dome, y: g.position.y, phase: Math.random() * 6.28 });
+            }
+
+            // Ballena que cruza junto al túnel
+            const whale = new THREE.Group();
+            add(whale, geo.ball, 0x3d6f94, [0, 0, 0], [11, 10, 32]);
+            add(whale, geo.ball, 0xcfe4ee, [0, -3.5, 5], [8.5, 7, 24]);
+            add(whale, geo.cone, 0x3d6f94, [0, 0, -37], [5, 20, 4], [-Math.PI / 2, 0, 0]);
+            add(whale, geo.box, 0x3d6f94, [0, 0, -48], [28, 1.4, 8]);
+            [-1, 1].forEach(side => add(whale, geo.box, 0x3d6f94, [side * 14, -4, 6], [16, 1.2, 6], [0, side * 0.4, side * -0.35]));
+            trackGroup.add(whale);
+            fx.whale = { g: whale, from, span };
+            trackGroup.userData.seaDetails = fx;
+        }
+
+        function animateSeaDetails(dt) {
+            const fx = trackGroup.userData.seaDetails;
+            if (!fx) return;
+            const t = state.totalTime;
+            const water = CIRCUITS[state.circuitIdx].waterLevel;
+            fx.beams.rotation.y += dt * 0.9;
+            fx.boats.forEach(b => {
+                b.g.position.y = water + 1 + Math.sin(t * 1.4 + b.phase) * 1.3;
+                b.g.rotation.z = Math.sin(t * 1.1 + b.phase) * 0.08;
+            });
+            fx.dolphins.forEach(d => {
+                const a = t * 1.7 + d.phase;
+                const along = -Math.cos(a) * 18;
+                d.g.position.set(d.base.x + d.dir.x * along, water - 6 + Math.sin(a) * 22, d.base.z + d.dir.z * along);
+                d.g.lookAt(d.g.position.x + d.dir.x * Math.sin(a) * 18, d.g.position.y + Math.cos(a) * 22, d.g.position.z + d.dir.z * Math.sin(a) * 18);
+            });
+            fx.birds.forEach(b => {
+                const a = t * 0.5 + b.phase;
+                b.g.position.set(b.base.x + Math.cos(a) * 30, b.base.y + Math.sin(a * 2) * 4, b.base.z + Math.sin(a) * 30);
+                b.g.rotation.y = -a;
+                b.wings[0].rotation.z = -Math.sin(t * 7 + b.phase) * 0.5;
+                b.wings[1].rotation.z = Math.sin(t * 7 + b.phase) * 0.5;
+            });
+            fx.kelp.forEach(k => { k.g.rotation.z = Math.sin(t * 0.9 + k.phase) * 0.16; });
+            fx.jellies.forEach(j => {
+                j.g.position.y = j.y + Math.sin(t * 0.7 + j.phase) * 7;
+                const beat = Math.sin(t * 2.6 + j.phase) * 0.6;
+                j.dome.scale.set(4 + beat, 3.2 - beat, 4 + beat);
+            });
+            // La ballena va y viene a lo largo del tramo sumergido
+            const w = fx.whale;
+            const phase = t * 0.12;
+            const u = w.from + w.span * (0.5 - 0.42 * Math.cos(phase));
+            const a = trackSide(u, 115, 0).pos;
+            const tan = trackCurve.getTangentAt(u).normalize();
+            const dir = Math.sin(phase) >= 0 ? 1 : -1;
+            w.g.position.set(a.x, -62 + Math.sin(t * 0.5) * 8, a.z);
+            w.g.lookAt(a.x + tan.x * dir, w.g.position.y, a.z + tan.z * dir);
+        }
+
+        // 17 · FUEGO PRIMORDIAL: lava, volcanes, antorchas, monolitos y muros de sonido
+        function buildPrimalFire() {
+            const fx = { flames: [], stacks: [], embers: [], emblems: [], lava: null };
+            const basic = (color) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+            const glow = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+            const rock = basic(0x1b100d), rock2 = basic(0x2e1a12), orange = basic(0xff6a00), yellow = basic(0xffc53d), stone = basic(0x3a2a24);
+            const flameOut = glow(0xff4d00, 0.75), flameIn = glow(0xffd34d, 0.85);
+            const cone = new THREE.ConeGeometry(1, 1, 9);
+            const boulder = new THREE.DodecahedronGeometry(1, 0);
+            const box = new THREE.BoxGeometry(1, 1, 1);
+            const add = (parent, geo, mat, pos, scale) => {
+                const m = new THREE.Mesh(geo, mat);
+                m.position.set(pos[0], pos[1], pos[2]);
+                m.scale.set(scale[0], scale[1], scale[2]);
+                parent.add(m);
+                return m;
+            };
+            const floorY = -95;
+
+            // Mar de lava con oleaje y costras de roca
+            const lavaGeo = new THREE.PlaneGeometry(9000, 9000, 70, 70);
+            lavaGeo.rotateX(-Math.PI / 2);
+            add(trackGroup, lavaGeo, basic(0xc92f00), [-1000, floorY, 0], [1, 1, 1]);
+            add(trackGroup, lavaGeo, new THREE.MeshBasicMaterial({ color: 0xffa22b, wireframe: true, transparent: true, opacity: 0.35 }), [-1000, floorY + 1, 0], [1, 1, 1]);
+            fx.lava = lavaGeo;
+            for (let i = 0; i < 130; i++) {
+                const { pos } = trackSide(Math.random(), (Math.random() < 0.5 ? -1 : 1) * (45 + Math.random() * 190), 0);
+                const r = 8 + Math.random() * 20;
+                add(trackGroup, boulder, i % 2 ? rock : rock2, [pos.x, floorY, pos.z], [r, r * 0.45, r]);
+            }
+
+            // Volcanes: uno colosal al centro y varios alrededor
+            const volcano = (x, z, radius, height) => {
+                const body = new THREE.CylinderGeometry(radius * 0.16, radius, height, 14, 1, true);
+                add(trackGroup, body, rock2, [x, floorY + height / 2, z], [1, 1, 1]);
+                add(trackGroup, boulder, yellow, [x, floorY + height, z], [radius * 0.16, radius * 0.06, radius * 0.16]);
+                const jet = add(trackGroup, cone, flameOut, [x, floorY + height + radius * 0.3, z], [radius * 0.14, radius * 0.6, radius * 0.14]);
+                fx.flames.push({ mesh: jet, h: radius * 0.6, phase: x });
+                for (let k = 0; k < 5; k++) {
+                    const a = k * 1.256 + radius;
+                    const flow = add(trackGroup, box, orange, [x + Math.cos(a) * radius * 0.57, floorY + height * 0.5, z + Math.sin(a) * radius * 0.57], [radius * 0.035, Math.hypot(height, radius * 0.84), radius * 0.035]);
+                    flow.lookAt(x, floorY + height * 0.5, z);
+                    flow.rotateX(Math.atan2(radius * 0.84, height));
+                }
+            };
+            volcano(-1000, 0, 360, 420);
+            for (let i = 0; i < 9; i++) {
+                const { pos } = trackSide((i + 0.5) / 9, (i % 2 ? 1 : -1) * 330, 0);
+                volcano(pos.x, pos.z, 90 + (i % 3) * 30, 150 + (i % 4) * 45);
+            }
+
+            // Columnas de roca a modo de cañón
+            const spire = new THREE.CylinderGeometry(0.45, 1, 1, 7);
+            for (let i = 0; i < 160; i++) {
+                const { pt, pos } = trackSide(i / 160, (i % 2 ? 1 : -1) * (48 + Math.random() * 55), 0);
+                const height = pt.y - floorY + 10 + Math.random() * 65;
+                const r = 6 + Math.random() * 11;
+                add(trackGroup, spire, i % 3 ? rock : rock2, [pos.x, floorY + height / 2, pos.z], [r, height, r]);
+            }
+
+            // Antorchas gigantes en los bordes de la pista
+            for (let i = 0; i < 56; i++) {
+                const { pos } = trackSide(i / 56, (i % 2 ? 1 : -1) * (TRACK_HALF_WIDTH + 5), 0);
+                add(trackGroup, box, stone, [pos.x, pos.y + 4, pos.z], [1.4, 10, 1.4]);
+                const outer = add(trackGroup, cone, flameOut, [pos.x, pos.y + 13, pos.z], [2.6, 8, 2.6]);
+                add(trackGroup, cone, flameIn, [pos.x, pos.y + 11.5, pos.z], [1.3, 5, 1.3]);
+                fx.flames.push({ mesh: outer, h: 8, phase: i * 1.7 });
+            }
+
+            // Arcos de piedra con colmillos
+            const archGeo = new THREE.TorusGeometry(TRACK_HALF_WIDTH * 1.5, 2.6, 6, 14, Math.PI);
+            [0.08, 0.1, 0.12, 0.45, 0.47, 0.49, 0.78, 0.8, 0.82].forEach((t, i) => {
+                const { pt, tan } = trackSide(t, 0, 0);
+                const arch = add(trackGroup, archGeo, stone, [pt.x, pt.y, pt.z], [1, 1, 1]);
+                arch.lookAt(pt.clone().add(tan));
+                for (let k = 2; k < 9; k += 2) {
+                    const a = k / 10 * Math.PI, r = TRACK_HALF_WIDTH * 1.5 - 3.5;
+                    const fang = add(arch, cone, i % 2 ? yellow : orange, [Math.cos(a) * r, Math.sin(a) * r, 0], [1, 4, 1]);
+                    fang.rotation.z = a + Math.PI / 2;
+                }
+            });
+
+            // Muros de altavoces que golpean a ritmo
+            const woofer = new THREE.TorusGeometry(1, 0.18, 8, 24);
+            for (let i = 0; i < 12; i++) {
+                const { pos, tan } = trackSide((i + 0.3) / 12, (i % 2 ? 1 : -1) * (TRACK_HALF_WIDTH + 20), 0);
+                const stack = new THREE.Group();
+                stack.position.copy(pos);
+                stack.lookAt(pos.clone().sub(tan));
+                // Pedestal de roca desde la lava, para que no floten
+                const base = pos.y - floorY;
+                add(stack, box, rock2, [0, -base / 2, 0], [10, base, 6]);
+                const cones = [];
+                for (let k = 0; k < 3; k++) {
+                    add(stack, box, rock, [0, 5 + k * 10.5, 0], [12, 10, 7]);
+                    cones.push(add(stack, woofer, k === 1 ? yellow : orange, [0, 5 + k * 10.5, 3.8], [3.4, 3.4, 3.4]));
+                    cones.push(add(stack, woofer, orange, [0, 5 + k * 10.5, -3.8], [3.4, 3.4, 3.4]));
+                }
+                trackGroup.add(stack);
+                fx.stacks.push({ cones, phase: i });
+            }
+
+            // Emblema original: hexágono, llama y barras de sonido
+            const flame = new THREE.Shape();
+            flame.moveTo(0, 12);
+            flame.bezierCurveTo(2, 6, 9, 3, 7, -4);
+            flame.bezierCurveTo(6, -10, -6, -10, -7, -4);
+            flame.bezierCurveTo(-8, 1, -4, 3, -3, 6);
+            flame.bezierCurveTo(-2, 2, 2, 3, 0, 12);
+            const flameGeo = new THREE.ShapeGeometry(flame);
+            const hex = new THREE.TorusGeometry(17, 1.1, 6, 6);
+            const makeEmblem = (position, size) => {
+                const g = new THREE.Group();
+                add(g, hex, yellow, [0, 0, 0], [1, 1, 1]);
+                add(g, flameGeo, orange, [0, 0, 0], [1, 1, 1]);
+                [-1, 1].forEach(z => add(g, flameGeo, yellow, [0, -3, z * 0.3], [0.45, 0.45, 1]));
+                [-12, -9.5, 9.5, 12].forEach((x, i) => add(g, box, orange, [x, -1, 0], [1.3, i === 1 || i === 2 ? 10 : 6, 0.6]));
+                g.position.copy(position);
+                g.scale.setScalar(size);
+                trackGroup.add(g);
+                return g;
+            };
+            // Gigante sobre el volcán central y pórticos sobre la pista
+            fx.emblems.push(makeEmblem(new THREE.Vector3(-1000, 510, 0), 6));
+            [0.02, 0.27, 0.52, 0.77].forEach(t => {
+                const { pos, tan } = trackSide(t, 0, 34);
+                makeEmblem(pos, 0.9).lookAt(pos.clone().sub(tan));
+            });
+
+            // Brasas flotando
+            const emberMats = [orange, yellow];
+            for (let i = 0; i < 320; i++) {
+                const { pos } = trackSide(Math.random(), (Math.random() - 0.5) * 110, -10);
+                const ember = add(trackGroup, boulder, emberMats[i % 2], [pos.x, pos.y, pos.z], [0.35, 0.35, 0.35]);
+                fx.embers.push({ mesh: ember, y: pos.y, phase: Math.random() * 45 });
+            }
+            trackGroup.userData.primalFire = fx;
+        }
+
+        function animatePrimalFire(dt) {
+            const fx = trackGroup.userData.primalFire;
+            if (!fx) return;
+            const t = state.totalTime;
+            fx.flames.forEach(f => { f.mesh.scale.y = f.h * (0.85 + Math.sin(t * 11 + f.phase) * 0.12 + Math.sin(t * 17 + f.phase * 2) * 0.1); });
+            const beat = Math.pow(1 - (t * 140 / 60) % 1, 4);
+            fx.stacks.forEach(st => st.cones.forEach(c => c.scale.setScalar(3.4 + beat * 0.9)));
+            fx.embers.forEach(e => { e.mesh.position.y = e.y + ((t * 9 + e.phase) % 45); });
+            fx.emblems.forEach(e => { e.rotation.y += dt * 0.35; });
+            const v = fx.lava.attributes.position;
+            for (let i = 0; i < v.count; i++) {
+                v.setY(i, Math.sin(v.getX(i) * 0.02 + t * 0.8) * 2 + Math.cos(v.getZ(i) * 0.016 + t * 0.6) * 2);
+            }
+            v.needsUpdate = true;
+        }
+
+        // 18 · SENDERO KITSUNE: torii, zorros espirituales, cerezos, faroles, pagodas y el monte Fuji
+        function buildKitsunePath() {
+            const fx = { foxfires: [], petals: [], tails: [], spirits: [] };
+            const mats = {};
+            const mat = (color) => mats[color] || (mats[color] = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+            const geo = {
+                box: new THREE.BoxGeometry(1, 1, 1),
+                cyl: new THREE.CylinderGeometry(1, 1, 1, 10),
+                cone: new THREE.ConeGeometry(1, 1, 8),
+                roof: new THREE.ConeGeometry(1, 1, 4),
+                ball: new THREE.SphereGeometry(1, 14, 10),
+                puff: new THREE.IcosahedronGeometry(1, 1)
+            };
+            const add = (parent, g, color, pos, scale, rot = [0, 0, 0]) => {
+                const m = new THREE.Mesh(g, mat(color));
+                m.position.set(pos[0], pos[1], pos[2]);
+                m.scale.set(scale[0], scale[1], scale[2]);
+                m.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(m);
+                return m;
+            };
+            const floorY = -60;
+            const flat = (t, lateral, y) => {
+                const { pos, tan } = trackSide(t, lateral, 0);
+                const g = new THREE.Group();
+                g.position.set(pos.x, y === undefined ? pos.y : y, pos.z);
+                trackGroup.add(g);
+                return { g, tan, pos };
+            };
+            const side = (i) => (i % 2 ? 1 : -1);
+
+            // Valle y estanques
+            add(trackGroup, geo.box, 0x1d3328, [-1000, floorY - 2, 0], [9000, 2, 9000]);
+            for (let i = 0; i < 30; i++) {
+                const { pos } = trackSide(i / 30, side(i) * (90 + Math.random() * 130), 0);
+                const r = 30 + Math.random() * 40;
+                add(trackGroup, geo.cyl, 0x2e4f86, [pos.x, floorY - 0.5 + i * 0.01, pos.z], [r, 0.6, r * 0.7]);
+            }
+
+            // Monte Fuji con cumbre nevada y luna llena
+            add(trackGroup, new THREE.CylinderGeometry(90, 620, 480, 40, 1, true), 0x3d3a72, [-1000, floorY + 240, 0], [1, 1, 1]);
+            add(trackGroup, new THREE.CylinderGeometry(90, 223, 121, 40, 1, true), 0xf1eefc, [-1000, floorY + 421, 0], [1.02, 1, 1.02]);
+            const moon = new THREE.Mesh(geo.ball, new THREE.MeshBasicMaterial({ color: 0xfff1cf, fog: false }));
+            moon.position.set(-2300, 800, -900);
+            moon.scale.setScalar(130);
+            trackGroup.add(moon);
+
+            // Túneles de torii bermellón, al estilo de un santuario
+            const half = TRACK_HALF_WIDTH + 2;
+            [0.03, 0.28, 0.53, 0.78].forEach(start => {
+                for (let i = 0; i < 16; i++) {
+                    const { g, tan, pos } = flat(start + i * 0.0036, 0);
+                    g.lookAt(pos.x + tan.x, pos.y + tan.y, pos.z + tan.z);
+                    [-half, half].forEach(x => {
+                        add(g, geo.cyl, 0xe0432b, [x, 9, 0], [1, 22, 1]);
+                        add(g, geo.cyl, 0x17121a, [x, -1, 0], [1.3, 3, 1.3]);
+                    });
+                    add(g, geo.box, 0xe0432b, [0, 16, 0], [half * 2 + 4, 1.4, 1.2]);
+                    add(g, geo.box, 0xe0432b, [0, 20, 0], [half * 2 + 8, 1.6, 1.6]);
+                    add(g, geo.box, 0x17121a, [0, 21.6, 0], [half * 2 + 10, 1.4, 2]);
+                }
+            });
+
+            // Zorro: cuerpo, cabeza con orejas y hocico, y abanico de colas
+            const makeFox = (parent, fur, tip, tails) => {
+                add(parent, geo.ball, fur, [0, 4, 0], [2.6, 3.6, 3]);
+                add(parent, geo.ball, tip, [0, 3.6, 2], [1.6, 2.6, 1.4]);
+                add(parent, geo.ball, fur, [0, 8.6, 1.4], [2.1, 1.9, 2]);
+                add(parent, geo.cone, tip, [0, 8, 3.8], [1, 2.6, 0.9], [Math.PI / 2, 0, 0]);
+                add(parent, geo.ball, 0x17121a, [0, 8, 5.2], [0.35, 0.35, 0.35]);
+                [-1, 1].forEach(x => {
+                    add(parent, geo.cone, fur, [x * 1.3, 11, 1], [0.9, 2.8, 0.6], [0, 0, -x * 0.25]);
+                    add(parent, geo.cone, 0xd9364a, [x * 1.3, 10.8, 1.35], [0.45, 1.8, 0.2], [0, 0, -x * 0.25]);
+                    add(parent, geo.box, 0xffd23f, [x * 0.8, 9, 3.2], [0.7, 0.25, 0.3], [0, 0, x * 0.3]);
+                    add(parent, geo.cyl, fur, [x * 1.3, 1.8, 2], [0.6, 3.6, 0.6]);
+                });
+                const list = [];
+                for (let k = 0; k < tails; k++) {
+                    const pivot = new THREE.Group();
+                    pivot.position.set(0, 3, -2);
+                    const spread = tails === 1 ? 0 : (k / (tails - 1) - 0.5) * 2.6;
+                    pivot.rotation.z = spread;
+                    pivot.rotation.x = -0.6;
+                    add(pivot, geo.ball, fur, [0, 4.5, 0], [1.2, 5, 1.2]);
+                    add(pivot, geo.cone, tip, [0, 10.5, 0], [1, 3.6, 1]);
+                    parent.add(pivot);
+                    list.push({ pivot, spread, phase: k * 0.7 });
+                }
+                return list;
+            };
+
+            // Estatuas guardianas sobre pedestal, con babero rojo
+            for (let i = 0; i < 24; i++) {
+                const { g, pos } = flat(i / 24 + 0.015, side(i) * (TRACK_HALF_WIDTH + 9));
+                const down = pos.y - floorY;
+                add(g, geo.box, 0x6b6478, [0, -down / 2, 0], [7, down, 9]);
+                makeFox(g, 0xd8d3e0, 0xffffff, 1);
+                add(g, geo.box, 0xd9364a, [0, 6, 2.9], [3, 2, 0.5]);
+                g.lookAt(trackCurve.getPointAt(i / 24 + 0.015).x, pos.y, trackCurve.getPointAt(i / 24 + 0.015).z);
+            }
+
+            // Kitsunes gigantes de nueve colas
+            const giant = (g, size, fur, tip) => {
+                g.scale.setScalar(size);
+                fx.tails.push(...makeFox(g, fur, tip, 9));
+            };
+            [[0.16, 1, 0xff8a1f], [0.41, -1, 0xf4f1ff], [0.66, 1, 0xf4f1ff], [0.91, -1, 0xff8a1f]].forEach(([t, dir, fur]) => {
+                const { g, pos } = flat(t, dir * 115, floorY);
+                giant(g, 7, fur, fur === 0xff8a1f ? 0xfff3e0 : 0xff8a65);
+                const look = trackCurve.getPointAt(t - 0.02);
+                g.lookAt(look.x, floorY, look.z);
+            });
+
+            // Zorros espirituales que corren junto a la pista
+            for (let i = 0; i < 5; i++) {
+                const g = new THREE.Group();
+                makeFox(g, 0x8fe9ff, 0xffffff, 3);
+                g.scale.setScalar(1.1);
+                trackGroup.add(g);
+                fx.spirits.push({ g, offset: i / 5, lateral: side(i) * (TRACK_HALF_WIDTH + 17) });
+            }
+
+            // Cerezos en flor
+            for (let i = 0; i < 150; i++) {
+                const { g } = flat(i / 150, side(i) * (38 + Math.random() * 80), floorY);
+                const h = 22 + Math.random() * 34;
+                add(g, geo.cyl, 0x4a2f2a, [0, h / 2, 0], [1.6, h, 1.6]);
+                const pink = [0xff9ec4, 0xffc2d9, 0xf27aa8][i % 3];
+                [[0, h + 4, 0, 11], [7, h, 3, 8], [-7, h + 1, -2, 8]].forEach(([x, y, z, r]) => add(g, geo.puff, pink, [x, y, z], [r, r * 0.75, r]));
+            }
+
+            // Bosquecillos de bambú
+            for (let i = 0; i < 14; i++) {
+                const { g } = flat((i + 0.6) / 14, side(i + 1) * 45, floorY);
+                for (let k = 0; k < 9; k++) {
+                    const h = 55 + Math.random() * 40, x = (Math.random() - 0.5) * 22, z = (Math.random() - 0.5) * 22;
+                    add(g, geo.cyl, 0x5f9e4a, [x, h / 2, z], [0.7, h, 0.7]);
+                    add(g, geo.cone, 0x8bc34a, [x, h + 3, z], [3, 9, 3]);
+                }
+            }
+
+            // Pagodas de cinco pisos
+            for (let i = 0; i < 6; i++) {
+                const { g } = flat((i + 0.2) / 6, side(i) * 175, floorY);
+                for (let k = 0; k < 5; k++) {
+                    const w = 26 - k * 3.4, y = k * 22;
+                    add(g, geo.box, 0xb8352a, [0, y + 7, 0], [w, 14, w]);
+                    add(g, geo.box, 0xffd27a, [0, y + 7, 0], [w * 0.35, 6, w + 0.6]);
+                    add(g, geo.roof, 0x221c2e, [0, y + 18, 0], [w * 1.15, 8, w * 1.15], [0, Math.PI / 4, 0]);
+                }
+                add(g, geo.cyl, 0xffd23f, [0, 120, 0], [0.8, 20, 0.8]);
+            }
+
+            // Faroles de papel colgantes a los lados
+            for (let i = 0; i < 90; i++) {
+                const { g } = flat(i / 90, side(i) * (TRACK_HALF_WIDTH + 3.5));
+                add(g, geo.ball, i % 3 ? 0xff5a36 : 0xffd27a, [0, 7, 0], [1.6, 2.1, 1.6]);
+                add(g, geo.box, 0x17121a, [0, 9.2, 0], [1.8, 0.5, 1.8]);
+                add(g, geo.box, 0x17121a, [0, 4.8, 0], [1.8, 0.5, 1.8]);
+                add(g, geo.cyl, 0x2a2230, [0, 2, 0], [0.25, 5, 0.25]);
+            }
+
+            // Fuegos de zorro (kitsunebi)
+            const fire = new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false });
+            for (let i = 0; i < 90; i++) {
+                const { pos } = trackSide(Math.random(), side(i) * (TRACK_HALF_WIDTH + 6 + Math.random() * 28), 5 + Math.random() * 18);
+                const wisp = new THREE.Mesh(geo.puff, fire);
+                wisp.position.copy(pos);
+                trackGroup.add(wisp);
+                fx.foxfires.push({ mesh: wisp, y: pos.y, phase: Math.random() * 6.28 });
+            }
+
+            // Pétalos de sakura en el aire
+            for (let i = 0; i < 320; i++) {
+                const { pos } = trackSide(Math.random(), (Math.random() - 0.5) * 70, 2 + Math.random() * 26);
+                const petal = add(trackGroup, geo.puff, i % 2 ? 0xffc2d9 : 0xff9ec4, [pos.x, pos.y, pos.z], [0.55, 0.12, 0.35]);
+                fx.petals.push({ mesh: petal, y: pos.y, phase: Math.random() * 28 });
+            }
+            trackGroup.userData.kitsune = fx;
+        }
+
+        function animateKitsune(dt) {
+            const fx = trackGroup.userData.kitsune;
+            if (!fx) return;
+            const t = state.totalTime;
+            fx.tails.forEach(tail => { tail.pivot.rotation.z = tail.spread + Math.sin(t * 1.4 + tail.phase) * 0.12; });
+            fx.foxfires.forEach(f => {
+                f.mesh.position.y = f.y + Math.sin(t * 1.8 + f.phase) * 2.5;
+                f.mesh.scale.setScalar(1.1 + Math.sin(t * 7 + f.phase) * 0.35);
+            });
+            fx.petals.forEach(p => {
+                p.mesh.position.y = p.y + 14 - ((t * 3 + p.phase) % 28);
+                p.mesh.rotation.x += dt * 2;
+                p.mesh.rotation.z += dt * 1.3;
+            });
+            fx.spirits.forEach(s => {
+                const u = (s.offset + t * 0.022) % 1;
+                const { pos, tan } = trackSide(u, s.lateral, 1 + Math.abs(Math.sin(t * 7 + s.offset * 20)) * 4);
+                s.g.position.copy(pos);
+                s.g.lookAt(pos.x + tan.x, pos.y + tan.y, pos.z + tan.z);
+            });
+        }
+
+        // 19 · DRAGÓN BOREAL: dragón original de aurora, cristales y partículas celestes
+        function buildBorealDragon() {
+            const fx = { body: [], crystals: [], beam: [], clouds: [], auroras: [] };
+            const std = (color, glow) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: glow, metalness: 0.5, roughness: 0.3, side: THREE.DoubleSide });
+            const light = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+            const indigo = std(0x6a55e8, 0.75), teal = std(0x2ee6d6, 0.8), gold = std(0xffd75e, 0.95);
+            const ball = new THREE.SphereGeometry(1, 14, 10);
+            const cone = new THREE.ConeGeometry(1, 1, 6);
+            const add = (parent, geo, mat, pos, scale, rot = [0, 0, 0]) => {
+                const m = new THREE.Mesh(geo, mat);
+                m.position.set(pos[0], pos[1], pos[2]);
+                m.scale.set(scale[0], scale[1], scale[2]);
+                m.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(m);
+                return m;
+            };
+
+            // Dragón blanco serpentino, enroscado sobre un punto fijo de la pista
+            const white = std(0xf4f6fb, 0.55), ivory = std(0xd9dfea, 0.45), mane = std(0xffe7a3, 0.6);
+            const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffd400 });
+            const black = new THREE.MeshBasicMaterial({ color: 0x151515 });
+            const anchor = trackSide(0.07, 0, 0);
+            const dragon = new THREE.Group();
+            dragon.position.copy(anchor.pos);
+            dragon.lookAt(anchor.pos.clone().sub(anchor.tan)); // de frente a quien llega
+            trackGroup.add(dragon);
+
+            // Columna del cuerpo: de la cola (atrás) a la cabeza (sobre la pista)
+            const spine = new THREE.CatmullRomCurve3([
+                [-80, 6, -170], [-55, 34, -140], [8, 76, -112], [58, 52, -82], [44, 26, -52],
+                [-24, 36, -40], [-46, 66, -18], [-12, 78, 4], [6, 58, 22], [0, 52, 38]
+            ].map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+            const COUNT = 120;
+            for (let i = 0; i < COUNT; i++) {
+                const u = i / (COUNT - 1);
+                const r = 1.2 + 4.6 * Math.min(1, u * 1.5);
+                const seg = new THREE.Group();
+                seg.position.copy(spine.getPointAt(u));
+                seg.lookAt(seg.position.clone().add(spine.getTangentAt(u)));
+                add(seg, ball, i % 2 ? white : ivory, [0, 0, 0], [r, r, r * 1.35]);
+                add(seg, ball, mane, [0, -r * 0.55, 0], [r * 0.6, r * 0.55, r]);
+                if (i % 3 === 0) add(seg, cone, mane, [0, r * 1.35, 0], [r * 0.25, r * 1.2, r * 0.6], [-0.7, 0, 0]);
+                // Cuatro patas con garras
+                if (i === 45 || i === 88) [-1, 1].forEach(x => {
+                    add(seg, ball, white, [x * r * 1.2, -r * 0.7, 0], [2, 4.5, 2], [0, 0, x * 0.7]);
+                    add(seg, ball, ivory, [x * r * 1.9, -r * 1.6, 2], [1.5, 1.5, 4]);
+                    [-1.4, 0, 1.4].forEach(k => add(seg, cone, mane, [x * r * 1.9 + k, -r * 1.75, 6.5], [0.5, 3, 0.5], [Math.PI / 2 + 0.2, 0, 0]));
+                });
+                if (i === 0) [-1, 0, 1].forEach(k => add(seg, cone, mane, [k * 2.5, 0, -7], [1, 11, 0.5], [-Math.PI / 2, 0, k * 0.35]));
+                dragon.add(seg);
+                fx.body.push({ seg, x: seg.position.x, y: seg.position.y, u });
+            }
+
+            // Cabeza: hocico largo, mandíbula abierta, cornamenta, melena y bigotes
+            const head = new THREE.Group();
+            head.position.set(0, 52, 44);
+            head.scale.setScalar(3.6);
+            dragon.add(head);
+            fx.head = head;
+            add(head, ball, white, [0, 0.3, 0], [2.4, 2, 2.4]);
+            add(head, ball, white, [0, 0.2, 3], [1.35, 0.85, 2.6]);
+            add(head, ball, ivory, [0, -1.9, 2.3], [1.1, 0.45, 2.3], [0.38, 0, 0]);
+            add(head, ball, black, [0, -0.9, 2.4], [0.9, 0.4, 1.8], [0.2, 0, 0]);
+            [-1, 1].forEach(x => {
+                add(head, ball, eyeMat, [x * 1.55, 1.05, 1.75], [0.62, 0.5, 0.45]);
+                add(head, ball, black, [x * 1.72, 1.05, 2.15], [0.13, 0.4, 0.1]);
+                add(head, ball, ivory, [x * 1.5, 1.75, 1.6], [0.9, 0.3, 0.7], [0, 0, x * 0.3]);
+                add(head, ball, black, [x * 0.55, 0.7, 5.4], [0.22, 0.2, 0.25]);
+                add(head, cone, white, [x * 0.7, -0.45, 4.4], [0.18, 1, 0.18], [Math.PI, 0, 0]);
+                // Cornamenta ramificada
+                add(head, cone, mane, [x * 1.5, 3.4, -1.4], [0.42, 4.8, 0.42], [-0.55, 0, x * -0.42]);
+                add(head, cone, mane, [x * 2.3, 3.8, -1], [0.26, 2.4, 0.26], [0, 0, x * -1.1]);
+                add(head, cone, mane, [x * 1.8, 4.7, -2.9], [0.24, 2.2, 0.24], [-1.2, 0, x * -0.3]);
+                // Melena
+                for (let k = 0; k < 5; k++) {
+                    add(head, cone, k % 2 ? mane : white, [x * (2 + k * 0.12), 1.2 - k * 0.65, -1.5], [0.5, 3.6, 0.25], [-1.35, 0, x * (-1 + k * 0.1)]);
+                }
+                const whisker = new THREE.CatmullRomCurve3([
+                    [1, 0, 5], [3, 0.8, 4.6], [4.8, 0.2, 2], [5.6, -1.6, -0.5], [6.8, -1, -3]
+                ].map(([a, b, c]) => new THREE.Vector3(a * x, b, c)));
+                add(head, new THREE.TubeGeometry(whisker, 24, 0.13, 6, false), mane, [0, 0, 0], [1, 1, 1]);
+            });
+
+            // Aliento de aurora, dirigido hacia arriba para no tapar la pista
+            const breath = new THREE.Group();
+            breath.position.set(0, -0.8, 5);
+            breath.rotation.x = -0.6;
+            head.add(breath);
+            const core = new THREE.CylinderGeometry(2.6, 0.4, 40, 16, 1, true);
+            core.rotateX(Math.PI / 2);
+            add(breath, core, light(0x6ee7b7, 0.25), [0, 0, 20], [1, 1, 1]);
+            const orbA = light(0x4ade80, 0.85), orbB = light(0xc084fc, 0.85);
+            for (let i = 0; i < 70; i++) {
+                const orb = add(breath, ball, i % 2 ? orbA : orbB, [0, 0, 0], [0.5, 0.5, 0.5]);
+                fx.beam.push({ orb, i });
+            }
+            dragon.traverse(o => { if (o.material) o.material.fog = false; });
+
+            // Cortinas de aurora alrededor
+            [0x22d3a8, 0x38bdf8, 0x8b5cf6].forEach((color, k) => {
+                const geo = new THREE.CylinderGeometry(1500 + k * 130, 1500 + k * 130, 260, 120, 1, true);
+                const p = geo.attributes.position;
+                for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * (7 + k * 2)) * 90);
+                const curtain = add(trackGroup, geo, light(color, 0.13), [-1000, 220 + k * 90, 0], [1, 1, 1]);
+                fx.auroras.push({ curtain, speed: (k % 2 ? -1 : 1) * 0.02 });
+            });
+
+            // Cristales flotantes
+            const gem = new THREE.OctahedronGeometry(1, 0);
+            const gems = [light(0x7fe3ff, 0.75), light(0x8b5cf6, 0.75)];
+            for (let i = 0; i < 90; i++) {
+                const { pos } = trackSide(i / 90, (i % 2 ? 1 : -1) * (35 + Math.random() * 90), Math.random() * 50 - 15);
+                const r = 3 + Math.random() * 8;
+                const crystal = add(trackGroup, gem, gems[i % 2], [pos.x, pos.y, pos.z], [r * 0.5, r * 1.4, r * 0.5]);
+                fx.crystals.push({ mesh: crystal, y: pos.y, phase: Math.random() * 6.28 });
+            }
+
+            // Partículas celestes por todo el circuito (dos capas de puntos, muy ligeras)
+            const dot = document.createElement('canvas');
+            dot.width = dot.height = 64;
+            const ctx = dot.getContext('2d');
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(0.35, 'rgba(255,255,255,0.7)');
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+            const map = new THREE.CanvasTexture(dot);
+            [[0x7fd8ff, 2.2, 4000], [0xbff4ff, 4.2, 1200]].forEach(([color, size, count], k) => {
+                const points = [];
+                for (let i = 0; i < count; i++) {
+                    points.push(trackSide(Math.random(), (Math.random() - 0.5) * 90, Math.random() * 40 - 6).pos);
+                }
+                const cloud = new THREE.Points(new THREE.BufferGeometry().setFromPoints(points),
+                    new THREE.PointsMaterial({ color, size, map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+                trackGroup.add(cloud);
+                fx.clouds.push({ cloud, phase: k * 3 });
+            });
+            trackGroup.userData.boreal = fx;
+        }
+
+        function animateBorealDragon(dt) {
+            const fx = trackGroup.userData.boreal;
+            if (!fx) return;
+            const t = state.totalTime;
+            // Ondulación del cuerpo en su sitio; la cabeza queda casi quieta
+            fx.body.forEach(b => {
+                const sway = 1 - b.u * 0.85;
+                b.seg.position.x = b.x + Math.sin(t * 1.5 - b.u * 9) * 5 * sway;
+                b.seg.position.y = b.y + Math.cos(t * 1.5 - b.u * 9) * 3 * sway;
+            });
+            fx.head.position.y = 52 + Math.sin(t * 1.2) * 1.5;
+            fx.head.rotation.y = Math.sin(t * 0.7) * 0.22;
+            fx.beam.forEach(({ orb, i }) => {
+                const d = (i * 0.57 + t * 20) % 40;
+                const a = d * 0.45 - t * 5 + (i % 2) * Math.PI;
+                const r = 0.6 + d * 0.06;
+                orb.position.set(Math.cos(a) * r, Math.sin(a) * r, d);
+                orb.scale.setScalar(0.35 + d * 0.012);
+            });
+            fx.crystals.forEach(c => {
+                c.mesh.position.y = c.y + Math.sin(t * 0.9 + c.phase) * 3;
+                c.mesh.rotation.y += dt * 0.8;
+            });
+            fx.clouds.forEach(c => {
+                c.cloud.position.y = Math.sin(t * 0.9 + c.phase) * 2.5;
+                c.cloud.material.opacity = 0.7 + Math.sin(t * 2 + c.phase) * 0.3;
+            });
+            fx.auroras.forEach(a => { a.curtain.rotation.y += dt * a.speed; });
+        }
+
+        // 20 · CASTILLO ASTRAL: fortalezas flotantes, luna azul y magia en el espacio
+        function buildAstralCastle() {
+            const fx = { runes: [], islands: [], crystals: [], motes: null };
+            const mats = {};
+            const mat = (color) => mats[color] || (mats[color] = new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.45, side: THREE.DoubleSide }));
+            const lit = (color) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+            const glow = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+            const window_ = lit(0x8fd8ff), windowWarm = lit(0xb26bff), trim = 0x8d7fc4;
+            const geo = {
+                box: new THREE.BoxGeometry(1, 1, 1),
+                cyl: new THREE.CylinderGeometry(1, 1, 1, 12),
+                cone: new THREE.ConeGeometry(1, 1, 12),
+                gem: new THREE.OctahedronGeometry(1, 0),
+                rock: new THREE.DodecahedronGeometry(1, 0),
+                ball: new THREE.SphereGeometry(1, 32, 24)
+            };
+            const add = (parent, g, m, pos, scale, rot = [0, 0, 0]) => {
+                const mesh = new THREE.Mesh(g, typeof m === 'number' ? mat(m) : m);
+                mesh.position.set(pos[0], pos[1], pos[2]);
+                mesh.scale.set(scale[0], scale[1], scale[2]);
+                mesh.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(mesh);
+                return mesh;
+            };
+            const STONE = 0x3f3a5c, STONE2 = 0x2a2643, ROOF = 0x1b1238, GOLD = 0xbfa6ff;
+
+            // Ventana ojival (lanceta)
+            const lancetShape = new THREE.Shape();
+            lancetShape.moveTo(-0.5, -1);
+            lancetShape.lineTo(0.5, -1);
+            lancetShape.lineTo(0.5, 0.35);
+            lancetShape.quadraticCurveTo(0.45, 0.8, 0, 1.15);
+            lancetShape.quadraticCurveTo(-0.45, 0.8, -0.5, 0.35);
+            const lancet = new THREE.ShapeGeometry(lancetShape);
+            const spire = new THREE.ConeGeometry(1, 1, 8);
+            const pinnacle = (parent, x, y, z, size) => {
+                add(parent, geo.box, STONE2, [x, y + size, z], [size * 0.8, size * 2, size * 0.8]);
+                add(parent, spire, ROOF, [x, y + size * 4, z], [size * 0.7, size * 4, size * 0.7]);
+                add(parent, geo.gem, lit(GOLD), [x, y + size * 6.4, z], [size * 0.25, size * 0.6, size * 0.25]);
+            };
+
+            // Torre gótica: aguja esbelta, pináculos, contrafuertes y lancetas encendidas
+            const tower = (parent, x, z, base, height, radius) => {
+                const top = base + height;
+                add(parent, geo.cyl, STONE, [x, base + height / 2, z], [radius * 0.92, height, radius * 0.92]);
+                [0.3, 0.62, 1].forEach(k => add(parent, geo.cyl, trim, [x, base + height * k, z], [radius * 1.08, radius * 0.18, radius * 1.08]));
+                add(parent, spire, ROOF, [x, top + radius * 3.4, z], [radius * 1.05, radius * 6.8, radius * 1.05]);
+                add(parent, geo.gem, lit(GOLD), [x, top + radius * 7.4, z], [radius * 0.18, radius * 0.9, radius * 0.18]);
+                [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dz]) => {
+                    pinnacle(parent, x + dx * radius, top - radius * 0.3, z + dz * radius, radius * 0.28);
+                    add(parent, geo.box, STONE2, [x + dx * radius, base + height * 0.3, z + dz * radius], [radius * 0.34, height * 0.6, radius * 0.34]);
+                });
+                [0.45, 0.8].forEach((k, n) => [-1, 1].forEach(side => {
+                    add(parent, lancet, n ? window_ : windowWarm, [x + radius * 0.36, base + height * k, z + side * radius * 0.95], [radius * 0.28, radius * 0.7, 1]);
+                    add(parent, lancet, n ? window_ : windowWarm, [x - radius * 0.36, base + height * k, z + side * radius * 0.95], [radius * 0.28, radius * 0.7, 1]);
+                }));
+            };
+
+            // Rosetón: aro, radios y vidrio violeta
+            const rose = (parent, x, y, z, r) => {
+                add(parent, new THREE.CircleGeometry(r, 32), glow(0x7c5cff, 0.6), [x, y, z], [1, 1, 1]);
+                [1, 0.55].forEach(k => add(parent, new THREE.TorusGeometry(r * k, r * 0.07, 6, 32), trim, [x, y, z], [1, 1, 1]));
+                for (let i = 0; i < 6; i++) add(parent, geo.box, trim, [x, y, z], [r * 2, r * 0.08, r * 0.08], [0, 0, i * Math.PI / 6]);
+            };
+
+            // Puertas-castillo que la pista atraviesa
+            [0.07, 0.32, 0.57, 0.82].forEach(t => {
+                const { pos, tan } = trackSide(t, 0, 0);
+                const g = new THREE.Group();
+                g.position.copy(pos);
+                g.lookAt(pos.clone().add(tan));
+                trackGroup.add(g);
+                const inner = TRACK_HALF_WIDTH + 7;
+                [-1, 1].forEach(side => {
+                    tower(g, side * (inner + 8), 0, -35, 95, 8);
+                    tower(g, side * (inner + 34), -6, -45, 72, 7);
+                    add(g, geo.box, STONE2, [side * (inner + 21), 0, -2], [22, 50, 6]);
+                    [14, 28].forEach(x => add(g, lancet, window_, [side * (inner + x + 3), 12, 1.4], [3, 8, 1]));
+                    for (let k = 0; k < 3; k++) pinnacle(g, side * (inner + 14 + k * 7), 25, -2, 1.6);
+                    // Arbotante que une ambas torres
+                    add(g, geo.box, trim, [side * (inner + 21), 48, -3], [30, 2, 2], [0, 0, side * -0.55]);
+                });
+                // Arco ojival doble sobre la pista
+                [[inner, 48, 1.8, STONE], [inner - 2.2, 43, 0.8, trim]].forEach(([w, apex, thick, color]) => {
+                    [-1, 1].forEach(side => [-4, 4].forEach(z => {
+                        const curve = new THREE.QuadraticBezierCurve3(
+                            new THREE.Vector3(side * w, 16, z), new THREE.Vector3(side * w * 0.95, apex - 8, z), new THREE.Vector3(0, apex, z));
+                        add(g, new THREE.TubeGeometry(curve, 24, thick, 6, false), color, [0, 0, 0], [1, 1, 1]);
+                    }));
+                });
+                // Gablete con rosetón y aguja central
+                add(g, geo.box, STONE, [0, 55, 0], [30, 13, 6]);
+                rose(g, 0, 56, 3.4, 6);
+                rose(g, 0, 56, -3.4, 6);
+                [-1, 1].forEach(side => {
+                    add(g, geo.box, ROOF, [side * 8, 67, 0], [20, 2.4, 8], [0, 0, side * -0.62]);
+                    pinnacle(g, side * 16, 60, 0, 1.8);
+                });
+                pinnacle(g, 0, 70, 0, 3.2);
+            });
+
+            // Gran castillo sobre una isla flotante, al centro
+            const keep = new THREE.Group();
+            keep.position.set(-1000, 40, 0);
+            keep.scale.setScalar(3.2);
+            trackGroup.add(keep);
+            add(keep, geo.cone, 0x3a2f63, [0, -48, 0], [85, 96, 85], [Math.PI, 0, 0]);
+            add(keep, geo.cyl, 0x4a3f7a, [0, 2, 0], [86, 6, 86]);
+            add(keep, geo.box, STONE, [0, 28, 0], [52, 48, 52]);
+            add(keep, geo.cone, ROOF, [0, 68, 0], [36, 32, 36], [0, Math.PI / 4, 0]);
+            tower(keep, 0, 0, 40, 70, 10);
+            for (let i = 0; i < 8; i++) {
+                const a = i / 8 * Math.PI * 2;
+                tower(keep, Math.cos(a) * 62, Math.sin(a) * 62, 4, i % 2 ? 44 : 64, 8);
+                add(keep, geo.box, STONE2, [Math.cos(a + Math.PI / 8) * 58, 16, Math.sin(a + Math.PI / 8) * 58], [46, 24, 6], [0, -(a + Math.PI / 8) - Math.PI / 2, 0]);
+            }
+
+            // Fachada de catedral del castillo central: rosetones y arbotantes por los cuatro lados
+            for (let i = 0; i < 4; i++) {
+                const face = new THREE.Group();
+                face.rotation.y = i * Math.PI / 2;
+                keep.add(face);
+                rose(face, 0, 38, 26.6, 9);
+                [-18, 18].forEach(x => add(face, lancet, window_, [x, 22, 26.4], [5, 13, 1]));
+                add(face, lancet, windowWarm, [0, 14, 26.4], [9, 10, 1]);
+                [-20, 20].forEach(x => {
+                    pinnacle(face, x, 4, 42, 3);
+                    add(face, geo.box, trim, [x, 34, 34], [2, 2, 24], [0.62, 0, 0]);
+                });
+            }
+            // Aura arcana bajo el castillo
+            [105, 130].forEach((r, i) => add(keep, new THREE.TorusGeometry(r, 0.7, 6, 96), glow(i ? 0xc084fc : 0x7dd3fc, 0.55), [0, -8 - i * 14, 0], [1, 1, 1], [Math.PI / 2, 0, 0]));
+
+            // Torreones en islotes flotantes junto a la pista
+            for (let i = 0; i < 22; i++) {
+                const { pos } = trackSide((i + 0.5) / 22, (i % 2 ? 1 : -1) * (75 + Math.random() * 80), -10 + Math.random() * 30);
+                const g = new THREE.Group();
+                g.position.copy(pos);
+                trackGroup.add(g);
+                add(g, geo.cone, 0x3a2f63, [0, -18, 0], [20, 36, 20], [Math.PI, 0, 0]);
+                add(g, geo.cyl, 0x4a3f7a, [0, 1, 0], [20.5, 3, 20.5]);
+                tower(g, 0, 0, 2, 26 + Math.random() * 22, 6);
+                if (i % 2) tower(g, 11, 5, 2, 16, 3.5);
+                add(g, geo.gem, glow(0x60a5fa, 0.8), [0, -44, 0], [4, 9, 4]);
+                fx.islands.push({ g, y: pos.y, phase: Math.random() * 6.28 });
+            }
+
+            // Luna azul con cráteres y halo
+            const moon = new THREE.Group();
+            moon.position.set(-420, 560, 1900);
+            trackGroup.add(moon);
+            add(moon, geo.ball, new THREE.MeshBasicMaterial({ color: 0x6fb4ff, fog: false }), [0, 0, 0], [240, 240, 240]);
+            const crater = new THREE.MeshBasicMaterial({ color: 0x4a8be0, fog: false });
+            for (let i = 0; i < 22; i++) {
+                const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, -0.35 - Math.random() * 0.6).normalize();
+                const spotMesh = add(moon, geo.ball, crater, [dir.x * 238, dir.y * 238, dir.z * 238], [1, 1, 1]);
+                const r = 12 + Math.random() * 32;
+                spotMesh.scale.set(r, r, 5);
+                spotMesh.lookAt(moon.position.clone().addScaledVector(dir, 500));
+            }
+            [[280, 0.2], [340, 0.11], [430, 0.05]].forEach(([r, o]) => add(moon, geo.ball, glow(0x3b82f6, o), [0, 0, 0], [r, r, r]));
+
+            // Círculos rúnicos girando sobre la pista
+            const runeMat = glow(0x8fd0ff, 0.8);
+            [0.19, 0.44, 0.69, 0.94].forEach((t, n) => {
+                const { pos, tan } = trackSide(t, 0, 10);
+                const g = new THREE.Group();
+                g.position.copy(pos);
+                g.lookAt(pos.clone().add(tan));
+                const wheel = new THREE.Group();
+                g.add(wheel);
+                [1.7, 2.05].forEach(k => add(wheel, new THREE.TorusGeometry(TRACK_HALF_WIDTH * k, 0.35, 4, 64), runeMat, [0, 0, 0], [1, 1, 1]));
+                for (let i = 0; i < 24; i++) {
+                    const a = i / 24 * Math.PI * 2, r = TRACK_HALF_WIDTH * 1.87;
+                    add(wheel, i % 3 ? geo.box : geo.gem, runeMat, [Math.cos(a) * r, Math.sin(a) * r, 0], [1.2, 2.6, 0.4], [0, 0, a]);
+                }
+                trackGroup.add(g);
+                fx.runes.push({ wheel, speed: n % 2 ? -0.35 : 0.35 });
+            });
+
+            // Cristales mágicos y rocas flotantes
+            const magic = [glow(0x7dd3fc, 0.75), glow(0xc084fc, 0.75)];
+            for (let i = 0; i < 110; i++) {
+                const { pos } = trackSide(i / 110, (i % 2 ? 1 : -1) * (28 + Math.random() * 45), Math.random() * 40 - 16);
+                const crystal = i % 3 ? add(trackGroup, geo.gem, magic[i % 2], [pos.x, pos.y, pos.z], [1.8, 5, 1.8])
+                    : add(trackGroup, geo.rock, 0x3a2f63, [pos.x, pos.y - 6, pos.z], [5, 4, 5]);
+                fx.crystals.push({ mesh: crystal, y: crystal.position.y, phase: Math.random() * 6.28 });
+            }
+
+            // Polvo de hadas
+            const points = [];
+            for (let i = 0; i < 3500; i++) points.push(trackSide(Math.random(), (Math.random() - 0.5) * 100, Math.random() * 45 - 8).pos);
+            fx.motes = new THREE.Points(new THREE.BufferGeometry().setFromPoints(points),
+                new THREE.PointsMaterial({ color: 0xb9dcff, size: 1.3, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+            trackGroup.add(fx.motes);
+            trackGroup.userData.astral = fx;
+        }
+
+        function animateAstralCastle(dt) {
+            const fx = trackGroup.userData.astral;
+            if (!fx) return;
+            const t = state.totalTime;
+            fx.runes.forEach(r => { r.wheel.rotation.z += dt * r.speed; });
+            fx.islands.forEach(i => { i.g.position.y = i.y + Math.sin(t * 0.6 + i.phase) * 3.5; });
+            fx.crystals.forEach(c => {
+                c.mesh.position.y = c.y + Math.sin(t * 1.1 + c.phase) * 2.5;
+                c.mesh.rotation.y += dt * 0.7;
+            });
+            fx.motes.position.y = Math.sin(t * 0.8) * 2;
+            fx.motes.material.opacity = 0.65 + Math.sin(t * 2.2) * 0.25;
+        }
+
+        // 21 · VALLE ALQUIMISTA: pociones gigantes, grimorios voladores, astrolabios y bosque de hongos
+        function buildAlchemyVale() {
+            const fx = { books: [], rings: [], bubbles: [], sand: [] };
+            const mats = {};
+            const mat = (color) => mats[color] || (mats[color] = new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.45, side: THREE.DoubleSide }));
+            const glass = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false });
+            const geo = {
+                box: new THREE.BoxGeometry(1, 1, 1),
+                cyl: new THREE.CylinderGeometry(1, 1, 1, 12),
+                ball: new THREE.SphereGeometry(1, 18, 14),
+                cap: new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+                cone: new THREE.ConeGeometry(1, 1, 12),
+                gem: new THREE.OctahedronGeometry(1, 0)
+            };
+            const add = (parent, g, m, pos, scale, rot = [0, 0, 0]) => {
+                const mesh = new THREE.Mesh(g, typeof m === 'number' ? mat(m) : m);
+                mesh.position.set(pos[0], pos[1], pos[2]);
+                mesh.scale.set(scale[0], scale[1], scale[2]);
+                mesh.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(mesh);
+                return mesh;
+            };
+            const floorY = -55;
+            const side = (i) => (i % 2 ? 1 : -1);
+            const place = (t, lateral, y) => {
+                const { pos } = trackSide(t, lateral, 0);
+                const g = new THREE.Group();
+                g.position.set(pos.x, y === undefined ? pos.y : y, pos.z);
+                trackGroup.add(g);
+                return g;
+            };
+            add(trackGroup, geo.box, 0x123524, [-1000, floorY - 2, 0], [9000, 2, 9000]);
+
+            // Bosque de hongos luminosos
+            const caps = [0xe0567a, 0x2dd4bf, 0xa78bfa, 0xffb454];
+            for (let i = 0; i < 150; i++) {
+                const g = place(i / 150, side(i) * (40 + Math.random() * 110), floorY);
+                const h = 14 + Math.random() * 45, r = 7 + Math.random() * 14;
+                add(g, geo.cyl, 0xe9dfc8, [0, h / 2, 0], [r * 0.2, h, r * 0.2]);
+                add(g, geo.cap, caps[i % 4], [0, h, 0], [r, r * 0.65, r]);
+                for (let k = 0; k < 4; k++) add(g, geo.ball, 0xfff6d8, [Math.cos(k * 1.57) * r * 0.6, h + r * 0.48, Math.sin(k * 1.57) * r * 0.6], [r * 0.1, r * 0.05, r * 0.1]);
+            }
+
+            // Matraces gigantes con pociones burbujeantes
+            const liquids = [0x39ff88, 0xff4fd8, 0x4fc3ff, 0xffa524];
+            for (let i = 0; i < 16; i++) {
+                const g = place((i + 0.4) / 16, side(i) * (85 + Math.random() * 40), floorY);
+                const r = 20 + Math.random() * 12, color = liquids[i % 4];
+                add(g, geo.ball, glass(0xd9fbff, 0.22), [0, r, 0], [r, r, r]);
+                add(g, geo.ball, glass(color, 0.75), [0, r * 0.8, 0], [r * 0.82, r * 0.68, r * 0.82]);
+                add(g, geo.cyl, glass(0xd9fbff, 0.3), [0, r * 2.2, 0], [r * 0.28, r * 0.9, r * 0.28]);
+                add(g, geo.cyl, 0x8b5e34, [0, r * 2.75, 0], [r * 0.33, r * 0.3, r * 0.33]);
+                for (let k = 0; k < 7; k++) {
+                    const b = add(g, geo.ball, glass(color, 0.7), [(Math.random() - 0.5) * r * 0.3, r * 3, (Math.random() - 0.5) * r * 0.3], [1.8, 1.8, 1.8]);
+                    fx.bubbles.push({ mesh: b, base: r * 2.9, phase: Math.random() * 30 });
+                }
+            }
+
+            // Grimorios que aletean junto a la pista
+            for (let i = 0; i < 44; i++) {
+                const g = place(i / 44 + 0.01, side(i) * (TRACK_HALF_WIDTH + 8 + Math.random() * 16));
+                const y = g.position.y + 9 + Math.random() * 14;
+                g.position.y = y;
+                g.rotation.y = Math.random() * 6.28;
+                const cover = [0x7a1f3d, 0x1f4e7a, 0x2f6b3a][i % 3];
+                const leaves = [-1, 1].map(dir => {
+                    const leaf = new THREE.Group();
+                    add(leaf, geo.box, cover, [dir * 2.6, -0.3, 0], [5.2, 0.4, 6.6]);
+                    add(leaf, geo.box, 0xfdf3d0, [dir * 2.5, 0.15, 0], [4.8, 0.5, 6]);
+                    g.add(leaf);
+                    return leaf;
+                });
+                add(g, geo.cyl, 0xffd166, [0, -0.3, 0], [0.45, 6.8, 0.45], [Math.PI / 2, 0, 0]);
+                fx.books.push({ g, leaves, y, phase: Math.random() * 6.28 });
+            }
+
+            // Astrolabios dorados que la pista atraviesa
+            [0.07, 0.32, 0.57, 0.82].forEach(t => {
+                const { pos, tan } = trackSide(t, 0, 8);
+                const g = new THREE.Group();
+                g.position.copy(pos);
+                g.lookAt(pos.clone().add(tan));
+                trackGroup.add(g);
+                [1.7, 2.1, 2.5].forEach((k, n) => {
+                    const ring = new THREE.Group();
+                    g.add(ring);
+                    add(ring, new THREE.TorusGeometry(TRACK_HALF_WIDTH * k, 0.8, 8, 72), 0xd9a93f, [0, 0, 0], [1, 1, 1]);
+                    for (let j = 0; j < 8; j++) {
+                        const a = j * Math.PI / 4;
+                        add(ring, geo.gem, j % 2 ? 0x2dd4bf : 0xfff0b3, [Math.cos(a) * TRACK_HALF_WIDTH * k, Math.sin(a) * TRACK_HALF_WIDTH * k, 0], [1.6, 2.4, 1.6], [0, 0, a]);
+                    }
+                    fx.rings.push({ ring, speed: (n % 2 ? -1 : 1) * (0.2 + n * 0.08) });
+                });
+            });
+
+            // Relojes de arena monumentales
+            for (let i = 0; i < 7; i++) {
+                const g = place((i + 0.8) / 7, side(i + 1) * 165, floorY);
+                [4, 104].forEach(y => add(g, geo.cyl, 0xb07a2a, [0, y, 0], [30, 7, 30]));
+                add(g, geo.cone, glass(0xd9fbff, 0.25), [0, 31, 0], [24, 48, 24]);
+                add(g, geo.cone, glass(0xd9fbff, 0.25), [0, 77, 0], [24, 48, 24], [Math.PI, 0, 0]);
+                add(g, geo.cone, 0xffd166, [0, 18, 0], [17, 22, 17]);
+                for (let k = 0; k < 3; k++) {
+                    const a = k * Math.PI * 2 / 3;
+                    add(g, geo.cyl, 0xb07a2a, [Math.cos(a) * 27, 54, Math.sin(a) * 27], [1.8, 100, 1.8]);
+                }
+                for (let k = 0; k < 8; k++) {
+                    const grain = add(g, geo.ball, 0xffd166, [0, 50, 0], [0.8, 1.4, 0.8]);
+                    fx.sand.push({ mesh: grain, phase: k * 4 });
+                }
+            }
+
+            // Gran orbe filosofal sobre un obelisco, al centro
+            add(trackGroup, geo.cone, 0x2b2540, [-1000, floorY + 130, 0], [90, 260, 90]);
+            const orb = new THREE.Group();
+            orb.position.set(-1000, 290, 0);
+            trackGroup.add(orb);
+            add(orb, geo.ball, 0x2dd4bf, [0, 0, 0], [60, 60, 60]);
+            add(orb, geo.ball, glass(0x8fffe8, 0.18), [0, 0, 0], [85, 85, 85]);
+            [110, 140].forEach((r, n) => {
+                const ring = new THREE.Group();
+                ring.rotation.x = 0.8 + n;
+                orb.add(ring);
+                add(ring, new THREE.TorusGeometry(r, 2.5, 8, 96), 0xd9a93f, [0, 0, 0], [1, 1, 1]);
+                fx.rings.push({ ring, speed: n ? -0.25 : 0.3 });
+            });
+
+            // Destellos mágicos
+            const points = [];
+            for (let i = 0; i < 3000; i++) points.push(trackSide(Math.random(), (Math.random() - 0.5) * 100, Math.random() * 40 - 8).pos);
+            trackGroup.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(points),
+                new THREE.PointsMaterial({ color: 0xffe29a, size: 1.2, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+            trackGroup.userData.alchemy = fx;
+        }
+
+        function animateAlchemyVale(dt) {
+            const fx = trackGroup.userData.alchemy;
+            if (!fx) return;
+            const t = state.totalTime;
+            fx.books.forEach(b => {
+                const flap = 0.35 + Math.sin(t * 4 + b.phase) * 0.35;
+                b.leaves[0].rotation.z = -flap;
+                b.leaves[1].rotation.z = flap;
+                b.g.position.y = b.y + Math.sin(t * 1.3 + b.phase) * 2;
+            });
+            fx.rings.forEach(r => { r.ring.rotation.z += dt * r.speed; });
+            fx.bubbles.forEach(b => { b.mesh.position.y = b.base + ((t * 8 + b.phase) % 30); });
+            fx.sand.forEach(g => { g.mesh.position.y = 52 - ((t * 20 + g.phase) % 32); });
+        }
+
+        function animateNewCircuits(dt) {
+            animateAlchemyVale(dt);
+            animateAstralCastle(dt);
+            animateBorealDragon(dt);
+            animateKitsune(dt);
+            animatePrimalFire(dt);
+            animateSeaDetails(dt);
+            animateLeviathan(dt);
+            const t = state.totalTime;
+            const gv = trackGroup.userData.ghostVoices;
+            if (gv) {
+                gv.gates.forEach(g => { g.mesh.material.opacity = 0.25 + 0.65 * Math.pow(Math.max(0, Math.sin(t * 4 - g.phase)), 2); });
+                gv.sigils.forEach(s => { s.mesh.rotation.z += dt * s.speed; });
+                gv.crystal.rotation.y += dt * 0.6;
+                gv.echoes.forEach(e => { e.mesh.scale.y = 1 + e.env * 9 * Math.abs(Math.sin(t * 5 + e.phase) * Math.sin(t * 1.7 + e.phase * 0.3)); });
+                gv.glitches.forEach(g => {
+                    const step = Math.floor(t * 7 + g.phase);
+                    g.mesh.visible = step % 5 !== 0;
+                    g.mesh.position.x = g.base.x + (step % 11 === 0 ? 3.5 : 0);
+                });
+            }
+            const nu = trackGroup.userData.nurture;
+            if (nu) {
+                nu.petals.forEach(p => {
+                    p.mesh.position.y = p.baseY + Math.sin(t * 0.9 + p.phase) * 2.5;
+                    p.mesh.rotation.x += dt * p.spin;
+                    p.mesh.rotation.y += dt * p.spin * 0.6;
+                });
+            }
+        }
+
         function rebuildTrack() {
             const c = CIRCUITS[state.circuitIdx];
             TRACK_HALF_WIDTH = c.halfWidth || 14.5;
@@ -2092,6 +3812,15 @@
             trackGroup.userData.riftGroup = null;
             trackGroup.userData.riftCubes = [];
             trackGroup.userData.galaxyGroup = null;
+            trackGroup.userData.ghostVoices = null;
+            trackGroup.userData.nurture = null;
+            trackGroup.userData.leviathan = null;
+            trackGroup.userData.seaDetails = null;
+            trackGroup.userData.primalFire = null;
+            trackGroup.userData.kitsune = null;
+            trackGroup.userData.boreal = null;
+            trackGroup.userData.astral = null;
+            trackGroup.userData.alchemy = null;
             scene.fog.color.setHex(c.fogColor);
             scene.fog.density = c.fogDensity || 0.0018;
 
@@ -4063,6 +5792,22 @@
                     trackGroup.add(arch);
                     trackGroup.userData.pulseRings.push({ mesh: arch, phase: i * 0.42 });
                 }
+            } else if (c.id === 'ghost-voices') {
+                buildGhostVoices();
+            } else if (c.id === 'leviathan-sea') {
+                buildLeviathanSea(c.waterLevel);
+            } else if (c.id === 'primal-fire') {
+                buildPrimalFire();
+            } else if (c.id === 'kitsune-path') {
+                buildKitsunePath();
+            } else if (c.id === 'boreal-dragon') {
+                buildBorealDragon();
+            } else if (c.id === 'astral-castle') {
+                buildAstralCastle();
+            } else if (c.id === 'alchemy-vale') {
+                buildAlchemyVale();
+            } else if (c.id === 'nurture') {
+                buildNurture();
             } else if (c.id === 'orbital-city') {
                 const colors = [0x22d3ee, 0xff2bd6, 0xa855f7, 0xfde047];
 
@@ -4279,6 +6024,7 @@
             hangarGroup.visible = false;
             rebuildTrack();
             trackGroup.visible = true;
+            setSky(CIRCUITS[state.circuitIdx].skyColor);
 
             entitiesGroup.clear();
             racersGroup.clear();
@@ -4312,7 +6058,7 @@
                     const ship = SHIPS[(state.p1ShipIdx + state.p2ShipIdx + rIdx + 1) % SHIPS.length];
                     const mesh = buildShipMesh(ship);
                     racersGroup.add(mesh);
-                    return { ship, progress: 0.014 * (rIdx + 1), lane: rIdx === 0 ? -0.52 : 0.52, speedFactor: 0.94 + rIdx * 0.04, finishTime: null, mesh };
+                    return { ship, progress: 0.014 * (rIdx + 1), lane: rIdx === 0 ? -0.52 : 0.52, speedFactor: 1.07 + rIdx * 0.04, finishTime: null, mesh };
                 });
             } else {
                 state.players = [createPlayerObj('J1', state.p1ShipIdx, 0)];
@@ -4320,7 +6066,7 @@
                     const ship = SHIPS[(state.p1ShipIdx + rIdx + 1) % SHIPS.length];
                     const mesh = buildShipMesh(ship);
                     racersGroup.add(mesh);
-                    return { ship, progress: 0.015 * (rIdx + 1), lane: [-0.55, 0, 0.55][rIdx], speedFactor: 0.93 + rIdx * 0.035, finishTime: null, mesh };
+                    return { ship, progress: 0.015 * (rIdx + 1), lane: [-0.55, 0, 0.55][rIdx], speedFactor: 1.07 + rIdx * 0.04, finishTime: null, mesh };
                 });
             }
 
@@ -4332,11 +6078,17 @@
             showToast(state.champ ? `CARRERA ${state.champ.round + 1}/${CHAMP_ROUNDS} // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}` : `VUELTA 1 // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}`);
         }
 
+        function setSky(color) {
+            scene.background.setHex(color || 0x000000);
+            starField.visible = !color;
+        }
+
         function returnToHangar() {
             state.mode = 'hangar';
             if (state.champ) { setCircuit(state.champ.start); state.champ = null; rebuildTrack(); }
             AudioEngine.updateEngine(0, false, false);
             trackGroup.visible = false;
+            setSky();
             entitiesGroup.clear();
             racersGroup.clear();
             hangarGroup.visible = true;
@@ -4481,12 +6233,20 @@
                 standings.classList.remove('hidden');
                 primary.textContent = 'CORRER DE NUEVO';
                 const entries = renderStandings();
+                document.getElementById('standingsPtsHead').classList.toggle('hidden', !state.champ);
                 if (state.champ) {
                     const table = scoreChampRound(entries);
                     const last = state.champ.round === CHAMP_ROUNDS - 1;
                     eye.textContent = `CAMPEONATO · CARRERA ${state.champ.round + 1}/${CHAMP_ROUNDS}`;
                     title.textContent = last ? `Campeón: ${table[0][0]}` : 'Línea de Meta';
-                    sub.textContent = 'General: ' + table.map(([n, pts]) => `${n} ${pts} pts`).join(' · ');
+                    // Puntos acumulados del campeonato, en la fila de cada nave
+                    sub.textContent = '';
+                    const totals = Object.fromEntries(table);
+                    document.querySelectorAll('#standingsBody tr').forEach((row, i) => {
+                        const cell = row.insertCell();
+                        cell.className = 'standings-time-cell';
+                        cell.textContent = totals[entries[i].label || entries[i].ship.name];
+                    });
                     primary.textContent = last ? 'NUEVO CAMPEONATO' : 'SIGUIENTE CIRCUITO';
                 }
             } else {
@@ -4643,7 +6403,9 @@
             state.rivals.forEach((r, idx) => {
                 const mod = 0.985 + Math.sin(state.totalTime * 0.45 + idx * 2.1) * 0.03;
                 // Velocidad propia según la nave, con un ajuste suave según la distancia al jugador líder
-                const topSpeed = (95 + (r.ship.stats.speed / 100) * 65) * speedMult;
+                // Mezcla la velocidad de su nave con la del jugador, para que elegir nave no rompa la dificultad
+                const refSpeed = (r.ship.stats.speed + state.players[0].ship.stats.speed) / 2;
+                const topSpeed = (95 + (refSpeed / 100) * 65) * speedMult;
                 const catchUp = 1 + Math.max(-0.05, Math.min(0.08, (leadProgress - r.progress) * 0.8));
                 r.speed = r.speed ?? 65;
                 r.stun = Math.max(0, (r.stun || 0) - dt);
@@ -4660,6 +6422,7 @@
             });
 
             // Animaciones del entorno
+            animateNewCircuits(dt);
             trackGroup.userData.rings?.forEach(g => { g.mesh.rotation.z += dt * g.speed; });
             trackGroup.userData.signs?.forEach(s => { s.mesh.position.y = s.baseY + Math.sin(state.totalTime * 1.6 + s.phase) * 1.4; });
 
@@ -5170,6 +6933,7 @@
                 camP1.updateProjectionMatrix();
                 renderer.setViewport(0, halfH, w, h - halfH);
                 renderer.setScissor(0, halfH, w, h - halfH);
+                applyAtmosphere(camP1);
                 renderer.render(scene, camP1);
 
                 // Mitad inferior: J2
@@ -5177,6 +6941,7 @@
                 camP2.updateProjectionMatrix();
                 renderer.setViewport(0, 0, w, halfH);
                 renderer.setScissor(0, 0, w, halfH);
+                applyAtmosphere(camP2);
                 renderer.render(scene, camP2);
 
                 renderer.setScissorTest(false);
@@ -5185,6 +6950,7 @@
                 camP1.updateProjectionMatrix();
                 renderer.setScissorTest(false);
                 renderer.setViewport(0, 0, w, h);
+                applyAtmosphere(camP1);
                 renderer.render(scene, camP1);
             }
         }
