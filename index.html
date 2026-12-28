@@ -790,7 +790,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate:</span> <span class="splitstream-title">Splitstream</span></h1>
-                    <p>Arrastra para orbitar · 17 naves · 12 circuitos · 1P y 2P local</p>
+                    <p>Arrastra para orbitar · 17 naves · 13 circuitos · 1P y 2P local</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -871,6 +871,7 @@
                     </div>
 
                     <button type="button" class="mode-toggle-btn" id="noObstaclesBtn" aria-pressed="false">SIN OBSTÁCULOS: OFF</button>
+                    <button type="button" class="mode-toggle-btn" id="champBtn" aria-pressed="false">CAMPEONATO (4 CIRCUITOS): OFF</button>
 
                     <div class="stat-bars">
                         <div class="stat-line">
@@ -1079,7 +1080,7 @@
         const CIRCUIT_KEY = 'alpha_split_circuit_v1';
         const LAP_KEY = 'alpha_split_best_lap_v1';
         const TRACK_SEGMENTS = 280;
-        const TRACK_HALF_WIDTH = 14.5;
+        let TRACK_HALF_WIDTH = 14.5; // cada circuito puede definir su propio ancho
 
         const SHIPS = [
             {
@@ -1295,6 +1296,12 @@
                     [330,100,690],[-80,155,770],[-475,30,650],[-770,-60,365],
                     [-820,90,-70],[-610,140,-415],[-265,55,-455]
                 ]
+            },
+            {
+                id: 'orbital-city', name: '13 · Orbital City',
+                fogColor: 0x05030f, roadColor: 0x0d0b1a, railColor: 0x22d3ee, archColor: 0xff2bd6,
+                fogDensity: 0.0017, speedMult: 1.04, halfWidth: 11,
+                points: [[0,0,0],[106,6,139],[281,18,136],[239,30,305],[351,18,440],[192,4,513],[156,-12,684],[0,0,605],[-156,6,684],[-192,18,513],[-351,30,440],[-239,18,305],[-281,4,136],[-106,-12,139]]
             }
         ];
 
@@ -2056,6 +2063,7 @@
 
         function rebuildTrack() {
             const c = CIRCUITS[state.circuitIdx];
+            TRACK_HALF_WIDTH = c.halfWidth || 14.5;
             trackCurve = new THREE.CatmullRomCurve3(c.points.map(([x,y,z]) => new THREE.Vector3(x,y,z)), true, 'catmullrom', 0.5);
             while (trackGroup.children.length > 0) trackGroup.remove(trackGroup.children[0]);
             trackGroup.userData.rings = [];
@@ -4055,6 +4063,47 @@
                     trackGroup.add(arch);
                     trackGroup.userData.pulseRings.push({ mesh: arch, phase: i * 0.42 });
                 }
+            } else if (c.id === 'orbital-city') {
+                const colors = [0x22d3ee, 0xff2bd6, 0xa855f7, 0xfde047];
+
+                // Túneles: tres tramos de marcos de neón cuadrados
+                const frameGeo = new THREE.TorusGeometry((TRACK_HALF_WIDTH + 3) * 1.414, 0.45, 6, 4);
+                const frameMats = colors.map(color => new THREE.MeshBasicMaterial({ color }));
+                [0.12, 0.45, 0.78].forEach((start, tunnel) => {
+                    for (let i = 0; i < 16; i++) {
+                        const t = start + i * 0.007;
+                        const pt = trackCurve.getPointAt(t);
+                        const tan = trackCurve.getTangentAt(t).normalize();
+                        const frame = new THREE.Mesh(frameGeo, frameMats[(tunnel + (i % 2)) % colors.length]);
+                        frame.position.copy(pt);
+                        frame.position.y += 5;
+                        frame.lookAt(frame.position.clone().add(tan));
+                        frame.rotateZ(Math.PI / 4);
+                        trackGroup.add(frame);
+                    }
+                });
+
+                // Edificios a ambos lados, sin invadir otros tramos de la pista
+                const samples = [];
+                for (let i = 0; i < 200; i++) samples.push(trackCurve.getPointAt(i / 200));
+                const bodyMat = new THREE.MeshBasicMaterial({ color: 0x0b0a18 });
+                const edgeMats = colors.map(color => new THREE.LineBasicMaterial({ color }));
+                for (let i = 0; i < 150; i++) {
+                    const t = (i % 75) / 75;
+                    const pt = trackCurve.getPointAt(t);
+                    const tan = trackCurve.getTangentAt(t).normalize();
+                    const right = new THREE.Vector3().crossVectors(tan, up).normalize();
+                    const side = i < 75 ? -1 : 1;
+                    const pos3 = pt.clone().addScaledVector(right, side * (TRACK_HALF_WIDTH + 22 + Math.random() * 40));
+                    if (samples.some(q => Math.hypot(q.x - pos3.x, q.z - pos3.z) < TRACK_HALF_WIDTH + 16)) continue;
+                    const width = 8 + Math.random() * 10, height = 30 + Math.random() * 90;
+                    const box = new THREE.BoxGeometry(width, height, width);
+                    const tower = new THREE.Mesh(box, bodyMat);
+                    tower.add(new THREE.LineSegments(new THREE.EdgesGeometry(box), edgeMats[i % colors.length]));
+                    tower.position.copy(pos3);
+                    tower.position.y += height / 2 - 30;
+                    trackGroup.add(tower);
+                }
             } else {
                 // Arcos y escenografía básica para los demás circuitos
                 const archMat = new THREE.MeshBasicMaterial({ color: c.archColor, wireframe: true });
@@ -4178,6 +4227,12 @@
                 e.currentTarget.classList.toggle('is-on', state.noObstacles);
             });
 
+            document.getElementById('champBtn').addEventListener('click', (e) => {
+                state.champOn = !state.champOn;
+                e.currentTarget.textContent = `CAMPEONATO (4 CIRCUITOS): ${state.champOn ? 'ON' : 'OFF'}`;
+                e.currentTarget.classList.toggle('is-on', state.champOn);
+                e.currentTarget.setAttribute('aria-pressed', String(state.champOn));
+            });
             document.getElementById('launchRaceBtn').addEventListener('click', startRace);
             state.bestLap = loadBestLap(CIRCUITS[state.circuitIdx].id);
             document.getElementById('hangarBestLap').textContent = formatSec(state.bestLap);
@@ -4217,6 +4272,9 @@
             AudioEngine.init();
             state.mode = 'race';
             state.totalTime = 0;
+            state.empWaves = [];
+            if (!state.champOn) state.champ = null;
+            else if (!state.champ) state.champ = { round: 0, start: state.circuitIdx, results: [] };
 
             hangarGroup.visible = false;
             rebuildTrack();
@@ -4233,8 +4291,13 @@
             const totalEnt = Math.max(18, state.totalLaps * 12);
             for (let i = 0; i < totalEnt; i++) {
                 const t = ((i + 1) / (totalEnt + 1)) * state.totalLaps;
-                const lane = [-0.62, 0, 0.62][i % 3];
                 const isGate = state.noObstacles ? true : (i % 3 === 0);
+                let lane = [-0.62, 0, 0.62][Math.floor(Math.random() * 3)];
+                if (isGate && CIRCUITS[state.circuitIdx].id === 'orbital-city') {
+                    // La puerta va por el interior de la curva, pegada al muro
+                    const a = trackCurve.getTangentAt(t % 1), b = trackCurve.getTangentAt((t + 0.02) % 1);
+                    lane = a.z * b.x - a.x * b.z > 0 ? -0.66 : 0.66;
+                }
                 const mesh = new THREE.Mesh(isGate ? padGeo : mineGeo, isGate ? padMat : mineMat);
                 entitiesGroup.add(mesh);
                 state.entities.push({ t, lane, isGate, active: true, mesh });
@@ -4266,11 +4329,12 @@
             document.getElementById('singleHud').classList.toggle('hidden', state.splitScreen);
             document.getElementById('splitHud').classList.toggle('hidden', !state.splitScreen);
             document.getElementById('splitDivider').classList.toggle('visible', state.splitScreen);
-            showToast(`VUELTA 1 // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}`);
+            showToast(state.champ ? `CARRERA ${state.champ.round + 1}/${CHAMP_ROUNDS} // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}` : `VUELTA 1 // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}`);
         }
 
         function returnToHangar() {
             state.mode = 'hangar';
+            if (state.champ) { setCircuit(state.champ.start); state.champ = null; rebuildTrack(); }
             AudioEngine.updateEngine(0, false, false);
             trackGroup.visible = false;
             entitiesGroup.clear();
@@ -4282,6 +4346,36 @@
             document.getElementById('modalOverlay').classList.add('hidden');
             document.getElementById('hangarOverlay').classList.remove('hidden');
             updateHangarDossier();
+        }
+
+        const CHAMP_ROUNDS = 4;
+        const CHAMP_POINTS = [10, 7, 5, 3];
+
+        function scoreChampRound(entries) {
+            const c = state.champ;
+            c.results[c.round] = entries.map((e, i) => ({ name: e.label || e.ship.name, pts: CHAMP_POINTS[i] || 0 }));
+            const total = {};
+            c.results.forEach(res => res.forEach(r => { total[r.name] = (total[r.name] || 0) + r.pts; }));
+            return Object.entries(total).sort((a, b) => b[1] - a[1]);
+        }
+
+        function setCircuit(idx) {
+            state.circuitIdx = idx;
+            document.getElementById('circuitSelect').value = String(idx);
+            state.bestLap = loadBestLap(CIRCUITS[idx].id);
+            document.getElementById('hangarBestLap').textContent = formatSec(state.bestLap);
+        }
+
+        function nextChampRace() {
+            const c = state.champ;
+            if (c.round < CHAMP_ROUNDS - 1) {
+                c.round++;
+                setCircuit((c.start + c.round) % CIRCUITS.length);
+            } else {
+                setCircuit(c.start);
+                state.champ = null;
+            }
+            startRace();
         }
 
         function triggerEMP(player) {
@@ -4318,6 +4412,21 @@
                     player.score += 200;
                 }
             }
+            let hit = 0;
+            for (const r of state.rivals) {
+                if (r.finishTime === null && Math.abs(r.progress - player.progress) < 0.04) {
+                    r.stun = 1.8;
+                    r.speed = (r.speed || 65) * 0.55;
+                    hit++;
+                }
+            }
+            for (const other of state.players) {
+                if (other !== player && other.finishTime === null && Math.abs(other.progress - player.progress) < 0.04) {
+                    other.speed *= 0.55;
+                    hit++;
+                }
+            }
+            if (hit > 0) showToast(`${player.id}: ${hit} NAVES FRENADAS`);
             if (cleared > 0) showToast(`${player.id}: ${cleared} MINAS DESTRUIDAS`);
         }
 
@@ -4330,6 +4439,7 @@
                 }))
             ];
             entries.sort((a, b) => (Math.abs(b.progress - a.progress) > 0.04 ? b.progress - a.progress : a.time - b.time));
+            const sorted = entries;
             document.getElementById('standingsBody').innerHTML = entries.map((e, i) => {
                 const isFirst = i === 0;
                 const tag = e.label ? `<span class="standings-tag ${e.label === 'J1' ? 'p1' : 'p2'}">${e.label}</span>` : '';
@@ -4342,6 +4452,7 @@
                         <td class="standings-time-cell">${formatSec(e.time)}s${alpha}</td>
                     </tr>`;
             }).join('');
+            return sorted;
         }
 
         function showModal(type) {
@@ -4369,7 +4480,15 @@
                 stats.classList.remove('hidden');
                 standings.classList.remove('hidden');
                 primary.textContent = 'CORRER DE NUEVO';
-                renderStandings();
+                const entries = renderStandings();
+                if (state.champ) {
+                    const table = scoreChampRound(entries);
+                    const last = state.champ.round === CHAMP_ROUNDS - 1;
+                    eye.textContent = `CAMPEONATO · CARRERA ${state.champ.round + 1}/${CHAMP_ROUNDS}`;
+                    title.textContent = last ? `Campeón: ${table[0][0]}` : 'Línea de Meta';
+                    sub.textContent = 'General: ' + table.map(([n, pts]) => `${n} ${pts} pts`).join(' · ');
+                    primary.textContent = last ? 'NUEVO CAMPEONATO' : 'SIGUIENTE CIRCUITO';
+                }
             } else {
                 eye.textContent = 'BRECHA EN EL CASCO';
                 title.textContent = 'Nave Destruida';
@@ -4520,10 +4639,16 @@
             }
 
             // Actualizar IA
-            const paceRef = state.players[0].speed;
+            const leadProgress = Math.max(...state.players.map(p => p.progress));
             state.rivals.forEach((r, idx) => {
                 const mod = 0.985 + Math.sin(state.totalTime * 0.45 + idx * 2.1) * 0.03;
-                r.progress += (paceRef * 1.35 * r.speedFactor * mod * dt) / curveLen;
+                // Velocidad propia según la nave, con un ajuste suave según la distancia al jugador líder
+                const topSpeed = (95 + (r.ship.stats.speed / 100) * 65) * speedMult;
+                const catchUp = 1 + Math.max(-0.05, Math.min(0.08, (leadProgress - r.progress) * 0.8));
+                r.speed = r.speed ?? 65;
+                r.stun = Math.max(0, (r.stun || 0) - dt);
+                r.speed += (topSpeed * r.speedFactor * catchUp * (r.stun > 0 ? 0.55 : 1) - r.speed) * Math.min(1, dt * 3);
+                r.progress += (r.speed * 1.35 * mod * dt) / curveLen;
                 if (r.finishTime === null && r.progress >= state.totalLaps) r.finishTime = state.totalTime;
                 const m = r.progress % 1;
                 const pt = trackCurve.getPointAt(m);
@@ -4963,6 +5088,8 @@
                     document.getElementById('modalOverlay').classList.add('hidden');
                     state.mode = 'race';
                     state.lastTime = performance.now();
+                } else if (state.mode === 'finished' && state.champ) {
+                    nextChampRace();
                 } else {
                     startRace();
                 }
