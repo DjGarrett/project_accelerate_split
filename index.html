@@ -790,7 +790,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate:</span> <span class="splitstream-title">Splitstream</span></h1>
-                    <p>Arrastra para orbitar · 21 naves · 22 circuitos · 1P y 2P local</p>
+                    <p>Arrastra para orbitar · 21 naves · 23 circuitos · 1P y 2P local</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -849,7 +849,7 @@
                     <p class="ship-role" id="dossierRole">Cuchillas gemelas en flecha invertida, turbina nuclear expuesta, morro partido y doble aleta vertical.</p>
 
                     <div class="circuit-row">
-                        <label class="hud-label" for="circuitSelect">Circuito (22 Pistas)</label>
+                        <label class="hud-label" for="circuitSelect">Circuito (23 Pistas)</label>
                         <select class="circuit-select" id="circuitSelect" aria-label="Seleccionar circuito 3D"></select>
                     </div>
 
@@ -1385,6 +1385,12 @@
                 fogColor: 0x0c0308, roadColor: 0x1d0d18, railColor: 0xffd34d, archColor: 0xff7a2f,
                 fogDensity: 0.00045, speedMult: 1.36,
                 points: [[0,0,0],[162,62,378],[-62,52,682],[-436,22,777],[-722,32,854],[-1000,30,1060],[-1378,-32,1162],[-1682,-82,938],[-1777,-52,564],[-1854,-2,278],[-2060,0,0],[-2162,2,-378],[-1938,52,-682],[-1564,82,-777],[-1278,32,-854],[-1000,-30,-1060],[-622,-32,-1162],[-318,-22,-938],[-223,-52,-564],[-146,-62,-278]]
+            },
+            {
+                id: 'porter-nebula', name: '23 · My Name Is Porter (XL)',
+                fogColor: 0x14040f, roadColor: 0x2a0f26, railColor: 0xff9ad5, archColor: 0xffc4e8,
+                fogDensity: 0.00045, speedMult: 1.3,
+                points: [[0,0,0],[-164,42,224],[-485,67,297],[-675,65,325],[-702,39,515],[-776,3,836],[-1000,-28,1000],[-1224,-42,836],[-1298,-39,515],[-1325,-25,325],[-1515,-11,297],[-1836,-3,224],[-2000,0,0],[-1836,3,-224],[-1515,11,-298],[-1325,25,-325],[-1298,39,-515],[-1224,42,-836],[-1000,28,-1000],[-776,-3,-836],[-702,-39,-515],[-675,-65,-325],[-485,-67,-298],[-164,-42,-224]]
             }
         ];
 
@@ -4016,9 +4022,296 @@
             });
         }
 
+        // 23 · MY NAME IS PORTER: nebulosa rosa y una gran flor de cristal que gira en el centro
+        function buildPorterNebula() {
+            const fx = { clouds: [], rings: [], flower: null, crown: null, motes: null };
+            const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+            const center = new THREE.Vector3(-1000, 150, 0);
+
+            // Textura de gas suave
+            const gas = () => {
+                const c = document.createElement('canvas');
+                c.width = c.height = 256;
+                const ctx = c.getContext('2d');
+                for (let i = 0; i < 100; i++) {
+                    const a = Math.random() * Math.PI * 2, d = Math.pow(Math.random(), 0.8) * 82;
+                    const x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d * 0.7;
+                    const r = 10 + Math.random() * Math.min(48, 122 - d);
+                    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+                    g.addColorStop(0, `rgba(255,255,255,${0.05 + Math.random() * 0.1})`);
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, 256, 256);
+                }
+                return new THREE.CanvasTexture(c);
+            };
+            const textures = [gas(), gas(), gas(), gas()];
+            const cloud = (pos, size, color, opacity) => {
+                const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: textures[Math.floor(Math.random() * 4)], color, opacity, rotation: Math.random() * 6.28, fog: false, ...additive }));
+                s.position.copy(pos);
+                s.scale.set(size, size, 1);
+                trackGroup.add(s);
+                fx.clouds.push({ s, opacity, phase: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.025 });
+            };
+            const palette = [0xff5fb8, 0xff8fd0, 0xd9468f, 0xffb6e1, 0xc86bff, 0xff7aa8];
+            const jitter = (x, y, z) => new THREE.Vector3((Math.random() - 0.5) * x, (Math.random() - 0.5) * y, (Math.random() - 0.5) * z);
+
+            // Bancos de nebulosa alrededor del recorrido
+            for (let i = 0; i < 44; i++) {
+                const { pos } = trackSide(i / 44, (i % 2 ? 1 : -1) * (180 + Math.random() * 180), Math.random() * 180 - 80);
+                for (let k = 0; k < 3; k++) cloud(pos.clone().add(jitter(150, 80, 150)), 180 + Math.random() * 180, palette[(i + k) % 6], 0.2 + Math.random() * 0.16);
+            }
+            // Telón en el horizonte
+            for (let i = 0; i < 44; i++) {
+                const a = i / 44 * Math.PI * 2;
+                cloud(new THREE.Vector3(center.x + Math.cos(a) * 2100, Math.sin(a * 3) * 260 + 100, Math.sin(a) * 2100), 850 + Math.random() * 450, palette[i % 6], 0.25);
+            }
+            // Cuna de nubes bajo la flor
+            for (let i = 0; i < 26; i++) {
+                const a = i / 26 * Math.PI * 2;
+                cloud(center.clone().add(new THREE.Vector3(Math.cos(a) * 270, -150 + Math.random() * 60, Math.sin(a) * 270)), 220 + Math.random() * 140, palette[i % 6], 0.16);
+            }
+
+            // Flor de cristal: tres coronas de pétalos, corazón de luz y anillos
+            const flower = new THREE.Group();
+            flower.position.copy(center);
+            trackGroup.add(flower);
+            fx.flower = flower;
+            const petalShape = new THREE.Shape();
+            petalShape.moveTo(0, 0);
+            petalShape.bezierCurveTo(0.55, 0.25, 0.5, 0.75, 0, 1.15);
+            petalShape.bezierCurveTo(-0.5, 0.75, -0.55, 0.25, 0, 0);
+            const petalGeo = new THREE.ExtrudeGeometry(petalShape, { depth: 0.03, bevelEnabled: false });
+            petalGeo.rotateX(Math.PI / 2); // tumbado, apuntando a +z
+            const edgeGeo = new THREE.EdgesGeometry(petalGeo);
+            const edgeMat = new THREE.LineBasicMaterial({ color: 0xfff0fa, fog: false });
+            [
+                { count: 10, size: 220, lift: 0.22, color: 0xd9468f },
+                { count: 8, size: 165, lift: 0.62, color: 0xff6fbe },
+                { count: 6, size: 110, lift: 1.05, color: 0xffb6e1 }
+            ].forEach((layer, n) => {
+                const material = new THREE.MeshStandardMaterial({ color: layer.color, emissive: layer.color, emissiveIntensity: 0.4, metalness: 0.45, roughness: 0.2, transparent: true, opacity: 0.88, side: THREE.DoubleSide, flatShading: true, fog: false });
+                for (let i = 0; i < layer.count; i++) {
+                    const pivot = new THREE.Group();
+                    pivot.rotation.y = (i + n * 0.5) / layer.count * Math.PI * 2;
+                    const petal = new THREE.Mesh(petalGeo, material);
+                    petal.add(new THREE.LineSegments(edgeGeo, edgeMat));
+                    petal.scale.setScalar(layer.size);
+                    petal.rotation.x = -layer.lift;
+                    pivot.add(petal);
+                    flower.add(pivot);
+                }
+            });
+            const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(34, 1), new THREE.MeshBasicMaterial({ color: 0xfff4fb, fog: false }));
+            heart.position.y = 50;
+            flower.add(heart);
+            [[190, 1, 0xffd6ef], [420, 0.55, 0xff6fbe], [760, 0.3, 0xd9468f]].forEach(([size, opacity, color]) => {
+                const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softParticleTex, color, opacity, fog: false, ...additive }));
+                s.position.y = 50;
+                s.scale.set(size, size, 1);
+                flower.add(s);
+            });
+            const crown = new THREE.Group();
+            crown.position.copy(center);
+            trackGroup.add(crown);
+            fx.crown = crown;
+            [[255, 1.6, 0.25], [295, 1.0, -0.4]].forEach(([r, tube, tilt]) => {
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 6, 128), new THREE.MeshBasicMaterial({ color: 0xffc4e8, opacity: 0.8, fog: false, ...additive }));
+                ring.rotation.set(Math.PI / 2 + tilt, 0, 0);
+                crown.add(ring);
+            });
+
+            // Polvo de estrellas por el circuito
+            const tones = [0xffffff, 0xff9ad5, 0xffc4e8, 0xd7a6ff].map(h => new THREE.Color(h));
+            const points = [], colors = [];
+            for (let i = 0; i < 4200; i++) {
+                const p = trackSide(Math.random(), (Math.random() < 0.5 ? -1 : 1) * (TRACK_HALF_WIDTH + 2 + Math.random() * 60), Math.random() * 46 - 8).pos;
+                points.push(p.x, p.y, p.z);
+                const c = tones[i % 4];
+                colors.push(c.r, c.g, c.b);
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+            geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+            fx.motes = new THREE.Points(geo, new THREE.PointsMaterial({ size: 2, map: softParticleTex, vertexColors: true, ...additive }));
+            trackGroup.add(fx.motes);
+
+            // Portales de luz rosa
+            for (let i = 0; i < 12; i++) {
+                const { pos, tan } = trackSide((i + 0.5) / 12, 0, 6);
+                const g = new THREE.Group();
+                g.position.copy(pos);
+                g.lookAt(pos.clone().add(tan));
+                [[1.75, 0.24, 0xff7ac8], [1.95, 0.1, 0xffe0f3]].forEach(([k, tube, color]) =>
+                    g.add(new THREE.Mesh(new THREE.TorusGeometry(TRACK_HALF_WIDTH * k, tube, 6, 80), new THREE.MeshBasicMaterial({ color, opacity: 0.75, ...additive }))));
+                trackGroup.add(g);
+                fx.rings.push({ g, phase: i * 0.7 });
+            }
+            trackGroup.userData.porter = fx;
+            buildPorterExtras();
+        }
+
+        // 23 · Ballena rosa que nada alrededor de la flor, carteles y espectros de audio
+        function buildPorterExtras() {
+            const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+
+            // Carteles de neón repartidos por el circuito
+            const c = document.createElement('canvas');
+            c.width = 1024; c.height = 160;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = 'rgba(30,4,22,0.85)';
+            ctx.fillRect(8, 8, 1008, 144);
+            ctx.shadowColor = '#ff5fb8';
+            ctx.shadowBlur = 18;
+            ctx.strokeStyle = '#ff8fd0';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(14, 14, 996, 132);
+            ctx.font = 'bold 66px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('My name is Porter Robinson', 512, 82, 950);
+            const signMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false });
+            [0.06, 0.22, 0.39, 0.56, 0.73, 0.9].forEach((t, i) => {
+                const { pos } = trackSide(t, (i % 2 ? 1 : -1) * (TRACK_HALF_WIDTH + 6), 17);
+                const sign = new THREE.Sprite(signMat);
+                sign.position.copy(pos);
+                sign.scale.set(34, 5.3, 1);
+                trackGroup.add(sign);
+            });
+
+            // Ballena (mira hacia +z)
+            const skin = new THREE.MeshStandardMaterial({ color: 0xff6fbe, emissive: 0xd9468f, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.35, fog: false });
+            const belly = new THREE.MeshStandardMaterial({ color: 0xffd6ec, emissive: 0xff9ad5, emissiveIntensity: 0.35, roughness: 0.4, fog: false });
+            const eye = new THREE.MeshBasicMaterial({ color: 0x2a0a1e, fog: false });
+            const ball = new THREE.SphereGeometry(1, 24, 16);
+            const add = (parent, material, pos, scale, rot = [0, 0, 0]) => {
+                const m = new THREE.Mesh(ball, material);
+                m.position.set(pos[0], pos[1], pos[2]);
+                m.scale.set(scale[0], scale[1], scale[2]);
+                m.rotation.set(rot[0], rot[1], rot[2]);
+                parent.add(m);
+                return m;
+            };
+            const whale = new THREE.Group();
+            add(whale, skin, [0, 0, 2], [5, 4.6, 10]);
+            add(whale, belly, [0, -1.5, 3], [4.3, 3.5, 8.6]);
+            add(whale, skin, [0, 0.3, -7], [2.6, 2.5, 6]);
+            [-1, 1].forEach(x => add(whale, eye, [x * 4.3, 0, 7], [0.55, 0.65, 0.65]));
+            const fins = [-1, 1].map(x => {
+                const pivot = new THREE.Group();
+                pivot.position.set(x * 4, -1.5, 3);
+                add(pivot, skin, [x * 3.2, 0, -1], [3.8, 0.45, 1.7], [0, x * 0.45, 0]);
+                whale.add(pivot);
+                return pivot;
+            });
+            const tail = new THREE.Group();
+            tail.position.set(0, 0.4, -11);
+            add(tail, skin, [0, 0, -1], [1.3, 1.2, 3]);
+            [-1, 1].forEach(x => add(tail, skin, [x * 2.8, 0, -3.8], [3.5, 0.4, 1.6], [0, x * 0.55, 0]));
+            whale.add(tail);
+            whale.visible = false;
+            trackGroup.add(whale);
+
+            // Estela: reserva de partículas que se reciclan
+            const COUNT = 1400;
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(COUNT * 3), 3));
+            const trail = new THREE.Points(geo, new THREE.PointsMaterial({ size: 9, map: softParticleTex, vertexColors: true, fog: false, ...additive }));
+            trail.frustumCulled = false;
+            trackGroup.add(trail);
+
+            // Espectros de audio junto a la pista y un anillo ecualizador bajo la flor
+            const bars = [];
+            const barGeo = new THREE.BoxGeometry(1, 1, 1);
+            const barMats = [0xff5fb8, 0xffc4e8, 0xc86bff].map(color => new THREE.MeshBasicMaterial({ color, opacity: 0.85, ...additive }));
+            for (let k = 0; k < 16; k++) {
+                for (let i = 0; i < 24; i++) {
+                    const { pos } = trackSide((k / 16 + 0.02 + i * 0.0009) % 1, (k % 2 ? 1 : -1) * (TRACK_HALF_WIDTH + 7), 2);
+                    const bar = new THREE.Mesh(barGeo, barMats[i % 6 === 0 ? 1 : (k % 2 ? 2 : 0)]);
+                    bar.position.copy(pos);
+                    bar.scale.set(0.7, 1, 0.7);
+                    trackGroup.add(bar);
+                    bars.push({ mesh: bar, phase: i * 0.5 + k, env: Math.sin((i + 0.5) / 24 * Math.PI), gain: 9 });
+                }
+            }
+            for (let i = 0; i < 120; i++) {
+                const a = i / 120 * Math.PI * 2;
+                const bar = new THREE.Mesh(barGeo, barMats[i % 3]);
+                bar.position.set(-1000 + Math.cos(a) * 320, 20, Math.sin(a) * 320);
+                bar.scale.set(7, 1, 7);
+                trackGroup.add(bar);
+                bars.push({ mesh: bar, phase: i * 0.37, env: 1, gain: 70 });
+            }
+            trackGroup.userData.porterBars = bars;
+
+            trackGroup.userData.porterWhale = { whale, fins, tail, trail, parts: Array.from({ length: COUNT }, () => ({ life: 0, v: new THREE.Vector3() })), next: 0 };
+        }
+
+        // Órbita de la ballena alrededor de la flor
+        function whaleOrbit(t) {
+            const a = -t * 0.28;
+            return new THREE.Vector3(-1000 + Math.cos(a) * 370, 185 + Math.sin(a * 3) * 50, Math.sin(a) * 370);
+        }
+
+        function animatePorterWhale(dt) {
+            const fx = trackGroup.userData.porterWhale;
+            if (!fx) return;
+            const t = state.totalTime;
+            const pos = fx.trail.geometry.attributes.position.array;
+            const col = fx.trail.geometry.attributes.color.array;
+            {
+                const w = fx.whale;
+                w.visible = true;
+                w.position.copy(whaleOrbit(t));
+                w.lookAt(whaleOrbit(t + 0.2));
+                w.scale.setScalar(4.5);
+                fx.tail.rotation.x = Math.sin(t * 2.4) * 0.35;
+                fx.fins.forEach((f, k) => { f.rotation.z = (k ? 1 : -1) * Math.sin(t * 1.7) * 0.3; });
+                w.updateMatrixWorld();
+                for (let k = 0; k < 5; k++) {
+                    const i = fx.next, p = fx.parts[i];
+                    fx.next = (fx.next + 1) % fx.parts.length;
+                    const at = w.localToWorld(new THREE.Vector3((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 5, -15));
+                    pos.set([at.x, at.y, at.z], i * 3);
+                    p.life = 1;
+                    p.v.set((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 4 - 1, (Math.random() - 0.5) * 5);
+                }
+            }
+            fx.parts.forEach((p, i) => {
+                p.life = Math.max(0, p.life - dt / 4.5);
+                pos[i * 3] += p.v.x * dt;
+                pos[i * 3 + 1] += p.v.y * dt;
+                pos[i * 3 + 2] += p.v.z * dt;
+                col.set([p.life, p.life * 0.42, p.life * 0.75], i * 3);
+            });
+            fx.trail.geometry.attributes.position.needsUpdate = true;
+            fx.trail.geometry.attributes.color.needsUpdate = true;
+        }
+
+        function animatePorterNebula(dt) {
+            const fx = trackGroup.userData.porter;
+            if (!fx) return;
+            const t = state.totalTime;
+            trackGroup.userData.porterBars?.forEach(b => { b.mesh.scale.y = 1 + b.env * b.gain * Math.abs(Math.sin(t * 5 + b.phase) * Math.sin(t * 1.7 + b.phase * 0.3)); });
+            const y = 150 + Math.sin(t * 0.5) * 9;
+            fx.flower.rotation.y += dt * 0.09; // giro lento
+            fx.flower.position.y = fx.crown.position.y = y;
+            fx.crown.rotation.y -= dt * 0.14;
+            fx.clouds.forEach(c => {
+                c.s.material.opacity = c.opacity * (0.85 + Math.sin(t * 0.5 + c.phase) * 0.15);
+                c.s.material.rotation += dt * c.spin;
+            });
+            fx.motes.position.y = Math.sin(t * 0.8) * 2;
+            fx.rings.forEach(r => { const s = 1 + Math.sin(t * 2.4 + r.phase) * 0.035; r.g.scale.set(s, s, 1); });
+        }
+
         function animateNewCircuits(dt) {
             animateCelestialNebula(dt);
             animateSupernova(dt);
+            animatePorterNebula(dt);
+            animatePorterWhale(dt);
             animateAstralCastle(dt);
             animateBorealDragon(dt);
             animateKitsune(dt);
@@ -4089,6 +4382,9 @@
             trackGroup.userData.astral = null;
             trackGroup.userData.celestial = null;
             trackGroup.userData.supernova = null;
+            trackGroup.userData.porter = null;
+            trackGroup.userData.porterWhale = null;
+            trackGroup.userData.porterBars = null;
             scene.fog.color.setHex(c.fogColor);
             scene.fog.density = c.fogDensity || 0.0018;
 
@@ -6076,6 +6372,8 @@
                 buildCelestialNebula();
             } else if (c.id === 'supernova') {
                 buildSupernova();
+            } else if (c.id === 'porter-nebula') {
+                buildPorterNebula();
             } else if (c.id === 'nurture') {
                 buildNurture();
             } else if (c.id === 'orbital-city') {
