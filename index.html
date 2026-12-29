@@ -790,7 +790,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate:</span> <span class="splitstream-title">Splitstream</span></h1>
-                    <p>Arrastra para orbitar · 21 naves · 23 circuitos · 1P y 2P local</p>
+                    <p>Arrastra para orbitar · 21 naves · 24 circuitos · 1P y 2P local</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -849,7 +849,7 @@
                     <p class="ship-role" id="dossierRole">Cuchillas gemelas en flecha invertida, turbina nuclear expuesta, morro partido y doble aleta vertical.</p>
 
                     <div class="circuit-row">
-                        <label class="hud-label" for="circuitSelect">Circuito (23 Pistas)</label>
+                        <label class="hud-label" for="circuitSelect">Circuito (24 Pistas)</label>
                         <select class="circuit-select" id="circuitSelect" aria-label="Seleccionar circuito 3D"></select>
                     </div>
 
@@ -1391,6 +1391,12 @@
                 fogColor: 0x14040f, roadColor: 0x2a0f26, railColor: 0xff9ad5, archColor: 0xffc4e8,
                 fogDensity: 0.00045, speedMult: 1.3,
                 points: [[0,0,0],[-164,42,224],[-485,67,297],[-675,65,325],[-702,39,515],[-776,3,836],[-1000,-28,1000],[-1224,-42,836],[-1298,-39,515],[-1325,-25,325],[-1515,-11,297],[-1836,-3,224],[-2000,0,0],[-1836,3,-224],[-1515,11,-298],[-1325,25,-325],[-1298,39,-515],[-1224,42,-836],[-1000,28,-1000],[-776,-3,-836],[-702,-39,-515],[-675,-65,-325],[-485,-67,-298],[-164,-42,-224]]
+            },
+            {
+                id: 'crystallized', name: '24 · Crystallized (XL)',
+                fogColor: 0x0a0820, roadColor: 0x14183a, railColor: 0xbff4ff, archColor: 0xc9a7ff,
+                fogDensity: 0.00065, speedMult: 1.34,
+                points: [[0,0,0],[-153,65,288],[-474,57,411],[-727,27,431],[-864,35,542],[-1040,30,780],[-1346,-35,942],[-1644,-87,831],[-1736,-57,506],[-1636,-5,194],[-1560,0,0],[-1636,5,-194],[-1736,57,-506],[-1644,87,-831],[-1346,35,-942],[-1040,-30,-780],[-864,-35,-542],[-727,-27,-431],[-474,-57,-411],[-153,-65,-288]]
             }
         ];
 
@@ -4307,10 +4313,241 @@
             fx.rings.forEach(r => { const s = 1 + Math.sin(t * 2.4 + r.phase) * 0.035; r.g.scale.set(s, s, 1); });
         }
 
+        // 24 · CRYSTALLIZED: cristales gigantes, lluvia de amatista, nieve y destellos
+        function buildCrystallized() {
+            const fx = { shards: [], rings: [], core: null, rain: null, drops: [], snow: null };
+            const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+            const center = new THREE.Vector3(-1040, 60, 0);
+            const crystalMat = (color, opacity) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, metalness: 0.7, roughness: 0.12, transparent: true, opacity, flatShading: true });
+            const mats = [0x8fd4ff, 0xd8f4ff, 0x5aa8f0, 0xbfe6ff].map(h => crystalMat(h, 0.82));
+            const edge = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+
+            // Prisma hexagonal con dos puntas, de altura 1 y radio 0.14
+            const profile = [[0, 0], [0.14, 0.14], [0.14, 0.78], [0, 1]].map(([x, y]) => new THREE.Vector2(x, y));
+            const prism = new THREE.LatheGeometry(profile, 6).toNonIndexed();
+            prism.computeVertexNormals();
+            const edges = new THREE.EdgesGeometry(prism, 20);
+            const crystal = (parent, size, mat, tiltX, tiltZ) => {
+                const m = new THREE.Mesh(prism, mat);
+                m.add(new THREE.LineSegments(edges, edge));
+                m.scale.setScalar(size);
+                m.rotation.set(tiltX, Math.random() * 6.28, tiltZ);
+                parent.add(m);
+                return m;
+            };
+            const cluster = (pos, size, count, n) => {
+                const g = new THREE.Group();
+                g.position.copy(pos);
+                crystal(g, size, mats[n % 4], 0, 0);
+                for (let k = 0; k < count; k++) {
+                    const a = k / count * Math.PI * 2;
+                    crystal(g, size * (0.4 + Math.random() * 0.3), mats[(n + k) % 4], Math.sin(a) * 0.7, -Math.cos(a) * 0.7);
+                }
+                trackGroup.add(g);
+                return g;
+            };
+
+            // Resplandor de fantasía en el horizonte y entre los cristales
+            const haze = [0x1e6fd9, 0x38bdf8, 0x6d7cff, 0x22d3ee];
+            for (let i = 0; i < 110; i++) {
+                const a = i / 110 * Math.PI * 2 * 3, d = i < 70 ? 1900 : 1180 + (i % 2) * 260;
+                const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softParticleTex, color: haze[i % 4], opacity: i < 70 ? 0.3 : 0.22, fog: false, ...additive }));
+                s.position.set(-1040 + Math.cos(a) * d, -60 + Math.random() * 330, Math.sin(a) * d);
+                const size = 550 + Math.random() * 450;
+                s.scale.set(size * 1.4, size * 0.75, 1);
+                trackGroup.add(s);
+            }
+
+            // Gran cúmulo central de cristales sobre roca oscura
+            const core = new THREE.Group();
+            core.position.copy(center);
+            trackGroup.add(core);
+            fx.core = core;
+            const rockGeo = new THREE.IcosahedronGeometry(1, 3);
+            const rp = rockGeo.attributes.position;
+            for (let i = 0; i < rp.count; i++) {
+                const x = rp.getX(i), y = rp.getY(i), z = rp.getZ(i);
+                const k = 1 + 0.22 * Math.sin(x * 9 + z * 5) * Math.sin(y * 8 - x * 4) + 0.1 * Math.sin((x + y + z) * 19);
+                rp.setXYZ(i, x * k, y * k, z * k);
+            }
+            rockGeo.computeVertexNormals();
+            const rock = new THREE.Mesh(rockGeo, new THREE.MeshStandardMaterial({ color: 0x14263d, emissive: 0x081426, roughness: 0.55, metalness: 0.6, flatShading: true }));
+            rock.scale.set(175, 80, 175);
+            rock.position.y = -75;
+            core.add(rock);
+            const up = new THREE.Vector3(0, 1, 0);
+            const spike = (x, y, z, size, width, mat) => {
+                const base = new THREE.Vector3(x, y, z);
+                const dir = new THREE.Vector3(x / 135, 0.95, z / 135).normalize();
+                const m = new THREE.Mesh(prism, mat);
+                m.add(new THREE.LineSegments(edges, edge));
+                m.position.copy(base);
+                m.quaternion.setFromUnitVectors(up, dir);
+                m.scale.set(size * width, size, size * width);
+                core.add(m);
+            };
+            spike(0, -60, 0, 330, 1.05, mats[1]);
+            [[55, 20, 265, 1], [-60, -15, 235, 1.1], [10, -65, 215, 1], [-20, 62, 190, 1.15]]
+                .forEach(([x, z, size], i) => spike(x, -50, z, size, 1, mats[i % 4]));
+            for (let i = 0; i < 34; i++) {
+                const a = i * 2.4, d = 45 + (i / 34) * 100;
+                spike(Math.cos(a) * d, -25 - d * 0.3, Math.sin(a) * d, 70 + Math.random() * 105, 1 + Math.random() * 0.35, mats[i % 4]);
+            }
+
+            // Fragmentos celestes: instancias para no afectar la fluidez
+            const gem = new THREE.OctahedronGeometry(1, 0);
+            const dummy = new THREE.Object3D();
+            const scatter = (parent, geo, list) => {
+                mats.forEach((mat, m) => {
+                    const own = list.filter((_, i) => i % 4 === m);
+                    const inst = new THREE.InstancedMesh(geo, mat, own.length);
+                    own.forEach((o, i) => {
+                        dummy.position.copy(o.pos);
+                        dummy.rotation.set(o.rx, o.ry, o.rz);
+                        dummy.scale.set(o.w, o.h, o.w);
+                        dummy.updateMatrix();
+                        inst.setMatrixAt(i, dummy.matrix);
+                    });
+                    inst.frustumCulled = false;
+                    parent.add(inst);
+                });
+            };
+            const piece = (pos, w, h, tilt) => ({ pos, w, h, rx: (Math.random() - 0.5) * tilt, ry: Math.random() * 6.28, rz: (Math.random() - 0.5) * tilt });
+
+            // Pedacitos incrustados en la roca
+            const druse = [];
+            for (let i = 0; i < 420; i++) {
+                const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * 170;
+                const y = -75 + 80 * Math.sqrt(Math.max(0, 1 - (d / 180) ** 2));
+                const size = 10 + Math.random() * 24;
+                druse.push(piece(new THREE.Vector3(Math.cos(a) * d, y, Math.sin(a) * d), size, size, 1.4));
+            }
+            scatter(core, prism, druse);
+
+            [[470, 0.3, 0x2f7de0], [190, 0.35, 0xd8f4ff]].forEach(([size, opacity, color]) => {
+                const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softParticleTex, color, opacity, fog: false, ...additive }));
+                glow.position.copy(center).y += 40;
+                glow.scale.set(size * 1.6, size * 1.6, 1);
+                trackGroup.add(glow);
+            });
+
+            // Anillos de partículas como los de Saturno
+            const saturn = new THREE.Group();
+            saturn.position.copy(center).y += 30;
+            saturn.rotation.set(0.24, 0, 0.18);
+            trackGroup.add(saturn);
+            [[232, 265, 3500, 0x5ab8ff, 6, 0.07], [282, 355, 11000, 0xd8f4ff, 6.5, 0.055],
+             [378, 432, 7500, 0x7cc8ff, 6.5, 0.042], [450, 466, 2200, 0xffffff, 7, 0.032]]
+                .forEach(([inner, outer, count, color, size, speed]) => {
+                    const pts = [];
+                    for (let i = 0; i < count; i++) {
+                        const a = Math.random() * Math.PI * 2, r = inner + Math.random() * (outer - inner);
+                        pts.push(new THREE.Vector3(Math.cos(a) * r, (Math.random() - 0.5) * 7, Math.sin(a) * r));
+                    }
+                    const ring = new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts),
+                        new THREE.PointsMaterial({ color, size, map: softParticleTex, opacity: 0.9, fog: false, ...additive }));
+                    saturn.add(ring);
+                    fx.shards.push({ mesh: ring, speed });
+                });
+            // Pedazos de cristal flotando dentro de los anillos
+            const belt = [];
+            for (let i = 0; i < 260; i++) {
+                const a = Math.random() * Math.PI * 2, r = 240 + Math.random() * 220, size = 2 + Math.random() * 6;
+                belt.push(piece(new THREE.Vector3(Math.cos(a) * r, (Math.random() - 0.5) * 14, Math.sin(a) * r), size, size * 2, 3));
+            }
+            const beltGroup = new THREE.Group();
+            saturn.add(beltGroup);
+            scatter(beltGroup, gem, belt);
+            fx.shards.push({ mesh: beltGroup, speed: 0.05 });
+
+            // Cristales esparcidos por todo el circuito
+            const growths = [];
+            for (let i = 0; i < 110; i++) {
+                const far = i % 3 === 0;
+                const { pos } = trackSide((i + Math.random() * 0.6) / 110, (i % 2 ? 1 : -1) * (TRACK_HALF_WIDTH + (far ? 110 : 28) + Math.random() * 70), far ? -30 : -18);
+                const size = (far ? 75 : 28) + Math.random() * 45;
+                growths.push(piece(pos, size, size, 0.2));
+                for (let k = 0; k < 6; k++) {
+                    const a = k / 6 * Math.PI * 2, h = size * (0.35 + Math.random() * 0.35);
+                    growths.push({ pos, w: h, h, rx: Math.sin(a) * 0.75, ry: 0, rz: -Math.cos(a) * 0.75 });
+                }
+            }
+            scatter(trackGroup, prism, growths);
+            const bits = [];
+            for (let i = 0; i < 900; i++) {
+                const side = Math.random() < 0.5 ? -1 : 1;
+                const { pos } = trackSide(Math.random(), side * (TRACK_HALF_WIDTH + 8 + Math.random() * 90), Math.random() * 65 - 25);
+                const size = 0.8 + Math.random() * 2.8;
+                bits.push(piece(pos, size, size * 2.2, 3));
+            }
+            const floating = new THREE.Group();
+            trackGroup.add(floating);
+            scatter(floating, gem, bits);
+            fx.floating = floating;
+
+            // Arcos de cristal sobre la pista
+            for (let i = 0; i < 14; i++) {
+                const { pos, tan } = trackSide((i + 0.5) / 14, 0, 0);
+                const arch = new THREE.Group();
+                arch.position.copy(pos);
+                arch.lookAt(pos.clone().add(tan));
+                for (let k = 0; k <= 10; k++) {
+                    const a = k / 10 * Math.PI, r = TRACK_HALF_WIDTH * 1.55;
+                    const m = new THREE.Mesh(gem, mats[(i + k) % 4]);
+                    m.position.set(Math.cos(a) * r, Math.sin(a) * r, 0);
+                    m.rotation.z = a - Math.PI / 2;
+                    m.scale.set(1.3, 4.2, 1.3);
+                    arch.add(m);
+                }
+                trackGroup.add(arch);
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(TRACK_HALF_WIDTH * 1.55, 0.18, 4, 64, Math.PI), new THREE.MeshBasicMaterial({ color: 0xbff4ff, opacity: 0.7, ...additive }));
+                arch.add(ring);
+                fx.rings.push({ m: ring, phase: i * 0.6 });
+            }
+
+            // Lluvia de amatista (trazos) y nieve
+            const COUNT = 1600;
+            const rainPos = new Float32Array(COUNT * 6);
+            for (let i = 0; i < COUNT; i++) {
+                const { pos } = trackSide(Math.random(), (Math.random() - 0.5) * 120, 0);
+                fx.drops.push({ x: pos.x, y: pos.y, z: pos.z, offset: Math.random() * 90, speed: 30 + Math.random() * 30 });
+            }
+            const rainGeo = new THREE.BufferGeometry();
+            rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+            fx.rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x9fdcff, opacity: 0.55, ...additive }));
+            fx.rain.frustumCulled = false;
+            trackGroup.add(fx.rain);
+            const flakes = [];
+            for (let i = 0; i < 4500; i++) flakes.push(trackSide(Math.random(), (Math.random() - 0.5) * 140, Math.random() * 60 - 8).pos);
+            fx.snow = new THREE.Points(new THREE.BufferGeometry().setFromPoints(flakes),
+                new THREE.PointsMaterial({ color: 0xe8fbff, size: 1.4, map: softParticleTex, ...additive }));
+            trackGroup.add(fx.snow);
+            trackGroup.userData.crystal = fx;
+            animateCrystallized(0);
+        }
+
+        function animateCrystallized(dt) {
+            const fx = trackGroup.userData.crystal;
+            if (!fx) return;
+            const t = state.totalTime;
+            fx.core.rotation.y += dt * 0.07;
+            fx.shards.forEach(sh => { sh.mesh.rotation.y += dt * sh.speed; });
+            fx.floating.position.y = Math.sin(t * 0.8) * 2.5;
+            const p = fx.rain.geometry.attributes.position.array;
+            fx.drops.forEach((d, i) => {
+                const y = d.y + 75 - ((d.offset + t * d.speed) % 90);
+                p.set([d.x, y, d.z, d.x, y + 3.5, d.z], i * 6);
+            });
+            fx.rain.geometry.attributes.position.needsUpdate = true;
+            fx.snow.position.y = Math.sin(t * 0.7) * 3;
+            fx.rings.forEach(r => { r.m.material.opacity = 0.3 + 0.6 * Math.abs(Math.sin(t * 2.5 + r.phase)); });
+        }
+
         function animateNewCircuits(dt) {
             animateCelestialNebula(dt);
             animateSupernova(dt);
             animatePorterNebula(dt);
+            animateCrystallized(dt);
             animatePorterWhale(dt);
             animateAstralCastle(dt);
             animateBorealDragon(dt);
@@ -4383,6 +4620,7 @@
             trackGroup.userData.celestial = null;
             trackGroup.userData.supernova = null;
             trackGroup.userData.porter = null;
+            trackGroup.userData.crystal = null;
             trackGroup.userData.porterWhale = null;
             trackGroup.userData.porterBars = null;
             scene.fog.color.setHex(c.fogColor);
@@ -6372,6 +6610,8 @@
                 buildCelestialNebula();
             } else if (c.id === 'supernova') {
                 buildSupernova();
+            } else if (c.id === 'crystallized') {
+                buildCrystallized();
             } else if (c.id === 'porter-nebula') {
                 buildPorterNebula();
             } else if (c.id === 'nurture') {
