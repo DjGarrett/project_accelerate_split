@@ -790,7 +790,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate:</span> <span class="splitstream-title">Splitstream</span></h1>
-                    <p>Arrastra para orbitar · 20 naves · 21 circuitos · 1P y 2P local</p>
+                    <p>Arrastra para orbitar · 21 naves · 22 circuitos · 1P y 2P local</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -849,7 +849,7 @@
                     <p class="ship-role" id="dossierRole">Cuchillas gemelas en flecha invertida, turbina nuclear expuesta, morro partido y doble aleta vertical.</p>
 
                     <div class="circuit-row">
-                        <label class="hud-label" for="circuitSelect">Circuito (21 Pistas)</label>
+                        <label class="hud-label" for="circuitSelect">Circuito (22 Pistas)</label>
                         <select class="circuit-select" id="circuitSelect" aria-label="Seleccionar circuito 3D"></select>
                     </div>
 
@@ -895,7 +895,7 @@
                 </aside>
             </div>
 
-            <div class="ship-dock" id="shipDock" role="tablist" aria-label="20 naves disponibles"></div>
+            <div class="ship-dock" id="shipDock" role="tablist" aria-label="21 naves disponibles"></div>
         </section>
 
         <!-- =========================================
@@ -1218,11 +1218,18 @@
                 thrusterOffsets: [[-0.7, 0.06, -2.55], [0.7, 0.06, -2.55]]
             },
             {
-                id: 'grimorio', code: '20', name: 'Grimorio Errante', team: 'Círculo Alquimista', logo: 'grimorio',
-                role: 'Nave-libro de cubiertas burdeos, alas de páginas doradas, cristal arcano y astrolabio trasero.',
-                accent: '#ffd166', hullColor: 0x5a1630, trimColor: 0xffd166, cockpitColor: 0x2dd4bf,
-                stats: { speed: 93, handling: 95, boost: 96 },
-                thrusterOffsets: [[-0.6, 0.06, -2.6], [0.6, 0.06, -2.6]]
+                id: 'fulgor', code: '20', name: 'Fulgor Abisal', team: 'Filo Celeste', logo: 'fulgor',
+                role: 'Hypernave negra y celeste: proa en doble colmillo, alas en cuchilla y cuatro aletas de ataque.',
+                accent: '#4fd8ff', hullColor: 0x05070b, trimColor: 0x38cfff, cockpitColor: 0x9ff0ff,
+                stats: { speed: 99, handling: 95, boost: 98 },
+                thrusterOffsets: [[-1.05, 0.04, -2.55], [0, 0.08, -2.75], [1.05, 0.04, -2.55]]
+            },
+            {
+                id: 'argenta', code: '21', name: 'Centella Argenta', team: 'Corona Voltaica', logo: 'argenta',
+                role: 'Hypernave plata y amarillo: lanza frontal, alas en flecha invertida y cola partida de cuatro cuchillas.',
+                accent: '#ffd21f', hullColor: 0xc9d1dc, trimColor: 0xffd21f, cockpitColor: 0xfff19a,
+                stats: { speed: 99, handling: 96, boost: 97 },
+                thrusterOffsets: [[-0.5, 0.05, -2.7], [0.5, 0.05, -2.7]]
             }
         ];
 
@@ -1368,10 +1375,16 @@
                 points: [[0,0,0],[-67,4,387],[-222,30,778],[-560,65,1062],[-1000,90,1030],[-1356,60,859],[-1679,25,679],[-1979,-15,406],[-2140,-30,0],[-1989,0,-409],[-1651,45,-651],[-1337,80,-813],[-1000,105,-990],[-571,70,-1035],[-229,30,-771],[-113,8,-367]]
             },
             {
-                id: 'alchemy-vale', name: '21 · Valle Alquimista (XL)',
-                fogColor: 0x0d2a2c, skyColor: 0x0d2a2c, roadColor: 0x1a1520, railColor: 0xffd166, archColor: 0x2dd4bf,
-                fogDensity: 0.0007, speedMult: 1.31,
-                points: [[0,0,0],[-141,12,356],[-279,40,721],[-568,55,1044],[-1000,30,1160],[-1402,0,970],[-1665,-18,665],[-1831,5,344],[-2000,50,0],[-2035,85,-429],[-1778,95,-778],[-1375,60,-905],[-1000,25,-890],[-636,-10,-878],[-229,-25,-771],[16,-8,-421]]
+                id: 'celestial-nebula', name: '21 · Nebulosa Celeste (XL)',
+                fogColor: 0x07041a, roadColor: 0x10122e, railColor: 0x8fdcff, archColor: 0xf0a6ff,
+                fogDensity: 0.00045, speedMult: 1.32,
+                points: [[0,0,0],[121,54,364],[-76,73,672],[-381,45,852],[-664,0,1035],[-1000,-22,1090],[-1282,0,867],[-1451,45,621],[-1694,73,504],[-1953,54,310],[-2000,0,0],[-1949,-46,-308],[-1924,-45,-672],[-1725,7,-997],[-1336,73,-1035],[-1000,102,-910],[-718,73,-867],[-443,7,-766],[-306,-45,-504],[-218,-46,-254]]
+            },
+            {
+                id: 'supernova', name: '22 · Supernova (XL)',
+                fogColor: 0x0c0308, roadColor: 0x1d0d18, railColor: 0xffd34d, archColor: 0xff7a2f,
+                fogDensity: 0.00045, speedMult: 1.36,
+                points: [[0,0,0],[162,62,378],[-62,52,682],[-436,22,777],[-722,32,854],[-1000,30,1060],[-1378,-32,1162],[-1682,-82,938],[-1777,-52,564],[-1854,-2,278],[-2060,0,0],[-2162,2,-378],[-1938,52,-682],[-1564,82,-777],[-1278,32,-854],[-1000,-30,-1060],[-622,-32,-1162],[-318,-22,-938],[-223,-52,-564],[-146,-62,-278]]
             }
         ];
 
@@ -1393,7 +1406,8 @@
                 phoenix: `<path d="M12 3L15 9L22 8L16 14L19 21L12 17L5 21L8 14L2 8L9 9L12 3Z" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/>`,
                 wasp: `<polygon points="12,2 16,12 12,22 8,12" fill="${c}"/><path d="M3 9L9 11M21 9L15 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
                 nautilus: `<circle cx="12" cy="12" r="8" fill="none" stroke="${c}" stroke-width="1.9"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#c084fc" stroke-width="1.7"/><circle cx="12" cy="12" r="1.8" fill="#fff"/>`,
-                grimorio: `<path d="M12 7C9 4 5 4 2 5V18C5 17 9 17 12 20C15 17 19 17 22 18V5C19 4 15 4 12 7Z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8L14 12L12 16L10 12Z" fill="#2dd4bf"/>`,
+                argenta: `<path d="M12 1L14 11L22 4L18 15L21 22L13 17L12 23L11 17L3 22L6 15L2 4L10 11Z" fill="none" stroke="#dbe3ee" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 5L13.5 13L12 19L10.5 13Z" fill="${c}"/>`,
+                fulgor: `<path d="M12 9L15 2L14.5 11L23 19L14 16L12 22L10 16L1 19L9.5 11L9 2Z" fill="#05070b" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11V18" stroke="#fff" stroke-width="1.5"/>`,
                 alba: `<path d="M12 6C9 10 5 10 2 8C4 14 8 16 12 16C16 16 20 14 22 8C19 10 15 10 12 6Z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12V20" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round"/>`,
                 ghostvoice: `<polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="none" stroke="${c}" stroke-width="1.7"/><path d="M6 9H18L12 19Z" fill="${c}"/><path d="M8 11H11M13 11H16" stroke="#fff" stroke-width="1.6"/>`,
                 ronin: `<path d="M4 18L19 4L20 7L7 20L4 18Z" fill="${c}"/><path d="M7 7L17 17" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round"/>`
@@ -2029,27 +2043,92 @@
                     animParts.spinners.push(halo);
                     break;
                 }
-                case 'grimorio': {
-                    const pages = new THREE.MeshStandardMaterial({ color: 0xfdf3d0, emissive: 0xfdf3d0, emissiveIntensity: 0.3, roughness: 0.6 });
-                    // Lomo central con morro en punta de pluma
-                    add(new THREE.CylinderGeometry(0.48, 0.48, 4.0, 12), hullMat, [0, 0.06, -0.55], [Math.PI / 2, 0, 0], [1.15, 1, 0.8]);
-                    add(new THREE.ConeGeometry(0.5, 2.6, 12), trimMat, [0, 0.06, 2.75], [Math.PI / 2, 0, 0], [1.1, 1, 0.55]);
-                    [-1.9, -0.6, 0.7].forEach(z => add(new THREE.TorusGeometry(0.52, 0.07, 8, 24), trimMat, [0, 0.06, z], [0, 0, 0], [1.12, 0.82, 1]));
+                case 'fulgor': {
+                    const negro = new THREE.MeshBasicMaterial({ color: 0x0b0f17, side: THREE.DoubleSide });
+                    const grafito = new THREE.MeshBasicMaterial({ color: 0x161d2a, side: THREE.DoubleSide });
+                    const celeste = new THREE.MeshStandardMaterial({ color: 0x35bdf0, emissive: 0x0e7fb0, emissiveIntensity: 0.55, metalness: 0.6, roughness: 0.2, side: THREE.DoubleSide, flatShading: true });
+                    const luz = new THREE.MeshBasicMaterial({ color: 0x6fe4ff });
+                    // Filo de luz entre dos puntos
+                    const filo = (a, b, grosor = 0.045) => {
+                        const linea = new THREE.LineCurve3(new THREE.Vector3(...a), new THREE.Vector3(...b));
+                        add(new THREE.TubeGeometry(linea, 1, grosor, 6, false), luz);
+                    };
+                    // Fuselaje facetado, bajo y afilado
+                    add(new THREE.ConeGeometry(0.72, 4.2, 4), grafito, [0, 0.08, 1.3], [Math.PI / 2, 0, 0], [1.1, 1, 0.55]);
+                    add(new THREE.CylinderGeometry(0.72, 0.5, 2.9, 4), negro, [0, 0.08, -2.25 + 0.0], [-Math.PI / 2, 0, 0], [1.1, 1, 0.55]);
+                    add(new THREE.OctahedronGeometry(1, 0), celeste, [0, 0.42, 0.45], [0.08, 0, 0], [0.34, 0.24, 1.35]);
+                    [-1, 1].forEach(x => { filo([x * 0.79, 0.08, -0.8], [0, 0.08, 3.4], 0.03); filo([x * 0.79, 0.1, -0.8], [x * 0.55, 0.1, -3.7], 0.03); });
+                    filo([0, 0.5, -0.9], [0, 0.55, -2.4], 0.06);
                     [-1, 1].forEach(side => {
-                        // Cubierta abierta como ala, con tres páginas en abanico y cantoneras
-                        blade([[0.45, 1.3], [3.1, 0.6], [3.3, -1.9], [0.45, -2.1]], side, 0.0, 0.12, hullMat);
-                        [0.16, 0.34, 0.52].forEach((y, i) => {
-                            const w = 2.7 - i * 0.45;
-                            add(new THREE.BoxGeometry(w, 0.04, 2.3 - i * 0.25), pages, [side * (0.35 + w / 2), y + i * 0.04, -0.5 - i * 0.15], [0, 0, side * (0.08 + i * 0.09)]);
+                        // Colmillos de proa
+                        blade([[0.35, 1.4], [1.15, 1.7], [0.78, 4.9], [0.62, 2.6]], side, 0.0, 0.14, negro);
+                        filo([side * 0.78, 0.02, 4.9], [side * 1.15, 0.02, 1.7]);
+                        // Ala principal en cuchilla, con placa celeste
+                        blade([[0.6, 0.8], [2.2, -0.2], [4.6, 1.5], [3.7, -1.3], [4.1, -2.9], [2.3, -1.7], [0.6, -2.0]], side, 0.02, 0.1, negro);
+                        blade([[0.9, 0.25], [2.2, -0.55], [3.8, 0.45], [3.15, -1.05], [2.1, -1.2], [0.9, -1.0]], side, 0.11, 0.05, celeste);
+                        [[[0.6, 0.8], [2.2, -0.2]], [[2.2, -0.2], [4.6, 1.5]], [[4.6, 1.5], [3.7, -1.3]], [[3.7, -1.3], [4.1, -2.9]], [[4.1, -2.9], [2.3, -1.7]]]
+                            .forEach(([p, q]) => filo([side * p[0], 0.08, p[1]], [side * q[0], 0.08, q[1]]));
+                        // Góndola con toma frontal encendida
+                        add(new THREE.CylinderGeometry(0.2, 0.38, 2.5, 6), negro, [side * 1.05, 0.04, -1.35], [Math.PI / 2, 0, 0]);
+                        add(new THREE.TorusGeometry(0.22, 0.05, 6, 6), luz, [side * 1.05, 0.04, -0.08]);
+                        // Aletas de ataque: una arriba y una abajo
+                        [[1, 1.0], [-1, 0.55]].forEach(([dir, alto]) => {
+                            add(new THREE.BoxGeometry(0.08, 1.7 * alto, 0.85), dir > 0 ? celeste : negro, [side * 1.55, dir * 0.72 * alto, -2.1], [-dir * 0.65, 0, -dir * side * 0.55]);
                         });
-                        [[3.0, 0.55], [3.15, -1.8]].forEach(([x, z]) => add(new THREE.OctahedronGeometry(0.2, 0), trimMat, [side * x, 0.08, z]));
-                        add(new THREE.CylinderGeometry(0.3, 0.22, 1.3, 12), hullMat, [side * 0.6, 0.06, -2.0], [Math.PI / 2, 0, 0]);
                     });
-                    // Cristal arcano flotante y astrolabio trasero
-                    add(new THREE.OctahedronGeometry(0.45, 0), canopyMat, [0, 0.85, 0.3], [0, 0, 0], [0.8, 1.2, 1.5]);
-                    const ringA = add(new THREE.TorusGeometry(1.25, 0.05, 8, 40), trimMat, [0, 0.12, -2.1]);
-                    const ringB = add(new THREE.TorusGeometry(0.95, 0.035, 8, 6), canopyMat, [0, 0.12, -2.1]);
-                    animParts.spinners.push(ringA, ringB);
+                    break;
+                }
+                case 'argenta': {
+                    const plata = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+                    const acero = plata.clone();
+                    const oro = new THREE.MeshBasicMaterial({ color: 0xffd21f, side: THREE.DoubleSide });
+                    const filo = (a, b, grosor = 0.045) => {
+                        const linea = new THREE.LineCurve3(new THREE.Vector3(...a), new THREE.Vector3(...b));
+                        add(new THREE.TubeGeometry(linea, 1, grosor, 6, false), oro);
+                    };
+                    // Lanza frontal y fuselaje en rombo
+                    add(new THREE.ConeGeometry(0.55, 4.8, 4), plata, [0, 0.08, 1.85], [Math.PI / 2, 0, 0], [1, 1, 0.55]);
+                    add(new THREE.CylinderGeometry(0.55, 0.34, 2.8, 4), plata, [0, 0.08, -1.95], [-Math.PI / 2, 0, 0], [1, 1, 0.55]);
+                    add(new THREE.OctahedronGeometry(1, 0), canopyMat, [0, 0.4, 0.35], [0.08, 0, 0], [0.28, 0.22, 1.3]);
+                    filo([0, 0.16, 4.3], [0, 0.56, 0.9], 0.05);
+                    [-1, 1].forEach(side => {
+                        // Alas en flecha invertida, con las puntas hacia delante
+                        blade([[0.45, 0.2], [2.3, 0.3], [4.3, 3.0], [3.9, 0.1], [2.9, -1.5], [0.5, -1.5]], side, 0.02, 0.1, plata);
+                        blade([[0.8, -0.25], [2.4, -0.15], [3.9, 1.8], [3.5, 0.1], [2.65, -0.95], [0.8, -0.95]], side, 0.11, 0.05, acero);
+                        filo([side * 2.3, 0.1, 0.3], [side * 4.3, 0.1, 3.0], 0.06);
+                        filo([side * 0.8, 0.18, -0.6], [side * 2.6, 0.18, -0.55]);
+                        filo([side * 2.6, 0.18, -0.55], [side * 3.9, 0.18, 1.8]);
+                        // Cuchillas delanteras
+                        blade([[0.3, 1.7], [1.5, 2.0], [0.9, 3.4]], side, 0.06, 0.07, acero);
+                        filo([side * 1.5, 0.1, 2.0], [side * 0.9, 0.1, 3.4], 0.035);
+                        // Motores pegados al casco
+                        add(new THREE.CylinderGeometry(0.2, 0.33, 2.3, 8), acero, [side * 0.5, 0.05, -1.6], [Math.PI / 2, 0, 0]);
+                        add(new THREE.TorusGeometry(0.34, 0.05, 6, 16), oro, [side * 0.5, 0.05, -2.7]);
+                        // Cola partida en cuatro cuchillas
+                        [1, -1].forEach(dir => {
+                            const cola = add(new THREE.ConeGeometry(0.2, 2.5, 3), dir > 0 ? plata : acero, [side * 1.3, dir * 0.65, -2.45], [-Math.PI / 2, 0, 0], [0.35, 1, 1.5]);
+                            cola.rotation.set(-Math.PI / 2 + dir * 0.18, 0, side * -0.25);
+                            filo([side * 0.55, dir * 0.15, -1.7], [side * 1.6, dir * 0.9, -3.5], 0.035);
+                        });
+                    });
+                    // Sombreado metálico horneado por cara
+                    const luzDir = new THREE.Vector3(-0.35, 0.85, 0.4).normalize();
+                    root.children.forEach(m => {
+                        if (m.material !== plata && m.material !== acero) return;
+                        const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry;
+                        geo.computeVertexNormals();
+                        m.updateMatrix();
+                        const normalMat = new THREE.Matrix3().getNormalMatrix(m.matrix);
+                        const base = new THREE.Color(m.material === plata ? 0xe3e9f0 : 0x8a94a3);
+                        const n = geo.attributes.normal, colors = [], v = new THREE.Vector3();
+                        for (let k = 0; k < n.count; k++) {
+                            v.fromBufferAttribute(n, k).applyMatrix3(normalMat).normalize();
+                            const s = 0.5 + 0.5 * Math.abs(v.dot(luzDir));
+                            colors.push(base.r * s, base.g * s, base.b * s);
+                        }
+                        geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+                        m.geometry = geo;
+                    });
                     break;
                 }
                 case 'valkyr':
@@ -3600,158 +3679,346 @@
             fx.motes.material.opacity = 0.65 + Math.sin(t * 2.2) * 0.25;
         }
 
-        // 21 · VALLE ALQUIMISTA: pociones gigantes, grimorios voladores, astrolabios y bosque de hongos
-        function buildAlchemyVale() {
-            const fx = { books: [], rings: [], bubbles: [], sand: [] };
-            const mats = {};
-            const mat = (color) => mats[color] || (mats[color] = new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.45, side: THREE.DoubleSide }));
-            const glass = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false });
-            const geo = {
-                box: new THREE.BoxGeometry(1, 1, 1),
-                cyl: new THREE.CylinderGeometry(1, 1, 1, 12),
-                ball: new THREE.SphereGeometry(1, 18, 14),
-                cap: new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-                cone: new THREE.ConeGeometry(1, 1, 12),
-                gem: new THREE.OctahedronGeometry(1, 0)
-            };
-            const add = (parent, g, m, pos, scale, rot = [0, 0, 0]) => {
-                const mesh = new THREE.Mesh(g, typeof m === 'number' ? mat(m) : m);
-                mesh.position.set(pos[0], pos[1], pos[2]);
-                mesh.scale.set(scale[0], scale[1], scale[2]);
-                mesh.rotation.set(rot[0], rot[1], rot[2]);
-                parent.add(mesh);
-                return mesh;
-            };
-            const floorY = -55;
-            const side = (i) => (i % 2 ? 1 : -1);
-            const place = (t, lateral, y) => {
-                const { pos } = trackSide(t, lateral, 0);
-                const g = new THREE.Group();
-                g.position.set(pos.x, y === undefined ? pos.y : y, pos.z);
-                trackGroup.add(g);
-                return g;
-            };
-            add(trackGroup, geo.box, 0x123524, [-1000, floorY - 2, 0], [9000, 2, 9000]);
+        // 21 · NEBULOSA CELESTE: nubes de gas, protoestrella, corrientes y partículas de energía
+        function buildCelestialNebula() {
+            const fx = { flow: null, meta: [], helix: [], clouds: [], rings: [], core: null };
+            const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
 
-            // Bosque de hongos luminosos
-            const caps = [0xe0567a, 0x2dd4bf, 0xa78bfa, 0xffb454];
-            for (let i = 0; i < 150; i++) {
-                const g = place(i / 150, side(i) * (40 + Math.random() * 110), floorY);
-                const h = 14 + Math.random() * 45, r = 7 + Math.random() * 14;
-                add(g, geo.cyl, 0xe9dfc8, [0, h / 2, 0], [r * 0.2, h, r * 0.2]);
-                add(g, geo.cap, caps[i % 4], [0, h, 0], [r, r * 0.65, r]);
-                for (let k = 0; k < 4; k++) add(g, geo.ball, 0xfff6d8, [Math.cos(k * 1.57) * r * 0.6, h + r * 0.48, Math.sin(k * 1.57) * r * 0.6], [r * 0.1, r * 0.05, r * 0.1]);
-            }
-
-            // Matraces gigantes con pociones burbujeantes
-            const liquids = [0x39ff88, 0xff4fd8, 0x4fc3ff, 0xffa524];
-            for (let i = 0; i < 16; i++) {
-                const g = place((i + 0.4) / 16, side(i) * (85 + Math.random() * 40), floorY);
-                const r = 20 + Math.random() * 12, color = liquids[i % 4];
-                add(g, geo.ball, glass(0xd9fbff, 0.22), [0, r, 0], [r, r, r]);
-                add(g, geo.ball, glass(color, 0.75), [0, r * 0.8, 0], [r * 0.82, r * 0.68, r * 0.82]);
-                add(g, geo.cyl, glass(0xd9fbff, 0.3), [0, r * 2.2, 0], [r * 0.28, r * 0.9, r * 0.28]);
-                add(g, geo.cyl, 0x8b5e34, [0, r * 2.75, 0], [r * 0.33, r * 0.3, r * 0.33]);
-                for (let k = 0; k < 7; k++) {
-                    const b = add(g, geo.ball, glass(color, 0.7), [(Math.random() - 0.5) * r * 0.3, r * 3, (Math.random() - 0.5) * r * 0.3], [1.8, 1.8, 1.8]);
-                    fx.bubbles.push({ mesh: b, base: r * 2.9, phase: Math.random() * 30 });
+            // Textura de gas: muchas manchas suaves que se desvanecen hacia el borde
+            const gas = () => {
+                const c = document.createElement('canvas');
+                c.width = c.height = 256;
+                const ctx = c.getContext('2d');
+                for (let i = 0; i < 90; i++) {
+                    const a = Math.random() * Math.PI * 2, d = Math.pow(Math.random(), 0.8) * 82;
+                    const x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d * 0.7;
+                    const r = 10 + Math.random() * Math.min(48, 122 - d);
+                    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+                    g.addColorStop(0, `rgba(255,255,255,${0.05 + Math.random() * 0.1})`);
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, 256, 256);
                 }
-            }
-
-            // Grimorios que aletean junto a la pista
-            for (let i = 0; i < 44; i++) {
-                const g = place(i / 44 + 0.01, side(i) * (TRACK_HALF_WIDTH + 8 + Math.random() * 16));
-                const y = g.position.y + 9 + Math.random() * 14;
-                g.position.y = y;
-                g.rotation.y = Math.random() * 6.28;
-                const cover = [0x7a1f3d, 0x1f4e7a, 0x2f6b3a][i % 3];
-                const leaves = [-1, 1].map(dir => {
-                    const leaf = new THREE.Group();
-                    add(leaf, geo.box, cover, [dir * 2.6, -0.3, 0], [5.2, 0.4, 6.6]);
-                    add(leaf, geo.box, 0xfdf3d0, [dir * 2.5, 0.15, 0], [4.8, 0.5, 6]);
-                    g.add(leaf);
-                    return leaf;
-                });
-                add(g, geo.cyl, 0xffd166, [0, -0.3, 0], [0.45, 6.8, 0.45], [Math.PI / 2, 0, 0]);
-                fx.books.push({ g, leaves, y, phase: Math.random() * 6.28 });
-            }
-
-            // Astrolabios dorados que la pista atraviesa
-            [0.07, 0.32, 0.57, 0.82].forEach(t => {
-                const { pos, tan } = trackSide(t, 0, 8);
-                const g = new THREE.Group();
-                g.position.copy(pos);
-                g.lookAt(pos.clone().add(tan));
-                trackGroup.add(g);
-                [1.7, 2.1, 2.5].forEach((k, n) => {
-                    const ring = new THREE.Group();
-                    g.add(ring);
-                    add(ring, new THREE.TorusGeometry(TRACK_HALF_WIDTH * k, 0.8, 8, 72), 0xd9a93f, [0, 0, 0], [1, 1, 1]);
-                    for (let j = 0; j < 8; j++) {
-                        const a = j * Math.PI / 4;
-                        add(ring, geo.gem, j % 2 ? 0x2dd4bf : 0xfff0b3, [Math.cos(a) * TRACK_HALF_WIDTH * k, Math.sin(a) * TRACK_HALF_WIDTH * k, 0], [1.6, 2.4, 1.6], [0, 0, a]);
-                    }
-                    fx.rings.push({ ring, speed: (n % 2 ? -1 : 1) * (0.2 + n * 0.08) });
-                });
-            });
-
-            // Relojes de arena monumentales
-            for (let i = 0; i < 7; i++) {
-                const g = place((i + 0.8) / 7, side(i + 1) * 165, floorY);
-                [4, 104].forEach(y => add(g, geo.cyl, 0xb07a2a, [0, y, 0], [30, 7, 30]));
-                add(g, geo.cone, glass(0xd9fbff, 0.25), [0, 31, 0], [24, 48, 24]);
-                add(g, geo.cone, glass(0xd9fbff, 0.25), [0, 77, 0], [24, 48, 24], [Math.PI, 0, 0]);
-                add(g, geo.cone, 0xffd166, [0, 18, 0], [17, 22, 17]);
+                return new THREE.CanvasTexture(c);
+            };
+            const textures = [gas(), gas(), gas(), gas()];
+            const cloud = (pos, size, color, opacity) => {
+                const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: textures[Math.floor(Math.random() * 4)], color, opacity, rotation: Math.random() * 6.28, fog: false, ...additive }));
+                s.position.copy(pos);
+                s.scale.set(size, size, 1);
+                trackGroup.add(s);
+                fx.clouds.push({ s, opacity, phase: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.03 });
+            };
+            const palette = [0xff6fd8, 0x8b5cf6, 0x38bdf8, 0x5eead4, 0x6366f1, 0xf0a6ff];
+            // Bancos de nebulosa a lo largo del circuito, apartados de la pista
+            for (let i = 0; i < 46; i++) {
+                const color = palette[Math.floor(i / 3) % palette.length];
+                const lateral = (i % 2 ? 1 : -1) * (170 + Math.random() * 190);
+                const { pos } = trackSide(i / 46, lateral, Math.random() * 190 - 80);
                 for (let k = 0; k < 3; k++) {
-                    const a = k * Math.PI * 2 / 3;
-                    add(g, geo.cyl, 0xb07a2a, [Math.cos(a) * 27, 54, Math.sin(a) * 27], [1.8, 100, 1.8]);
-                }
-                for (let k = 0; k < 8; k++) {
-                    const grain = add(g, geo.ball, 0xffd166, [0, 50, 0], [0.8, 1.4, 0.8]);
-                    fx.sand.push({ mesh: grain, phase: k * 4 });
+                    const p = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 150, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 150));
+                    cloud(p, 180 + Math.random() * 190, k === 2 ? palette[(i + 2) % palette.length] : color, 0.26 + Math.random() * 0.18);
                 }
             }
+            // Gran telón de gas en el horizonte
+            for (let i = 0; i < 40; i++) {
+                const a = i / 40 * Math.PI * 2;
+                const p = new THREE.Vector3(-1000 + Math.cos(a) * 2100, Math.sin(a * 3) * 260 + 80, Math.sin(a) * 2100);
+                cloud(p, 850 + Math.random() * 450, palette[Math.floor(i / 4) % palette.length], 0.24);
+            }
 
-            // Gran orbe filosofal sobre un obelisco, al centro
-            add(trackGroup, geo.cone, 0x2b2540, [-1000, floorY + 130, 0], [90, 260, 90]);
-            const orb = new THREE.Group();
-            orb.position.set(-1000, 290, 0);
-            trackGroup.add(orb);
-            add(orb, geo.ball, 0x2dd4bf, [0, 0, 0], [60, 60, 60]);
-            add(orb, geo.ball, glass(0x8fffe8, 0.18), [0, 0, 0], [85, 85, 85]);
-            [110, 140].forEach((r, n) => {
-                const ring = new THREE.Group();
-                ring.rotation.x = 0.8 + n;
-                orb.add(ring);
-                add(ring, new THREE.TorusGeometry(r, 2.5, 8, 96), 0xd9a93f, [0, 0, 0], [1, 1, 1]);
-                fx.rings.push({ ring, speed: n ? -0.25 : 0.3 });
+            // Corazón de la nebulosa: protoestrella con disco espiral
+            const center = new THREE.Vector3(-1000, 170, 0);
+            const core = new THREE.Group();
+            core.position.copy(center);
+            core.rotation.z = 0.25;
+            trackGroup.add(core);
+            const spiral = [], tint = [];
+            const inner = new THREE.Color(0xffffff), mid = new THREE.Color(0xf0a6ff), outer = new THREE.Color(0x38bdf8);
+            for (let i = 0; i < 6000; i++) {
+                const r = Math.pow(Math.random(), 0.7) * 520;
+                const a = (i % 3) / 3 * Math.PI * 2 + r * 0.012 + (Math.random() - 0.5) * 0.5;
+                spiral.push(Math.cos(a) * r, (Math.random() - 0.5) * 40 * (1 - r / 600), Math.sin(a) * r);
+                const k = r / 520;
+                const col = k < 0.4 ? inner.clone().lerp(mid, k / 0.4) : mid.clone().lerp(outer, (k - 0.4) / 0.6);
+                tint.push(col.r, col.g, col.b);
+            }
+            const spiralGeo = new THREE.BufferGeometry();
+            spiralGeo.setAttribute('position', new THREE.Float32BufferAttribute(spiral, 3));
+            spiralGeo.setAttribute('color', new THREE.Float32BufferAttribute(tint, 3));
+            core.add(new THREE.Points(spiralGeo, new THREE.PointsMaterial({ size: 6, map: softParticleTex, vertexColors: true, fog: false, ...additive })));
+            [[90, 0xffffff, 1], [210, 0xbfe9ff, 0.8], [430, 0xc084fc, 0.45]].forEach(([size, color, opacity]) => {
+                const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softParticleTex, color, opacity, fog: false, ...additive }));
+                s.scale.set(size, size, 1);
+                core.add(s);
+            });
+            fx.core = core;
+
+            // Partículas de energía que fluyen por todo el circuito
+            const COUNT = 4200;
+            const pos = new Float32Array(COUNT * 3), col = new Float32Array(COUNT * 3);
+            const energy = [0x8fdcff, 0xffffff, 0xf0a6ff, 0x5eead4].map(h => new THREE.Color(h));
+            const up = new THREE.Vector3(0, 1, 0);
+            // Muestras precalculadas de la pista para animar sin coste extra
+            const N = 1200;
+            const path = [];
+            for (let i = 0; i < N; i++) {
+                const pt = trackCurve.getPointAt(i / N);
+                const right = new THREE.Vector3().crossVectors(trackCurve.getTangentAt(i / N), up).normalize();
+                path.push({ pt, right });
+            }
+            fx.path = path;
+            for (let i = 0; i < COUNT; i++) {
+                const edge = i % 3 !== 0;
+                const sideSign = Math.random() < 0.5 ? -1 : 1;
+                const lateral = sideSign * (edge ? TRACK_HALF_WIDTH + 1 + Math.random() * 16 : Math.random() * 55);
+                const height = edge ? Math.random() * 14 - 2 : 9 + Math.random() * 28;
+                fx.meta.push({ t: Math.random(), lateral, height, speed: 0.004 + Math.random() * 0.012, phase: Math.random() * 6.28 });
+                const c = energy[i % 4];
+                col.set([c.r, c.g, c.b], i * 3);
+            }
+            const flowGeo = new THREE.BufferGeometry();
+            flowGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            flowGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            fx.flow = new THREE.Points(flowGeo, new THREE.PointsMaterial({ size: 1.9, map: softParticleTex, vertexColors: true, ...additive }));
+            fx.flow.frustumCulled = false;
+            trackGroup.add(fx.flow);
+
+            // Dos hélices de energía que envuelven la pista
+            [0x8fdcff, 0xf0a6ff].forEach((color, k) => {
+                const points = [];
+                for (let i = 0; i < 5000; i++) {
+                    const s = path[Math.floor(i / 5000 * N)];
+                    const a = i / 5000 * Math.PI * 2 * 70 + k * Math.PI;
+                    const r = TRACK_HALF_WIDTH * 1.7;
+                    points.push(s.pt.clone().addScaledVector(s.right, Math.cos(a) * r).add(new THREE.Vector3(0, Math.sin(a) * r + 5, 0)));
+                }
+                const helix = new THREE.Points(new THREE.BufferGeometry().setFromPoints(points),
+                    new THREE.PointsMaterial({ color, size: 1.5, map: softParticleTex, ...additive }));
+                trackGroup.add(helix);
+                fx.helix.push({ helix, phase: k * Math.PI });
             });
 
-            // Destellos mágicos
-            const points = [];
-            for (let i = 0; i < 3000; i++) points.push(trackSide(Math.random(), (Math.random() - 0.5) * 100, Math.random() * 40 - 8).pos);
-            trackGroup.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(points),
-                new THREE.PointsMaterial({ color: 0xffe29a, size: 1.2, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
-            trackGroup.userData.alchemy = fx;
+            // Portales de luz finos
+            for (let i = 0; i < 10; i++) {
+                const { pos: p, tan } = trackSide((i + 0.5) / 10, 0, 6);
+                const g = new THREE.Group();
+                g.position.copy(p);
+                g.lookAt(p.clone().add(tan));
+                [[1.75, 0.22, 0x8fdcff], [1.95, 0.1, 0xf0a6ff]].forEach(([k, tube, color]) =>
+                    g.add(new THREE.Mesh(new THREE.TorusGeometry(TRACK_HALF_WIDTH * k, tube, 6, 80), new THREE.MeshBasicMaterial({ color, opacity: 0.75, ...additive }))));
+                trackGroup.add(g);
+                fx.rings.push({ g, phase: i * 0.7 });
+            }
+            trackGroup.userData.celestial = fx;
+            animateCelestialNebula(0);
         }
 
-        function animateAlchemyVale(dt) {
-            const fx = trackGroup.userData.alchemy;
+        function animateCelestialNebula(dt) {
+            const fx = trackGroup.userData.celestial;
             if (!fx) return;
             const t = state.totalTime;
-            fx.books.forEach(b => {
-                const flap = 0.35 + Math.sin(t * 4 + b.phase) * 0.35;
-                b.leaves[0].rotation.z = -flap;
-                b.leaves[1].rotation.z = flap;
-                b.g.position.y = b.y + Math.sin(t * 1.3 + b.phase) * 2;
+            const arr = fx.flow.geometry.attributes.position.array;
+            const N = fx.path.length;
+            fx.meta.forEach((m, i) => {
+                m.t = (m.t + dt * m.speed) % 1;
+                const f = m.t * N, a = fx.path[Math.floor(f) % N], b = fx.path[(Math.floor(f) + 1) % N], k = f % 1;
+                const wave = Math.sin(t * 1.8 + m.phase) * 1.8;
+                arr[i * 3] = a.pt.x + (b.pt.x - a.pt.x) * k + a.right.x * (m.lateral + wave);
+                arr[i * 3 + 1] = a.pt.y + (b.pt.y - a.pt.y) * k + m.height + wave;
+                arr[i * 3 + 2] = a.pt.z + (b.pt.z - a.pt.z) * k + a.right.z * (m.lateral + wave);
             });
-            fx.rings.forEach(r => { r.ring.rotation.z += dt * r.speed; });
-            fx.bubbles.forEach(b => { b.mesh.position.y = b.base + ((t * 8 + b.phase) % 30); });
-            fx.sand.forEach(g => { g.mesh.position.y = 52 - ((t * 20 + g.phase) % 32); });
+            fx.flow.geometry.attributes.position.needsUpdate = true;
+            fx.core.rotation.y += dt * 0.06;
+            fx.clouds.forEach(c => {
+                c.s.material.opacity = c.opacity * (0.85 + Math.sin(t * 0.5 + c.phase) * 0.15);
+                c.s.material.rotation += dt * c.spin;
+            });
+            fx.helix.forEach(h => { h.helix.material.opacity = 0.65 + Math.sin(t * 3 + h.phase) * 0.35; });
+            fx.rings.forEach(r => { const s = 1 + Math.sin(t * 2.4 + r.phase) * 0.035; r.g.scale.set(s, s, 1); });
+        }
+
+        // 22 · SUPERNOVA: estrella que estalla, ondas de choque, filamentos, eyecta y remanente de gas
+        function buildSupernova() {
+            const fx = { shells: [], bursts: [], clouds: [], pulses: [], debris: null, filaments: null, core: null, halo: null };
+            const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+            const center = new THREE.Vector3(-1000, 150, 0);
+            const nova = new THREE.Group();
+            nova.position.copy(center);
+            trackGroup.add(nova);
+            const randomDir = () => new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+            const sprite = (map, color, size, opacity, parent) => {
+                const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color, opacity, fog: false, ...additive }));
+                s.scale.set(size, size, 1);
+                parent.add(s);
+                return s;
+            };
+
+            // Núcleo incandescente y halos
+            const core = new THREE.Mesh(new THREE.SphereGeometry(55, 32, 24), new THREE.MeshBasicMaterial({ color: 0xfffdf0, fog: false }));
+            nova.add(core);
+            fx.core = core;
+            sprite(softParticleTex, 0xfff3b0, 420, 1, nova);
+            fx.halo = sprite(softParticleTex, 0xff8a2f, 900, 0.7, nova);
+            // Destellos en cruz
+            sprite(softParticleTex, 0xffe7a0, 1, 0.9, nova).scale.set(1700, 26, 1);
+            sprite(softParticleTex, 0xffe7a0, 1, 0.8, nova).scale.set(20, 1100, 1);
+
+            // Ondas de choque: esferas que solo brillan en el borde y se expanden
+            const shellGeo = new THREE.SphereGeometry(1, 48, 32);
+            [0xffd34d, 0xff5a2f, 0xff3f9a, 0x6fd0ff].forEach((color, i) => {
+                const material = new THREE.ShaderMaterial({
+                    uniforms: { color: { value: new THREE.Color(color) }, opacity: { value: 1 } },
+                    vertexShader: 'varying vec3 n; varying vec3 v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }',
+                    fragmentShader: 'uniform vec3 color; uniform float opacity; varying vec3 n; varying vec3 v; void main() { float rim = pow(1.0 - abs(dot(n, v)), 2.5); gl_FragColor = vec4(color, rim * opacity); }',
+                    side: THREE.DoubleSide, ...additive
+                });
+                const shell = new THREE.Mesh(shellGeo, material);
+                nova.add(shell);
+                fx.shells.push({ shell, phase: i / 4 });
+            });
+
+            // Filamentos retorcidos de materia expulsada
+            const filaments = new THREE.Group();
+            nova.add(filaments);
+            const inner = new THREE.Color(0xfff6c0), outers = [0xff6a1f, 0xff2f7a, 0x8b5cf6, 0x38bdf8].map(h => new THREE.Color(h));
+            const fPos = [], fCol = [];
+            for (let i = 0; i < 260; i++) {
+                const dir = randomDir(), bend = randomDir().multiplyScalar(90);
+                const len = 260 + Math.random() * 360;
+                const outer = outers[i % 4];
+                for (let k = 0; k < 90; k++) {
+                    const u = k / 90;
+                    const p = dir.clone().multiplyScalar(60 + u * len).addScaledVector(bend, Math.sin(u * Math.PI * 1.6) * u);
+                    fPos.push(p.x + (Math.random() - 0.5) * 9, p.y + (Math.random() - 0.5) * 9, p.z + (Math.random() - 0.5) * 9);
+                    const c = inner.clone().lerp(outer, Math.min(1, u * 1.8));
+                    fCol.push(c.r * (1 - u * 0.6), c.g * (1 - u * 0.6), c.b * (1 - u * 0.6));
+                }
+            }
+            const fGeo = new THREE.BufferGeometry();
+            fGeo.setAttribute('position', new THREE.Float32BufferAttribute(fPos, 3));
+            fGeo.setAttribute('color', new THREE.Float32BufferAttribute(fCol, 3));
+            filaments.add(new THREE.Points(fGeo, new THREE.PointsMaterial({ size: 9, map: softParticleTex, vertexColors: true, fog: false, ...additive })));
+            fx.filaments = filaments;
+
+            // Remanente de gas alrededor de la explosión
+            const gas = document.createElement('canvas');
+            gas.width = gas.height = 256;
+            const ctx = gas.getContext('2d');
+            for (let i = 0; i < 80; i++) {
+                const a = Math.random() * 6.28, d = Math.random() * 80, r = 12 + Math.random() * 34;
+                const x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d;
+                const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+                g.addColorStop(0, 'rgba(255,255,255,0.13)');
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, 256, 256);
+            }
+            const gasTex = new THREE.CanvasTexture(gas);
+            const tones = [0xff7a2f, 0xff3f7a, 0x8b3fd6, 0xffb02f];
+            for (let i = 0; i < 70; i++) {
+                const s = sprite(gasTex, tones[i % 4], 230 + Math.random() * 260, 0.2, nova);
+                s.position.copy(randomDir().multiplyScalar(220 + Math.random() * 380));
+                s.position.y *= 0.6;
+                s.material.rotation = Math.random() * 6.28;
+                fx.clouds.push({ s, phase: Math.random() * 6.28 });
+            }
+
+            // Eyecta que sale disparada y vuelve a nacer en el núcleo
+            const COUNT = 3500;
+            const dPos = new Float32Array(COUNT * 3), dCol = new Float32Array(COUNT * 3), meta = [];
+            const sparks = [0xffffff, 0xffd34d, 0xff7a2f, 0xff4f9a].map(h => new THREE.Color(h));
+            for (let i = 0; i < COUNT; i++) {
+                meta.push({ dir: randomDir(), phase: Math.random(), speed: 0.05 + Math.random() * 0.09 });
+                const c = sparks[i % 4];
+                dCol.set([c.r, c.g, c.b], i * 3);
+            }
+            const dGeo = new THREE.BufferGeometry();
+            dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+            dGeo.setAttribute('color', new THREE.BufferAttribute(dCol, 3));
+            const debris = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: 7, map: softParticleTex, vertexColors: true, fog: false, ...additive }));
+            debris.frustumCulled = false;
+            nova.add(debris);
+            fx.debris = { points: debris, meta };
+
+            // Estallidos secundarios a lo largo del recorrido
+            for (let i = 0; i < 8; i++) {
+                const { pos } = trackSide((i + 0.6) / 8, (i % 2 ? 1 : -1) * (190 + Math.random() * 90), 40 + Math.random() * 70);
+                const burst = new THREE.Group();
+                burst.position.copy(pos);
+                trackGroup.add(burst);
+                const tone = [0xff7a2f, 0xff3f9a, 0xffd34d, 0x8b5cf6][i % 4];
+                sprite(softParticleTex, 0xffffff, 60, 1, burst);
+                sprite(softParticleTex, tone, 250, 0.8, burst);
+                sprite(gasTex, tone, 340, 0.45, burst);
+                const rays = [];
+                for (let k = 0; k < 90; k++) {
+                    const dir = randomDir(), len = 60 + Math.random() * 90;
+                    for (let s = 2; s < 16; s++) rays.push(dir.clone().multiplyScalar(len * s / 15));
+                }
+                const spray = new THREE.Points(new THREE.BufferGeometry().setFromPoints(rays),
+                    new THREE.PointsMaterial({ color: tone, size: 4.5, map: softParticleTex, fog: false, ...additive }));
+                burst.add(spray);
+                fx.bursts.push({ burst, spray, phase: i / 8 });
+            }
+
+            // Chispas a lo largo de todo el circuito
+            const spark = [];
+            for (let i = 0; i < 3500; i++) spark.push(trackSide(Math.random(), (Math.random() - 0.5) * 120, Math.random() * 45 - 8).pos);
+            trackGroup.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(spark),
+                new THREE.PointsMaterial({ color: 0xffc766, size: 1.5, map: softParticleTex, ...additive })));
+
+            // Anillos de energía que laten en oleada sobre la pista
+            const ringGeo = new THREE.TorusGeometry(TRACK_HALF_WIDTH * 1.6, 0.32, 6, 56);
+            for (let i = 0; i < 28; i++) {
+                const { pos, tan } = trackSide((i + 0.5) / 28, 0, 5);
+                const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: i % 2 ? 0xff7a2f : 0xffd34d, ...additive }));
+                ring.position.copy(pos);
+                ring.lookAt(pos.clone().add(tan));
+                trackGroup.add(ring);
+                fx.pulses.push({ ring, phase: i / 28 });
+            }
+            trackGroup.userData.supernova = fx;
+            animateSupernova(0);
+        }
+
+        function animateSupernova(dt) {
+            const fx = trackGroup.userData.supernova;
+            if (!fx) return;
+            const t = state.totalTime;
+            fx.core.scale.setScalar(1 + Math.sin(t * 6) * 0.07);
+            fx.halo.material.opacity = 0.6 + Math.sin(t * 2.2) * 0.2;
+            fx.shells.forEach(s => {
+                const u = (t * 0.085 + s.phase) % 1;
+                s.shell.scale.setScalar(60 + u * 1300);
+                s.shell.material.uniforms.opacity.value = Math.min(1, u * 8) * (1 - u) * 0.9;
+            });
+            fx.bursts.forEach(b => {
+                const u = (t * 0.22 + b.phase) % 1;
+                b.spray.scale.setScalar(0.35 + u * 1.1);
+                b.spray.material.opacity = 1 - u * u;
+            });
+            fx.filaments.rotation.y += dt * 0.03;
+            fx.filaments.scale.setScalar(1 + Math.sin(t * 0.8) * 0.04);
+            fx.clouds.forEach(c => { c.s.material.opacity = 0.17 + Math.sin(t * 0.7 + c.phase) * 0.05; });
+            const arr = fx.debris.points.geometry.attributes.position.array;
+            fx.debris.meta.forEach((m, i) => {
+                const d = 55 + ((m.phase + t * m.speed) % 1) * 850;
+                arr[i * 3] = m.dir.x * d;
+                arr[i * 3 + 1] = m.dir.y * d;
+                arr[i * 3 + 2] = m.dir.z * d;
+            });
+            fx.debris.points.geometry.attributes.position.needsUpdate = true;
+            fx.pulses.forEach(p => {
+                const wave = Math.pow(Math.max(0, Math.sin((p.phase * 4 - t * 0.9) * Math.PI * 2)), 4);
+                p.ring.material.opacity = 0.2 + wave * 0.8;
+                p.ring.scale.setScalar(1 + wave * 0.12);
+            });
         }
 
         function animateNewCircuits(dt) {
-            animateAlchemyVale(dt);
+            animateCelestialNebula(dt);
+            animateSupernova(dt);
             animateAstralCastle(dt);
             animateBorealDragon(dt);
             animateKitsune(dt);
@@ -3820,7 +4087,8 @@
             trackGroup.userData.kitsune = null;
             trackGroup.userData.boreal = null;
             trackGroup.userData.astral = null;
-            trackGroup.userData.alchemy = null;
+            trackGroup.userData.celestial = null;
+            trackGroup.userData.supernova = null;
             scene.fog.color.setHex(c.fogColor);
             scene.fog.density = c.fogDensity || 0.0018;
 
@@ -5804,8 +6072,10 @@
                 buildBorealDragon();
             } else if (c.id === 'astral-castle') {
                 buildAstralCastle();
-            } else if (c.id === 'alchemy-vale') {
-                buildAlchemyVale();
+            } else if (c.id === 'celestial-nebula') {
+                buildCelestialNebula();
+            } else if (c.id === 'supernova') {
+                buildSupernova();
             } else if (c.id === 'nurture') {
                 buildNurture();
             } else if (c.id === 'orbital-city') {
