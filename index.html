@@ -640,6 +640,20 @@
         .ship-slot-logo svg { width: 20px; height: 20px; display: block; }
         .ship-slot-name { font-size: 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
+        /* Spotify */
+        .spotify-panel {
+            position: fixed; top: 96px; right: 16px; z-index: 10000; box-sizing: border-box;
+            width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 112px); overflow: auto;
+            padding: 12px; border-radius: 14px; border: 1px solid #2a2a33; background: rgba(12, 12, 18, 0.96);
+            color: #fff; font: 12px system-ui, sans-serif; pointer-events: auto;
+        }
+        /* Se saca de la pantalla en vez de usar display:none, para que la música siga sonando */
+        .spotify-panel.hidden { transform: translateX(200vw); visibility: hidden; }
+        .spotify-head, .spotify-row { display: flex; gap: 6px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .spotify-panel input { flex: 1; min-width: 0; padding: 7px 9px; border-radius: 8px; border: 1px solid #33333f; background: #17171f; color: #fff; }
+        .spotify-panel iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; }
+        .spotify-msg { margin: 0 0 8px; color: #a1a1aa; line-height: 1.4; }
+
         /* Radio Widget */
         .radio-widget {
             background: var(--bg-glass-strong);
@@ -800,6 +814,7 @@
                                 <button type="button" class="radio-btn" id="radioPrevHangar" title="Anterior">◀</button>
                                 <button type="button" class="radio-btn is-active" id="radioPlayHangar" title="Reproducir / Pausar">❚❚</button>
                                 <button type="button" class="radio-btn" id="radioNextHangar" title="Siguiente">▶</button>
+                                <button type="button" class="radio-btn spotify-open" title="Poner una playlist de Spotify">Spotify</button>
                             </div>
                         </div>
                         <div class="radio-meta">
@@ -936,6 +951,7 @@
                             <button type="button" class="radio-btn" id="radioPrevHud">◀</button>
                             <button type="button" class="radio-btn is-active" id="radioPlayHud">❚❚</button>
                             <button type="button" class="radio-btn" id="radioNextHud">▶</button>
+                            <button type="button" class="radio-btn spotify-open" title="Poner una playlist de Spotify">Spotify</button>
                         </div>
                     </div>
                     <div class="radio-meta">
@@ -1594,9 +1610,16 @@
                 });
             }
 
+            function pause() {
+                playing = false;
+                audioEl.pause();
+                syncUI();
+            }
+
             return {
                 init: () => { bind(); loadTrack(false); },
-                setMuted
+                setMuted,
+                pause
             };
         })();
 
@@ -2689,6 +2712,86 @@
             lv.bubbles.forEach(b => {
                 b.mesh.position.y = b.y + ((t * 6 + b.phase) % 25);
             });
+        }
+
+        // Reproductor de Spotify: pega el link de una playlist, álbum o canción
+        function initSpotify() {
+            const KEY = 'splitstream_spotify';
+            const panel = document.createElement('div');
+            panel.className = 'spotify-panel hidden';
+            panel.innerHTML = `
+                <div class="spotify-head"><strong>Spotify</strong><button type="button" class="radio-btn" data-a="close">Ocultar</button></div>
+                <div class="spotify-row"><input type="text" placeholder="Pega el link de tu playlist" aria-label="Link de Spotify"><button type="button" class="radio-btn" data-a="load">Cargar</button></div>
+                <p class="spotify-msg">¿Solo suenan 30 segundos? Abre la playlist en la app de Spotify y déjala sonando mientras juegas.</p>
+                <button type="button" class="radio-btn" data-a="app" hidden style="margin-bottom:8px">Canciones completas: abrir en la app</button>
+                <div data-a="player"></div>
+                <button type="button" class="radio-btn" data-a="remove" hidden>Quitar playlist</button>`;
+            document.body.appendChild(panel);
+            const q = (a) => panel.querySelector(`[data-a="${a}"]`);
+            const input = panel.querySelector('input');
+            const msg = panel.querySelector('.spotify-msg');
+            const help = msg.textContent;
+            let uri = null;
+
+            function load(link, pauseRadio = true) {
+                const m = link.trim().match(/(?:open\.spotify\.com\/(?:intl-[\w-]+\/)?(?:embed\/)?|spotify:)(playlist|album|track)[\/:]([A-Za-z0-9]{22})/);
+                if (!m) {
+                    msg.textContent = 'Ese link no sirve. En Spotify usa Compartir → Copiar enlace (debe empezar con https://open.spotify.com/playlist/).';
+                    return;
+                }
+                uri = `spotify:${m[1]}:${m[2]}`;
+                q('app').hidden = false;
+                const frame = document.createElement('iframe');
+                frame.src = `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
+                frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+                frame.title = 'Reproductor de Spotify';
+                q('player').replaceChildren(frame);
+                q('remove').hidden = false;
+                msg.textContent = help;
+                input.value = link.trim();
+                try { localStorage.setItem(KEY, input.value); } catch (e) {}
+                if (pauseRadio) RadioEngine.pause();
+            }
+
+            document.querySelectorAll('.spotify-open').forEach(b => b.addEventListener('click', () => {
+                b.blur();
+                panel.classList.toggle('hidden');
+                // En carrera se pausa mientras eliges la música
+                if (!panel.classList.contains('hidden') && state.mode === 'race') showModal('paused');
+            }));
+            q('close').addEventListener('click', () => { panel.classList.add('hidden'); document.activeElement.blur(); });
+            q('load').addEventListener('click', () => load(input.value));
+            q('remove').addEventListener('click', () => {
+                q('player').replaceChildren();
+                q('app').hidden = true;
+                q('remove').hidden = true;
+                input.value = '';
+                try { localStorage.removeItem(KEY); } catch (e) {}
+            });
+            // Abre la app de Spotify instalada y silencia lo del juego para que no suene doble
+            q('app').addEventListener('click', () => {
+                RadioEngine.pause();
+                const frame = q('player').firstElementChild;
+                if (frame) frame.src = frame.src;
+                window.location.href = uri;
+            });
+            // Escribir en el panel no debe mover la nave ni reiniciar la carrera
+            panel.addEventListener('keydown', (e) => {
+                e.stopPropagation();
+                if (e.key === 'Enter' && e.target === input) load(input.value);
+            });
+            // Al hacer clic dentro de Spotify, devolver el teclado al juego
+            window.addEventListener('blur', () => setTimeout(() => {
+                if (document.activeElement?.tagName === 'IFRAME' && panel.contains(document.activeElement)) {
+                    RadioEngine.pause();
+                    document.activeElement.blur();
+                    window.focus();
+                }
+            }, 300));
+
+            let saved = null;
+            try { saved = localStorage.getItem(KEY); } catch (e) {}
+            if (saved) load(saved, false);
         }
 
         // Cielo o fondo marino según si la cámara está sobre o bajo el agua
@@ -7923,6 +8026,7 @@
         // Inicio
         initThree();
         RadioEngine.init();
+        initSpotify();
         buildHangarUI();
         rebuildTrack();
         trackGroup.visible = false;
