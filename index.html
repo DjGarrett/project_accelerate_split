@@ -640,6 +640,18 @@
         .ship-slot-logo svg { width: 20px; height: 20px; display: block; }
         .ship-slot-name { font-size: 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
+        /* Campeonato */
+        .champ-hud {
+            position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 20; white-space: nowrap; pointer-events: none;
+            padding: 6px 12px; border-radius: 999px; background: rgba(12, 12, 18, 0.8); border: 1px solid #2a2a33;
+            color: #fff; font: 700 11px 'JetBrains Mono', monospace;
+        }
+        .champ-hud.hidden, .champ-table.hidden { display: none; }
+        .champ-table { margin-top: 12px; }
+        .champ-maps { margin-top: 8px; font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+        .modal-card { max-height: calc(100vh - 32px); overflow-y: auto; }
+        .modal-card > * { flex-shrink: 0; }
+
         /* Spotify */
         .spotify-panel {
             position: fixed; top: 96px; right: 16px; z-index: 10000; box-sizing: border-box;
@@ -886,7 +898,7 @@
                     </div>
 
                     <button type="button" class="mode-toggle-btn" id="noObstaclesBtn" aria-pressed="false">SIN OBSTÁCULOS: OFF</button>
-                    <button type="button" class="mode-toggle-btn" id="champBtn" aria-pressed="false">CAMPEONATO (4 CIRCUITOS): OFF</button>
+                    <button type="button" class="mode-toggle-btn" id="champBtn" aria-pressed="false">CAMPEONATO (4 MAPAS AL AZAR): OFF</button>
 
                     <div class="stat-bars">
                         <div class="stat-line">
@@ -1052,6 +1064,8 @@
         <!-- =========================================
              MODALES DE PAUSA / FINAL
              ========================================= -->
+        <div class="champ-hud hidden" id="champHud"></div>
+
         <div class="modal-overlay hidden" id="modalOverlay">
             <div class="modal-card">
                 <div class="hud-label" style="color: var(--accent);" id="modalEyebrow">PAUSA</div>
@@ -1072,12 +1086,14 @@
                                 <th>Nave</th>
                                 <th>Escudería</th>
                                 <th style="text-align:right;">Tiempo</th>
-                                <th style="text-align:right;" id="standingsPtsHead" class="hidden">Puntos</th>
+                                <th style="text-align:right;" id="standingsPtsHead" class="hidden">Ganados</th>
                             </tr>
                         </thead>
                         <tbody id="standingsBody"></tbody>
                     </table>
                 </div>
+
+                <div class="champ-table hidden" id="champTable"></div>
 
                 <div class="modal-actions">
                     <button type="button" class="btn-launch" id="modalPrimaryBtn">CONTINUAR</button>
@@ -7041,7 +7057,7 @@
 
             document.getElementById('champBtn').addEventListener('click', (e) => {
                 state.champOn = !state.champOn;
-                e.currentTarget.textContent = `CAMPEONATO (4 CIRCUITOS): ${state.champOn ? 'ON' : 'OFF'}`;
+                e.currentTarget.textContent = `CAMPEONATO (4 MAPAS AL AZAR): ${state.champOn ? 'ON' : 'OFF'}`;
                 e.currentTarget.classList.toggle('is-on', state.champOn);
                 e.currentTarget.setAttribute('aria-pressed', String(state.champOn));
             });
@@ -7086,7 +7102,10 @@
             state.totalTime = 0;
             state.empWaves = [];
             if (!state.champOn) state.champ = null;
-            else if (!state.champ) state.champ = { round: 0, start: state.circuitIdx, results: [] };
+            else if (!state.champ) {
+                state.champ = { round: 0, start: state.circuitIdx, order: drawChampCircuits(), results: [] };
+                setCircuit(state.champ.order[0]);
+            }
 
             hangarGroup.visible = false;
             rebuildTrack();
@@ -7142,6 +7161,7 @@
             document.getElementById('singleHud').classList.toggle('hidden', state.splitScreen);
             document.getElementById('splitHud').classList.toggle('hidden', !state.splitScreen);
             document.getElementById('splitDivider').classList.toggle('visible', state.splitScreen);
+            updateChampHud();
             showToast(state.champ ? `CARRERA ${state.champ.round + 1}/${CHAMP_ROUNDS} // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}` : `VUELTA 1 // ${CIRCUITS[state.circuitIdx].name.toUpperCase()}`);
         }
 
@@ -7153,6 +7173,7 @@
         function returnToHangar() {
             state.mode = 'hangar';
             if (state.champ) { setCircuit(state.champ.start); state.champ = null; rebuildTrack(); }
+            document.getElementById('champHud').classList.add('hidden');
             AudioEngine.updateEngine(0, false, false);
             trackGroup.visible = false;
             setSky();
@@ -7170,12 +7191,54 @@
         const CHAMP_ROUNDS = 4;
         const CHAMP_POINTS = [10, 7, 5, 3];
 
+        // Sortea los mapas del campeonato, sin repetir ninguno
+        function drawChampCircuits() {
+            const all = CIRCUITS.map((_, i) => i);
+            for (let i = all.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [all[i], all[j]] = [all[j], all[i]];
+            }
+            return all.slice(0, CHAMP_ROUNDS);
+        }
+
+        // Marcador en carrera con los puntos ganados hasta ahora
+        function updateChampHud() {
+            const box = document.getElementById('champHud');
+            const c = state.champ;
+            box.classList.toggle('hidden', !c);
+            if (!c) return;
+            const pts = (name) => c.results.slice(0, c.round).reduce((sum, res) => sum + (res.find(r => r.name === name)?.pts || 0), 0);
+            box.textContent = `CARRERA ${c.round + 1}/${CHAMP_ROUNDS} · ` + state.players.map(p => `${p.id}: ${pts(p.id)} PTS`).join(' · ');
+        }
+
+        // Tabla general: puntos de cada carrera y total
+        function renderChampTable(table) {
+            const c = state.champ;
+            const rounds = Array.from({ length: CHAMP_ROUNDS }, (_, i) => i);
+            const cell = (v) => `<td class="standings-time-cell">${v}</td>`;
+            document.getElementById('champTable').innerHTML = `
+                <div class="hud-label">Puntos del campeonato</div>
+                <table class="standings-table">
+                    <thead><tr><th>Pos</th><th>Piloto</th>${rounds.map(i => `<th style="text-align:right;">C${i + 1}</th>`).join('')}<th style="text-align:right;">Total</th></tr></thead>
+                    <tbody>${table.map(([name, total], i) => `
+                        <tr class="${i === 0 ? 'is-first' : ''}">
+                            <td class="standings-pos">${String(i + 1).padStart(2, '0')}</td>
+                            <td>${name}</td>
+                            ${rounds.map(r => cell(c.results[r]?.find(x => x.name === name)?.pts ?? '–')).join('')}
+                            ${cell(total)}
+                        </tr>`).join('')}</tbody>
+                </table>
+                <div class="champ-maps">${rounds.map(i => `C${i + 1}: ${i <= c.round ? CIRCUITS[c.order[i]].name : '???'}`).join('<br>')}</div>`;
+        }
+
         function scoreChampRound(entries) {
             const c = state.champ;
             c.results[c.round] = entries.map((e, i) => ({ name: e.label || e.ship.name, pts: CHAMP_POINTS[i] || 0 }));
             const total = {};
             c.results.forEach(res => res.forEach(r => { total[r.name] = (total[r.name] || 0) + r.pts; }));
-            return Object.entries(total).sort((a, b) => b[1] - a[1]);
+            // En empate queda arriba quien llegó antes en la última carrera
+            const last = c.results[c.round].map(r => r.name);
+            return Object.entries(total).sort((a, b) => b[1] - a[1] || last.indexOf(a[0]) - last.indexOf(b[0]));
         }
 
         function setCircuit(idx) {
@@ -7189,7 +7252,7 @@
             const c = state.champ;
             if (c.round < CHAMP_ROUNDS - 1) {
                 c.round++;
-                setCircuit((c.start + c.round) % CIRCUITS.length);
+                setCircuit(c.order[c.round]);
             } else {
                 setCircuit(c.start);
                 state.champ = null;
@@ -7284,6 +7347,7 @@
             const stats = document.getElementById('modalStats');
             const standings = document.getElementById('modalStandings');
             const primary = document.getElementById('modalPrimaryBtn');
+            document.getElementById('champTable').classList.toggle('hidden', !(type === 'finished' && state.champ));
 
             if (type === 'paused') {
                 eye.textContent = 'PAUSA';
@@ -7306,14 +7370,14 @@
                     const last = state.champ.round === CHAMP_ROUNDS - 1;
                     eye.textContent = `CAMPEONATO · CARRERA ${state.champ.round + 1}/${CHAMP_ROUNDS}`;
                     title.textContent = last ? `Campeón: ${table[0][0]}` : 'Línea de Meta';
-                    // Puntos acumulados del campeonato, en la fila de cada nave
                     sub.textContent = '';
-                    const totals = Object.fromEntries(table);
+                    // Puntos ganados en esta carrera, en la fila de cada nave
                     document.querySelectorAll('#standingsBody tr').forEach((row, i) => {
                         const cell = row.insertCell();
                         cell.className = 'standings-time-cell';
-                        cell.textContent = totals[entries[i].label || entries[i].ship.name];
+                        cell.textContent = `+${CHAMP_POINTS[i] || 0}`;
                     });
+                    renderChampTable(table);
                     primary.textContent = last ? 'NUEVO CAMPEONATO' : 'SIGUIENTE CIRCUITO';
                 }
             } else {
