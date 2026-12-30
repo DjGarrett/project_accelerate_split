@@ -790,7 +790,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate:</span> <span class="splitstream-title">Splitstream</span></h1>
-                    <p>Arrastra para orbitar · 21 naves · 24 circuitos · 1P y 2P local</p>
+                    <p>Arrastra para orbitar · 21 naves · 25 circuitos · 1P y 2P local</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -849,7 +849,7 @@
                     <p class="ship-role" id="dossierRole">Cuchillas gemelas en flecha invertida, turbina nuclear expuesta, morro partido y doble aleta vertical.</p>
 
                     <div class="circuit-row">
-                        <label class="hud-label" for="circuitSelect">Circuito (24 Pistas)</label>
+                        <label class="hud-label" for="circuitSelect">Circuito (25 Pistas)</label>
                         <select class="circuit-select" id="circuitSelect" aria-label="Seleccionar circuito 3D"></select>
                     </div>
 
@@ -1397,7 +1397,8 @@
                 fogColor: 0x0a0820, roadColor: 0x14183a, railColor: 0xbff4ff, archColor: 0xc9a7ff,
                 fogDensity: 0.00065, speedMult: 1.34,
                 points: [[0,0,0],[-153,65,288],[-474,57,411],[-727,27,431],[-864,35,542],[-1040,30,780],[-1346,-35,942],[-1644,-87,831],[-1736,-57,506],[-1636,-5,194],[-1560,0,0],[-1636,5,-194],[-1736,57,-506],[-1644,87,-831],[-1346,35,-942],[-1040,-30,-780],[-864,-35,-542],[-727,-27,-431],[-474,-57,-411],[-153,-65,-288]]
-            }
+            },
+            { id: 'leviathan-omega', name: '25 · Leviathan Omega (XL)', fogColor: 0x7d8a99, skyColor: 0x7d8a99, roadColor: 0x0c1c30, railColor: 0x9ff3ff, archColor: 0x38bdf8, fogDensity: 0.0006, speedMult: 1.3, waterLevel: -6, points: [[0, 0, 0], [128, 32, 199], [176, 55, 428], [117, 70, 645], [-42, 77, 804], [-264, 81, 877], [-500, 83, 866], [-708, 84, 803], [-870, 85, 737], [-1000, 85, 710], [-1130, 85, 737], [-1292, 84, 803], [-1500, 83, 866], [-1736, 81, 877], [-1958, 77, 804], [-2117, 70, 645], [-2176, 55, 428], [-2128, 32, 199], [-2000, 0, 0], [-1842, -32, -148], [-1704, -55, -256], [-1615, -70, -355], [-1574, -77, -481], [-1550, -81, -655], [-1500, -83, -866], [-1392, -84, -1076], [-1217, -85, -1232], [-1000, -85, -1290], [-783, -85, -1232], [-608, -84, -1076], [-500, -83, -866], [-450, -81, -655], [-426, -77, -481], [-385, -70, -355], [-296, -55, -256], [-158, -32, -148]] }
         ];
 
         function renderTeamLogo(ship) {
@@ -4578,6 +4579,158 @@
             }
         }
 
+        // LEVIATHAN OMEGA (circuito 25): coloso en el centro, medio circuito sumergido, cielo nublado y partículas
+        function buildLeviathanOmega(water) {
+            buildLeviathanSea(water);
+            const lv = trackGroup.userData.leviathan;
+            // Un solo leviatán: se retiran los dos del circuito original, el sol y las nubes blancas
+            [...lv.coil, ...lv.colossus].forEach(s => trackGroup.remove(s));
+            lv.coil = []; lv.colossus = [];
+            trackGroup.children.filter(o => [0xfff4c2, 0xf4fbff].includes(o.material?.color?.getHex())).forEach(o => trackGroup.remove(o));
+
+            const fx = { body: makeLeviathan(36, 84), clouds: [] };
+            fx.body.forEach(seg => seg.traverse(o => { if (o.material) o.material.fog = false; }));
+
+            // Fuera las islas pequeñas y el faro
+            const has = (g, hex) => g.children.some(o => o.material?.color?.getHex() === hex);
+            trackGroup.children.filter(g => g.isGroup && (has(g, 0xe8d29a) || has(g, 0x55606e))).forEach(g => trackGroup.remove(g));
+
+            // Isla central con un cristal gigante incrustado y su rayo celeste
+            const isle = new THREE.Group();
+            isle.position.set(-1000, water, 0);
+            trackGroup.add(isle);
+            const solid = (geo, color, pos, scale, rot = [0, 0, 0], glow = 0.3) => {
+                const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: glow, flatShading: true, fog: false }));
+                m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+                isle.add(m);
+                return m;
+            };
+            solid(new THREE.CylinderGeometry(190, 260, 170, 14), 0x4b5563, [0, -55, 0], [1, 1, 1]);
+            solid(new THREE.CylinderGeometry(165, 205, 26, 14), 0x6b7280, [0, 40, 0], [1, 1, 1]);
+            const rock = new THREE.DodecahedronGeometry(1, 0);
+            for (let i = 0; i < 16; i++) {
+                const a = i / 16 * Math.PI * 2, r = 120 + (i % 3) * 28;
+                solid(rock, i % 2 ? 0x55606e : 0x3f4a57, [Math.cos(a) * r, 48, Math.sin(a) * r], [26 + i % 4 * 9, 30 + i % 5 * 12, 26 + i % 4 * 9], [i, i * 2, 0]);
+            }
+            const gem = new THREE.OctahedronGeometry(1, 0);
+            solid(gem, 0x38bdf8, [0, 210, 0], [85, 240, 85], [0.08, 0.4, 0.1], 0.35);
+            for (let i = 0; i < 6; i++) {
+                const a = i / 6 * Math.PI * 2 + 0.3;
+                solid(gem, 0x67d4ff, [Math.cos(a) * 95, 80, Math.sin(a) * 95], [22, 75 + i % 3 * 25, 22], [Math.sin(a) * 0.45, 0, -Math.cos(a) * 0.45], 0.4);
+            }
+            fx.beam = [[24, 0.95], [52, 0.55], [100, 0.25]].map(([radius, opacity]) => {
+                const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 3600, 20, 1, true),
+                    new THREE.MeshBasicMaterial({ color: radius < 30 ? 0xd9f6ff : 0x5ccfff, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false, fog: false }));
+                m.position.y = 2200;
+                isle.add(m);
+                return m;
+            });
+
+            // Cielo cubierto: capa densa de nubes grises
+            const greys = [0x5c6875, 0x717e8c, 0x8d99a6, 0x4a5563];
+            const cloudMats = greys.map(color => new THREE.SpriteMaterial({ map: softParticleTex, color, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
+            for (let i = 0; i < 420; i++) {
+                const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * 2900;
+                const cloud = new THREE.Sprite(cloudMats[i % 4]);
+                cloud.position.set(-1000 + Math.cos(a) * d, 470 + Math.random() * 170 + d * -0.07, Math.sin(a) * d);
+                cloud.scale.set(380 + Math.random() * 420, 120 + Math.random() * 130, 1);
+                trackGroup.add(cloud);
+                fx.clouds.push({ mesh: cloud, x: cloud.position.x, phase: Math.random() * 6.28 });
+            }
+
+            // Partículas: lluvia sobre la superficie, plancton luminoso bajo el agua y bruma alrededor del coloso
+            const points = (count, color, size, opacity, place) => {
+                const pos = new Float32Array(count * 3);
+                for (let i = 0; i < count; i++) place(i).toArray(pos, i * 3);
+                const geo = new THREE.BufferGeometry();
+                geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                const p = new THREE.Points(geo, new THREE.PointsMaterial({ map: softParticleTex, color, size, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+                p.frustumCulled = false;
+                trackGroup.add(p);
+                return p;
+            };
+            const near = (from, span, width, y) => {
+                const { pos } = trackSide((from + Math.random() * span) % 1, (Math.random() - 0.5) * width, 0);
+                pos.y = y(pos.y);
+                return pos;
+            };
+            const span = lv.to - lv.from;
+            fx.rain = points(3200, 0xdbeafe, 2.6, 0.75, () => near(lv.to, 1 - span, 180, () => water + Math.random() * 220));
+            fx.plankton = points(2600, 0x5eead4, 2.8, 0.85, () => near(lv.from, span, 130, y => Math.min(water - 4, y - 20 + Math.random() * 70)));
+            fx.mist = points(1800, 0x9be8ff, 7, 0.6, () => {
+                const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 330;
+                return new THREE.Vector3(-1000 + Math.cos(a) * r, water + Math.random() * Math.random() * 380, Math.sin(a) * r);
+            });
+            // Constelaciones: seis figuras repartidas a los lados del circuito
+            // [estrellas [x, y], líneas entre ellas]
+            const figures = [
+                [[[-5,9],[5,8],[-1.5,1],[0,0],[1.5,-1],[-4,-9],[5,-8]], [[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,1]]], // Orión
+                [[[-11,4],[-7,5],[-3,3],[0,1],[1,-4],[8,-4],[9,2]], [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]],     // Osa Mayor
+                [[[-10,3],[-5,-3],[0,1],[5,-4],[10,4]], [[0,1],[1,2],[2,3],[3,4]]],                                     // Casiopea
+                [[[0,9],[0,-9],[-6,1],[6,2],[2.5,-3]], [[0,1],[2,3]]],                                                  // Cruz del Sur
+                [[[0,10],[0,2],[0,-10],[-9,0],[9,3]], [[0,1],[1,2],[3,1],[1,4]]],                                       // Cisne
+                [[[9,8],[10,4],[6,6],[2,3],[0,-1],[-2,-6],[-6,-8],[-9,-5],[-7,-2]], [[0,2],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]]] // Escorpio
+            ];
+            fx.stars = [];
+            figures.forEach(([stars, links], i) => {
+                const side = i % 2 ? -1 : 1;
+                const { pos, tan } = trackSide((i + 0.5) / figures.length, side * 75, 0);
+                const group = new THREE.Group();
+                group.position.set(pos.x, Math.max(pos.y, water) + 70, pos.z);
+                group.lookAt(group.position.clone().sub(tan)); // de frente a quien llega
+                const pts = stars.map(([x, y]) => new THREE.Vector3(x * 3.6, y * 3.6, 0));
+                group.add(new THREE.LineSegments(
+                    new THREE.BufferGeometry().setFromPoints(links.flatMap(([a, b]) => [pts[a], pts[b]])),
+                    new THREE.LineBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.75, fog: false })));
+                pts.forEach((p, k) => {
+                    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softParticleTex, color: 0x7fe3ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+                    const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: softParticleTex, color: 0xffffff, transparent: true, depthWrite: false, fog: false }));
+                    glow.position.copy(p); core.position.copy(p);
+                    core.scale.set(7, 7, 1);
+                    group.add(glow, core);
+                    fx.stars.push({ mesh: glow, phase: i * 2 + k * 1.7 });
+                });
+                trackGroup.add(group);
+            });
+
+            trackGroup.userData.omega = fx;
+        }
+
+        function animateLeviathanOmega(dt) {
+            const fx = trackGroup.userData.omega;
+            if (!fx) return;
+            const t = state.totalTime, water = CIRCUITS[state.circuitIdx].waterLevel;
+
+            // Cuerpo enroscado que sube desde el mar; la cabeza sigue al jugador
+            // Nada en círculos alrededor de la isla, asomando y sumergiéndose
+            const n = fx.body.length;
+            const at = (s) => {
+                const a = t * 0.16 - s * 3.9;
+                const r = 430 + Math.sin(a * 3) * 45;
+                return new THREE.Vector3(-1000 + Math.cos(a) * r, water + 22 + Math.sin(a * 7 - t * 0.5) * 62, Math.sin(a) * r);
+            };
+            fx.body.forEach((seg, i) => {
+                seg.position.copy(at(i / (n - 1)));
+                seg.lookAt(at((i - 1) / (n - 1)));
+            });
+            fx.beam.forEach((m, i) => {
+                const k = 1 + Math.sin(t * 3 + i * 1.7) * 0.12;
+                m.scale.set(k, 1, k);
+            });
+
+                        fx.stars.forEach(st => { const k = 15 + Math.sin(t * 2.2 + st.phase) * 4; st.mesh.scale.set(k, k, 1); });
+
+            fx.clouds.forEach(c => { c.mesh.position.x = c.x + Math.sin(t * 0.05 + c.phase) * 90; });
+            const move = (p, step) => {
+                const v = p.geometry.attributes.position;
+                for (let i = 0; i < v.count; i++) step(v, i);
+                v.needsUpdate = true;
+            };
+            move(fx.rain, (v, i) => { const y = v.getY(i) - dt * 130; v.setY(i, y < water ? y + 220 : y); });
+            move(fx.plankton, (v, i) => { v.setXYZ(i, v.getX(i) + Math.sin(t + i) * dt * 2, v.getY(i) + Math.cos(t * 0.8 + i) * dt * 2.5, v.getZ(i)); });
+            move(fx.mist, (v, i) => { const y = v.getY(i) + dt * (8 + i % 7 * 3); v.setY(i, y > water + 400 ? water : y); });
+        }
+
         function rebuildTrack() {
             const c = CIRCUITS[state.circuitIdx];
             TRACK_HALF_WIDTH = c.halfWidth || 14.5;
@@ -4611,7 +4764,7 @@
             trackGroup.userData.galaxyGroup = null;
             trackGroup.userData.ghostVoices = null;
             trackGroup.userData.nurture = null;
-            trackGroup.userData.leviathan = null;
+            trackGroup.userData.leviathan = null; trackGroup.userData.omega = null;
             trackGroup.userData.seaDetails = null;
             trackGroup.userData.primalFire = null;
             trackGroup.userData.kitsune = null;
@@ -4653,7 +4806,10 @@
             trackGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(railL), rm));
             trackGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(railR), rm));
 
-            if (c.id === 'crimson-thunderbolt') {
+            // Omega necesita ver más lejos (nubes y rayo); el resto conserva su distancia
+            [camHangar, camP1, camP2].forEach(k => { k.far = c.id === 'leviathan-omega' ? 5500 : 3600; k.updateProjectionMatrix(); });
+
+            if (c.id === 'leviathan-omega') { buildLeviathanOmega(c.waterLevel); } else if (c.id === 'crimson-thunderbolt') {
                 // Centro del enorme rayo rojo en el abismo central
                 const boltCenter = new THREE.Vector3(10, 45, 55);
                 const boltGroup = new THREE.Group();
@@ -7230,6 +7386,7 @@
             });
 
             // Animaciones del entorno
+            animateLeviathanOmega(dt);
             animateNewCircuits(dt);
             trackGroup.userData.rings?.forEach(g => { g.mesh.rotation.z += dt * g.speed; });
             trackGroup.userData.signs?.forEach(s => { s.mesh.position.y = s.baseY + Math.sin(state.totalTime * 1.6 + s.phase) * 1.4; });
